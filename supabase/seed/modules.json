@@ -1,0 +1,37 @@
+[
+  { "stage": 1, "order_in_stage": 1, "name": "Calculus for Trading", "slug": "calculus-for-trading", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 1, "order_in_stage": 2, "name": "Probability & Distributions", "slug": "probability-and-distributions", "est_hours": 5, "lesson_count": 10, "track_note": null },
+  { "stage": 1, "order_in_stage": 3, "name": "Linear Algebra Essentials", "slug": "linear-algebra-essentials", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 1, "order_in_stage": 4, "name": "Python for Quants", "slug": "python-for-quants", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+  { "stage": 1, "order_in_stage": 5, "name": "Statistics & Inference", "slug": "statistics-and-inference", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+
+  { "stage": 2, "order_in_stage": 1, "name": "The Instrument Map", "slug": "the-instrument-map", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 2, "order_in_stage": 2, "name": "Market Microstructure", "slug": "market-microstructure", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+  { "stage": 2, "order_in_stage": 3, "name": "No-Arbitrage & Pricing Logic", "slug": "no-arbitrage-and-pricing-logic", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 2, "order_in_stage": 4, "name": "Options, Greeks & Volatility", "slug": "options-greeks-and-volatility", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+  { "stage": 2, "order_in_stage": 5, "name": "Exotic & Structured Products", "slug": "exotic-and-structured-products", "est_hours": 4, "lesson_count": 8, "track_note": null },
+
+  { "stage": 3, "order_in_stage": 1, "name": "Stochastic Processes", "slug": "stochastic-processes", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+  { "stage": 3, "order_in_stage": 2, "name": "Time Series Analysis", "slug": "time-series-analysis", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 3, "order_in_stage": 3, "name": "Portfolio Theory & Risk", "slug": "portfolio-theory-and-risk", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+  { "stage": 3, "order_in_stage": 4, "name": "Rates, Credit & Fixed Income", "slug": "rates-credit-and-fixed-income", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+  { "stage": 3, "order_in_stage": 5, "name": "Optimization Methods", "slug": "optimization-methods", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+
+  { "stage": 4, "order_in_stage": 1, "name": "Statistical Arbitrage & Signals", "slug": "statistical-arbitrage-and-signals", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 4, "order_in_stage": 2, "name": "Execution Algorithms", "slug": "execution-algorithms", "est_hours": 3.5, "lesson_count": 7, "track_note": null },
+  { "stage": 4, "order_in_stage": 3, "name": "Market Making Mechanics", "slug": "market-making-mechanics", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 4, "order_in_stage": 4, "name": "Backtesting & Strategy Evaluation", "slug": "backtesting-and-strategy-evaluation", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 4, "order_in_stage": 5, "name": "Risk Management in Practice", "slug": "risk-management-in-practice", "est_hours": 4, "lesson_count": 8, "track_note": null },
+
+  { "stage": 5, "order_in_stage": 1, "name": "Financial Data Engineering", "slug": "financial-data-engineering", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 5, "order_in_stage": 2, "name": "Machine Learning for Trading", "slug": "machine-learning-for-trading", "est_hours": 4.5, "lesson_count": 9, "track_note": null },
+  { "stage": 5, "order_in_stage": 3, "name": "Deep Learning & Sequence Models", "slug": "deep-learning-and-sequence-models", "est_hours": 4, "lesson_count": 8, "track_note": null },
+  { "stage": 5, "order_in_stage": 4, "name": "Crypto, DeFi & New Market Structures", "slug": "crypto-defi-and-new-market-structures", "est_hours": 3.5, "lesson_count": 7, "track_note": null },
+
+  { "stage": 6, "order_in_stage": 1, "name": "How Trading Desks Actually Work", "slug": "how-trading-desks-actually-work", "est_hours": 3, "lesson_count": 6, "track_note": null },
+  { "stage": 6, "order_in_stage": 2, "name": "Case Studies", "slug": "case-studies", "est_hours": 3, "lesson_count": 6, "track_note": null },
+
+  { "stage": 7, "order_in_stage": 1, "name": "Quant Interview Mastery", "slug": "quant-interview-mastery", "est_hours": 6, "lesson_count": 12, "track_note": null },
+  { "stage": 7, "order_in_stage": 2, "name": "Building Your Track Record", "slug": "building-your-track-record", "est_hours": 2.5, "lesson_count": 5, "track_note": null },
+  { "stage": 7, "order_in_stage": 3, "name": "Daily Practice Bank", "slug": "daily-practice-bank", "est_hours": 4, "lesson_count": 8, "track_note": "Meta-module feeding the /practice daily rotation, not a standard lesson sequence." }
+]
