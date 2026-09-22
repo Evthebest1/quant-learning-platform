@@ -111,7 +111,7 @@ $$\frac{d}{dx}\left[\frac{u}{v}\right] = \frac{u'v - uv'}{v^2} = \frac{2x(x+1) -
 **Solution 5.** (a) Differentiate term by term:
 $$P'(y) = -4200 + 30000y.$$
 (b) At $y = 0.05$: $P'(0.05) = -4200 + 30000(0.05) = -4200 + 1500 = -2700$.
-The negative sign confirms the well-known inverse relationship between bond price and yield: as yield rises, price falls, at a rate of roughly \$2,700 per unit (100 percentage points) change in yield near this yield level — i.e., roughly \$27 per basis point, consistent with the bond having negative dollar duration with respect to yield.
+The negative sign confirms the well-known inverse relationship between bond price and yield: as yield rises, price falls, at a rate of roughly \$2,700 per unit (100 percentage points) change in yield near this yield level — i.e., roughly \$0.27 per basis point (since 100 percentage points = 10{,}000 basis points, $2700 / 10{,}000 = \$0.27$), consistent with the bond having negative dollar duration with respect to yield.
 
 **Solution 6.** Differentiate:
 $$\Pi'(n) = 0.8 - 0.0008n.$$

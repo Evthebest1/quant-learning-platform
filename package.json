@@ -10,7 +10,8 @@
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
     "check-content": "tsx scripts/check-content.ts",
     "preview-lesson": "tsx scripts/preview-lesson.ts",
-    "check-math-render": "tsx scripts/check-math-render.ts"
+    "check-math-render": "tsx scripts/check-math-render.ts",
+    "check-problems": "tsx scripts/check-problem-solution-counts.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.0",
