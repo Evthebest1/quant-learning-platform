@@ -23,6 +23,7 @@ export default async function LoginPage({
             name="password"
             autoFocus
             required
+            autoComplete="current-password"
             className="w-full border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus:border-accent"
             placeholder="••••••••"
           />
