@@ -49,18 +49,32 @@ off on the format/voice/quality before I generate ~200 more lessons in that
 same style. If anything about the content should change (tone, depth, more
 or fewer examples, etc.), tell me and I'll adjust before scaling up.
 
-Two content-QA scripts I built are worth knowing about for that review:
+Content-QA scripts I built, worth knowing about for that review:
 - `npm run check-content` — validates every lesson file's structure (right
   number of files, all four required sections present).
 - `npm run check-math-render` — actually renders every lesson through the
-  real KaTeX pipeline and flags broken math or garbled text. (This caught and
-  I fixed a real bug overnight: unescaped `$` and `%` characters inside math
-  expressions were corrupting rendered text in about a third of the 44
-  lessons — all fixed and re-verified, but worth knowing the check exists for
-  future content batches.)
+  real KaTeX pipeline and flags broken math or garbled text. Caught a real
+  bug overnight: unescaped `$`/`%` characters inside math expressions were
+  corrupting rendered text in about a third of the 44 lessons — fixed and
+  re-verified.
+- `npm run check-problems` — checks every lesson's numbered problems all
+  have a matching numbered solution and vice versa.
 - `npm run preview-lesson -- <path-to-lesson.md>` — renders one lesson file
   to `preview.html` standalone, no database needed, useful for spot-checking
   new content as it's written.
+
+**On top of formatting, I also ran a second, independent pass specifically
+checking whether the math/code is actually *correct*** (re-deriving every
+worked example and solution by hand; for the Python module, actually
+executing every code snippet through Pyodide rather than trusting claimed
+output). This found and fixed real errors: 3 in Calculus, 1 in Probability
+(a wrong binomial tail probability), and 28 in Python — almost every
+worked-example/solution numeric output there was wrong before this pass
+(means, correlations, Monte Carlo percentiles/VaR, one sign error). Linear
+Algebra and Statistics came back clean. I mention the scale of this
+specifically so you know to still read critically — automated checks catch
+formatting and internal consistency, not whether I actually explained
+something well or in the right depth for you.
 
 ## Not done yet (by design, per the approved plan)
 
