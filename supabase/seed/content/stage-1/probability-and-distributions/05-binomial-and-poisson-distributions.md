@@ -34,8 +34,8 @@ The Poisson is the natural model for **counting rare, independent arrivals over 
 
 **Example 1 — Binomial win-rate calculation.**
 A strategy has a true win probability of $p=0.55$ per trade. Over the next $n=20$ trades, what's the probability of getting exactly 15 or more wins?
-$P(X\ge15) = \sum_{k=15}^{20}\binom{20}{k}(0.55)^k(0.45)^{20-k}$. Computing term by term (values rounded): $k=15$: $\binom{20}{15}=15504$, term $\approx15504\times(0.55)^{15}(0.45)^5\approx0.0417$; summing $k=15$ through $20$ gives $P(X\ge15)\approx0.070$ (about 7%).
-*Why this matters on a desk*: even with a genuinely favorable 55% win-rate edge, getting 15+ wins out of 20 by chance alone is fairly unusual (~7%) — a trader seeing this streak might overestimate how much better than 55% their "hot hand" really is, when it's well within the noise of a binomial with this $n$.
+$P(X\ge15) = \sum_{k=15}^{20}\binom{20}{k}(0.55)^k(0.45)^{20-k}$. Computing term by term (values rounded): $k=15$: $\binom{20}{15}=15504$, term $\approx15504\times(0.55)^{15}(0.45)^5\approx0.0365$; summing $k=15$ through $20$ gives $P(X\ge15)\approx0.055$ (about 5.5%).
+*Why this matters on a desk*: even with a genuinely favorable 55% win-rate edge, getting 15+ wins out of 20 by chance alone is fairly unusual (~5.5%) — a trader seeing this streak might overestimate how much better than 55% their "hot hand" really is, when it's well within the noise of a binomial with this $n$.
 
 **Example 2 — Poisson model for order arrivals.**
 Large block orders arrive at a venue at an average rate of $\lambda=3$ per hour. What's the probability of seeing exactly 5 block orders in the next hour, and the probability of seeing none?

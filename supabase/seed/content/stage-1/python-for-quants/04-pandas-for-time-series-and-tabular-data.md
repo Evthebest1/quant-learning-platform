@@ -115,15 +115,15 @@ df["ma_3"] = df["close"].rolling(3).mean()
 print(df.round(3))
 ```
 ```
-              close  return    ma_3
-2024-03-01  88.2      NaN     NaN
-2024-03-04  89.1   0.0102     NaN
-2024-03-05  87.5  -0.0180  88.267
-2024-03-06  90.0   0.0286  88.867
-2024-03-07  91.2   0.0133  89.567
-2024-03-08  90.8  -0.0044  90.667
-2024-03-11  92.5   0.0187  91.500
-2024-03-12  93.1   0.0065  92.133
+            close  return    ma_3
+2024-03-01   88.2     NaN     NaN
+2024-03-04   89.1   0.010     NaN
+2024-03-05   87.5  -0.018  88.267
+2024-03-06   90.0   0.029  88.867
+2024-03-07   91.2   0.013  89.567
+2024-03-08   90.8  -0.004  90.667
+2024-03-11   92.5   0.019  91.500
+2024-03-12   93.1   0.006  92.133
 ```
 *Why this matters on a desk:* this three-column shape — price, return, moving average — is the skeleton of nearly every single-asset chart or report you'll build.
 
@@ -198,8 +198,8 @@ best_day = df["return"].idxmax()
 print(df.loc[[best_day]])
 ```
 ```
-              close    return
-2024-02-06  66.5     0.042319
+            close   return
+2024-02-06   66.5  0.04232
 ```
 `.idxmax()` returns the *index label* of the maximum value (unlike `.max()`, which returns the value itself) — exactly what you need when you want to know *which date* had the best return, not just what the return was.
 
@@ -215,13 +215,13 @@ df["vol_3"] = df["close"].rolling(3).std()
 print(df.round(3))
 ```
 ```
-              close    ma_3   vol_3
-2024-02-01  64.0      NaN     NaN
-2024-02-02  65.2      NaN     NaN
-2024-02-05  63.8   64.333   0.751
-2024-02-06  66.5   65.167   1.401
-2024-02-07  67.0   65.767   1.616
-2024-02-08  65.9   66.467   0.586
+            close    ma_3  vol_3
+2024-02-01   64.0     NaN    NaN
+2024-02-02   65.2     NaN    NaN
+2024-02-05   63.8  64.333  0.757
+2024-02-06   66.5  65.167  1.350
+2024-02-07   67.0  65.767  1.721
+2024-02-08   65.9  66.467  0.551
 ```
 Both rolling calculations need at least 3 data points before they can produce a value, which is why the first two rows are `NaN` for both columns — this is expected, not a bug.
 
@@ -256,7 +256,7 @@ df["MSFT_ret"] = df["MSFT"].pct_change()
 
 correlation = df["AAPL_ret"].corr(df["MSFT_ret"])
 print(f"Correlation: {correlation:.3f}")
-# Correlation: 0.876
+# Correlation: 0.980
 ```
 `.corr()` called on one Series against another computes the Pearson correlation between the two aligned-by-date return series — this pairwise correlation is the building block behind full correlation matrices used in portfolio risk work.
 
@@ -275,8 +275,8 @@ worst_day = df["drawdown"].idxmin()
 print(df.loc[[worst_day]].round(4))
 ```
 ```
-              close  rolling_max  drawdown
-2024-05-22  95     110.0        -0.1364
+            close  rolling_max  drawdown
+2024-05-14     98        109.0   -0.1009
 ```
 The rolling max acts as a "high-water mark within the last 5 days," and dividing the current close by it gives a rolling drawdown — this is a simplified, windowed version of the running-peak drawdown you built manually with a loop back in Lesson 2, now expressed in two vectorized lines.
 
@@ -292,11 +292,11 @@ weekly = df["close"].resample("W").agg(open="first", close="last", high="max")
 print(weekly.round(2))
 ```
 ```
-             open   close    high
-2024-07-07  102.0  103.5   104.5
-2024-07-14  102.5  106.5   106.5
-2024-07-21  106.0  110.0   110.0
-2024-07-28  109.5  113.0   113.0
-2024-08-04  112.5  113.5   113.5
+             open  close   high
+2024-07-07  102.0  101.0  103.5
+2024-07-14  101.5  106.5  106.5
+2024-07-21  104.0  106.0  108.0
+2024-07-28  109.5  108.5  111.0
+2024-08-04  109.0  112.5  112.5
 ```
 `.resample("W")` first groups the daily rows into weekly buckets, and `.agg(open="first", close="last", high="max")` then applies a different aggregation to each named output column from that same underlying data — this is exactly how daily bars get rolled up into weekly OHLC bars in practice.

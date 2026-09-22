@@ -86,9 +86,9 @@ ending_values = 100 * np.cumprod(1 + returns, axis=1)[:, -1]
 print(f"Median: {np.median(ending_values):.2f}")
 print(f"5th pct: {np.percentile(ending_values, 5):.2f}")
 print(f"95th pct: {np.percentile(ending_values, 95):.2f}")
-# Median: 109.85
-# 5th pct: 87.68
-# 95th pct: 137.42
+# Median: 109.14
+# 5th pct: 82.17
+# 95th pct: 145.26
 ```
 *Why this matters on a desk:* this range — not the single median number — is what you'd actually show a client asking "what could this portfolio be worth in a year."
 
@@ -105,7 +105,7 @@ var_99_pct = np.percentile(simulated_returns, 1)
 var_99_dollars = portfolio_value * var_99_pct
 
 print(f"1-day 99% VaR: {var_99_pct:.2%} (${var_99_dollars:,.0f})")
-# 1-day 99% VaR: -3.44% (-$172,180)
+# 1-day 99% VaR: -3.46% ($-173,141)
 ```
 *Why this matters on a desk:* this single number — "we don't expect to lose more than \$172k in a day, 99% of the time" — is exactly the kind of figure reported to risk committees daily.
 
@@ -127,7 +127,7 @@ mean_ending_value = paths[:, -1].mean()
 expected_value = 100 * np.exp(0.08 * 1)  # continuously compounded expected growth
 
 print(f"Simulated mean: {mean_ending_value:.2f}, Theoretical expected: {expected_value:.2f}")
-# Simulated mean: 108.47, Theoretical expected: 108.33
+# Simulated mean: 108.61, Theoretical expected: 108.33
 ```
 *Why this matters on a desk:* validating a simulation against its known theoretical expectation is a standard sanity check before trusting the model for anything downstream, like option pricing.
 
@@ -157,7 +157,7 @@ ending_values = 100 * np.cumprod(1 + returns, axis=1)[:, -1]
 
 p10, p50, p90 = np.percentile(ending_values, [10, 50, 90])
 print(f"10th: {p10:.2f}, 50th (median): {p50:.2f}, 90th: {p90:.2f}")
-# 10th: 96.83, 50th (median): 118.71, 90th: 145.85
+# 10th: 87.01, 50th (median): 114.04, 90th: 148.56
 ```
 Passing a list `[10, 50, 90]` to `np.percentile` computes all three percentiles in one vectorized call, which is both more concise and slightly faster than three separate calls.
 
@@ -171,7 +171,7 @@ ending_values = 100 * np.cumprod(1 + returns, axis=1)[:, -1]
 
 prob_loss = (ending_values < 100).mean()
 print(f"Probability of ending below start: {prob_loss:.1%}")
-# Probability of ending below start: 10.85%
+# Probability of ending below start: 26.8%
 ```
 `(ending_values < 100)` produces a boolean array, and `.mean()` on a boolean array gives the fraction of `True` values directly — the same trick used back in Lesson 3 for computing the fraction of bad days.
 
@@ -188,7 +188,7 @@ def monte_carlo_var(returns_mean, returns_std, portfolio_value, n_sims=50000, co
 
 var_99 = monte_carlo_var(0.0003, 0.018, 2_000_000, confidence=0.99, seed=7)
 print(f"1-day 99% VaR: ${var_99:,.0f}")
-# 1-day 99% VaR: $82,286
+# 1-day 99% VaR: $83,260
 ```
 The `(1 - confidence) * 100` conversion turns "99% confidence" into "look at the 1st percentile of the loss distribution" — and negating the resulting (negative) return converts it into a positive dollar-loss figure, which is the conventional way VaR is quoted.
 
@@ -209,7 +209,7 @@ ending_prices = paths[:, -1]
 
 prob_up_20pct = (ending_prices >= 50 * 1.20).mean()
 print(f"Probability of finishing +20% or more: {prob_up_20pct:.1%}")
-# Probability of finishing +20% or more: 27.0%
+# Probability of finishing +20% or more: 21.7%
 ```
 We compare each path's final price to the fixed target `50 * 1.20 = 60`, then use the boolean-mean trick again to get the fraction of paths clearing that bar — a quick, intuitive (though not risk-neutral, hence "crude" in the prompt) probability estimate.
 
@@ -243,6 +243,6 @@ def probability_of_ruin(returns_mean, returns_std, n_days, n_sims, ruin_threshol
 
 prob_ruin = probability_of_ruin(0.0003, 0.02, 252, 5000, ruin_threshold=-0.25, seed=11)
 print(f"Probability of a >25% drawdown at some point: {prob_ruin:.1%}")
-# Probability of a >25% drawdown at some point: 18.7%
+# Probability of a >25% drawdown at some point: 31.2%
 ```
 This is meaningfully different from just checking the *final* value: `cumulative.min(axis=1)` finds the worst point *along the way* for each path, which correctly captures paths that dip below the ruin threshold mid-year even if they recover by day 252 — a path-dependent risk question that a simple "final value" check would completely miss.

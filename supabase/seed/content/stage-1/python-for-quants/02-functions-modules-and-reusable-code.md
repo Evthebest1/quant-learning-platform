@@ -130,7 +130,7 @@ daily_returns = [0.01, -0.008, 0.015, -0.002, 0.006]
 print(f"Mean: {mean(daily_returns):.4f}")
 print(f"Vol: {volatility(daily_returns):.4f}")
 # Mean: 0.0042
-# Vol: 0.0091
+# Vol: 0.0083
 ```
 *Why this matters on a desk:* separating pure calculations (`metrics.py`) from the analysis that uses them (`analysis.py`) is exactly how real quant codebases are organized — a shared `metrics` or `utils` module that many strategies import from.
 
@@ -219,7 +219,7 @@ def annualize_return(period_return, periods_per_year=252):
 def annualize_vol(period_vol, periods_per_year=252):
     return period_vol * (periods_per_year ** 0.5)
 
-print(f"{annualize_return(0.0008):.2%}")  # 22.28%
+print(f"{annualize_return(0.0008):.2%}")  # 22.33%
 print(f"{annualize_vol(0.012):.2%}")      # 19.05%
 ```
 Return compounds geometrically (hence the exponent), while volatility scales with the square root of time under the standard assumption of independent, identically distributed returns — two different scaling rules that are easy to mix up if you don't keep them in separate, clearly named functions.
@@ -245,7 +245,7 @@ def flag_outliers(values, threshold):
 values = [0.01, 0.02, -0.15, 0.005, 0.03, -0.01]
 print(describe_series(values))
 print(flag_outliers(values, 0.1))
-# {'mean': -0.0125, 'min': -0.15, 'max': 0.03, 'range': 0.18}
+# {'mean': -0.015833333333333335, 'min': -0.15, 'max': 0.03, 'range': 0.18}
 # [-0.15]
 ```
 `flag_outliers` deliberately reuses `describe_series` rather than recomputing the mean itself — this is the composability payoff from Theory: once a calculation lives in one well-named function, other functions can build on it instead of duplicating the logic.

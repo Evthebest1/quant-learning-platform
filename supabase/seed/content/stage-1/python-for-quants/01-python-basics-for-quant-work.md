@@ -133,7 +133,7 @@ for ticker, shares in positions.items():
 print(f"Gross: ${gross_exposure:,.2f}")
 print(f"Net: ${net_exposure:,.2f}")
 # Gross: $195,362.50
-# Net: $-1,187.50
+# Net: $31,362.50
 ```
 *Why this matters on a desk:* gross vs. net exposure is a book-level risk number a PM checks multiple times a day.
 
@@ -236,6 +236,6 @@ def sharpe_like_ratio(returns):
 
 returns = [0.01, -0.005, 0.02, 0.015, -0.01]
 print(f"{sharpe_like_ratio(returns):.3f}")
-# 0.233
+# 0.200
 ```
 This is deliberately crude — real risk-adjusted return metrics use standard deviation, not range — but the shape of the calculation (a measure of typical return divided by a measure of dispersion) is the same idea you'll formalize properly once NumPy gives you `std()`.

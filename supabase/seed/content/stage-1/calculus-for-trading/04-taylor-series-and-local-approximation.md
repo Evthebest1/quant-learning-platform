@@ -49,7 +49,7 @@ $f(a) = \sqrt{100} = 10$. $f'(x) = \frac{1}{2\sqrt{x}}$, so $f'(100) = \frac{1}{
 
 $$f(101) \approx f(100) + f'(100)(101-100) = 10 + 0.05(1) = 10.05$$
 
-(The true value is $\sqrt{101} \approx 10.0499$ — the approximation is accurate to four decimal places.)
+(The true value is $\sqrt{101} \approx 10.0499$ — the approximation is accurate to three decimal places.)
 
 *Why this matters on a desk*: this is the exact mechanical pattern of every "delta-only" approximation — evaluate the function and its derivative once at a base point, then use a simple linear formula for nearby points instead of recomputing the (potentially expensive) original function.
 
@@ -92,7 +92,7 @@ At $x = 1.05$: $\ln(1.05) \approx 1.05 - 1 = 0.05$. (True value $\approx 0.04879
 
 **Solution 2.** $f(0)=1$, $f'(x) = e^x \Rightarrow f'(0)=1$, $f''(x)=e^x \Rightarrow f''(0) = 1$. Second-order approximation:
 $$f(x) \approx 1 + x + \frac{x^2}{2}$$
-At $x=0.2$: $1 + 0.2 + \frac{0.04}{2} = 1 + 0.2 + 0.02 = 1.22$. Compare to true value $1.2214$ — error only about $0.0014$, much tighter than a first-order approximation would give ($1+0.2 = 1.2$, error $0.0014$ vs a first-order error of $0.0214$ — the second-order term cut the error by roughly 15x).
+At $x=0.2$: $1 + 0.2 + \frac{0.04}{2} = 1 + 0.2 + 0.02 = 1.22$. Compare to true value $1.2214$ — error only about $0.0014$, much tighter than a first-order approximation would give ($1+0.2 = 1.2$, error $0.0214$ — the second-order term cut the error by roughly 15x).
 
 **Solution 3.** $f(2) = 8$. $f'(x) = 3x^2 \Rightarrow f'(2) = 12$. $f''(x) = 6x \Rightarrow f''(2) = 12$.
 

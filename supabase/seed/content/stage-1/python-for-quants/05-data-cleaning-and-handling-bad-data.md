@@ -172,6 +172,7 @@ Missing: 3
 2024-03-07    103.5
 2024-03-08    104.0
 2024-03-11      NaN
+Freq: B, dtype: float64
 2024-03-01    100.000000
 2024-03-04    101.200000
 2024-03-05    101.966667
@@ -179,6 +180,7 @@ Missing: 3
 2024-03-07    103.500000
 2024-03-08    104.000000
 2024-03-11    104.000000
+Freq: B, dtype: float64
 ```
 `.interpolate()` fills the interior gaps with a straight line between the two known endpoints (101.2 and 103.5), but note the trailing `NaN` stays `NaN` by default — there's no later value to interpolate toward, so pandas correctly refuses to guess; you'd need `.ffill()` afterward to also handle a trailing gap.
 
@@ -219,10 +221,11 @@ suspect = returns[robust_z.abs() > 4]
 print(suspect)
 ```
 ```
-5   -0.5
+1   -0.02
+5   -0.50
 dtype: float64
 ```
-The median and MAD are barely moved by the single -50% outlier (unlike mean/std, which the outlier would drag heavily), so the resulting z-score for that entry is large enough to clear the threshold while every legitimate return stays comfortably below it.
+The median and MAD are barely moved by the single -50% outlier (unlike mean/std, which the outlier would drag heavily), so the resulting z-score for that entry clears the threshold easily — though here the -2% return also clears it, since the MAD of this mostly-calm series is tiny enough that even a modest move looks extreme by comparison; a fixed z-score cutoff is a useful filter, not a guarantee it only catches the print you had in mind.
 
 **Solution 4.**
 ```python
@@ -241,7 +244,7 @@ df_clean = df_with_dupes[~df_with_dupes.index.duplicated(keep="first")]
 print(len(df_with_dupes), "->", len(df_clean))
 ```
 ```
-DatetimeIndex(['2024-05-03', '2024-05-08'], dtype='datetime64[ns]', freq=None)
+DatetimeIndex(['2024-05-03', '2024-05-08'], dtype='datetime64[us]', freq=None)
 10 -> 8
 ```
 `df.index.duplicated()` marks every occurrence after the first as `True`; negating that mask with `~` and using `keep="first"` explicitly keeps only the earliest copy of each duplicated date, which is the standard convention when a feed re-sends a snapshot.

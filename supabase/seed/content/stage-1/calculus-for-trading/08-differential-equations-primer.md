@@ -36,7 +36,7 @@ Notice the interpretation: when $y > \mu$ (above the long-run level), $\frac{dy}
 
 $$y(t) = \mu + (y(0)-\mu)e^{-at}$$
 
-Check the behavior: as $t \to \infty$, e^{-at} \to 0$, so $y(t) \to \mu — the quantity converges to the long-run mean, exactly as the equation's structure promised. The speed of convergence is governed entirely by $a$: larger $a$ means faster reversion.
+Check the behavior: as $t \to \infty$, $e^{-at} \to 0$, so $y(t) \to \mu$ — the quantity converges to the long-run mean, exactly as the equation's structure promised. The speed of convergence is governed entirely by $a$: larger $a$ means faster reversion.
 
 **Why this belongs at the end of a calculus-for-trading course.** A differential equation is where every tool from this course converges: you need to recognize a derivative when you see one (Lesson 2), you often need to differentiate a proposed solution using the chain rule to check it (Lesson 3), the exponential solution forms are exactly the kinds of functions whose local behavior you approximated with Taylor series (Lesson 4), real models involve multiple interacting quantities each following their own differential equation (echoing the multivariable structure of Lesson 5), and finding "equilibrium" or steady-state solutions (where $\frac{dy}{dt}=0$) is a direct application of the critical-point logic from Lesson 6. Even the connection to Lesson 7 is direct: solving $\frac{dy}{dt} = f(t)$ (no $y$ on the right-hand side) is nothing more than finding the antiderivative of $f$ and applying an initial condition — differential equations and integration are, in the simplest cases, literally the same operation viewed from a different angle.
 

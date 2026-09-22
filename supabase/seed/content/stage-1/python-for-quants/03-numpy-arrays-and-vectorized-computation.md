@@ -22,7 +22,7 @@ import numpy as np
 closes = np.array([100.0, 101.5, 99.8, 102.3, 103.1])
 returns = closes[1:] / closes[:-1] - 1
 print(returns)
-# [ 0.015      -0.01674877  0.02505011  0.00782014]
+# [ 0.015      -0.01674877  0.0250501   0.00782014]
 ```
 
 That one line replaces the entire loop. `closes[1:]` is "every price except the first," `closes[:-1]` is "every price except the last" — lining these up element-by-element and dividing gives you day-over-day returns in a single vectorized statement. This isn't just shorter to write; under the hood NumPy runs the division in compiled C code over contiguous memory, which is dramatically faster than a Python-level loop once you're working with thousands or millions of prices — the exact volumes you hit with tick data or multi-year daily histories across hundreds of tickers.
@@ -54,7 +54,7 @@ print(big_losses)
 ```python
 print(np.mean(returns))    # -0.014
 print(np.std(returns))     # 0.0432...
-print(np.cumsum(returns))  # [ 0.02 -0.03 -0.02 -0.10 -0.07]
+print(np.cumsum(returns))  # [ 0.02 -0.03 -0.02 -0.1  -0.07]
 ```
 
 `np.cumsum` is worth pausing on: it gives you a *running total* at each point, which is exactly the shape you need for a cumulative return curve or a running P&L line. `np.cumprod` does the same but multiplicatively — the right tool for compounding returns into an equity curve: `equity_curve = 100 * np.cumprod(1 + returns)`.
@@ -91,9 +91,9 @@ returns = closes[1:] / closes[:-1] - 1
 print(f"Mean daily return: {returns.mean():.4%}")
 print(f"Daily volatility: {returns.std():.4%}")
 print(f"Annualized vol: {returns.std() * np.sqrt(252):.2%}")
-# Mean daily return: 1.3517%
-# Daily volatility: 1.2860%
-# Annualized vol: 20.41%
+# Mean daily return: 1.3018%
+# Daily volatility: 1.4817%
+# Annualized vol: 23.52%
 ```
 *Why this matters on a desk:* this three-line block is the backbone of nearly every risk report — daily vol scaled to annualized vol by `sqrt(252)` is a number every PM asks for.
 
@@ -132,8 +132,8 @@ weights = np.array([0.4, 0.35, 0.25])
 portfolio_returns = returns_matrix @ weights  # matrix-vector product
 print(portfolio_returns)
 print(f"Portfolio mean: {portfolio_returns.mean():.4%}")
-# [ 0.0095   -0.001275  0.0087   -0.0007  ]
-# Portfolio mean: 0.4212%
+# [0.00725 0.00475 0.0042  0.0036 ]
+# Portfolio mean: 0.4950%
 ```
 *Why this matters on a desk:* `@` (matrix multiplication) turning a returns matrix and a weight vector into a single portfolio return series in one line is exactly how backtesting engines compute portfolio-level P&L from position-level data.
 
@@ -161,8 +161,8 @@ closes = np.array([210.0, 213.5, 211.2, 215.8, 214.0, 217.3])
 returns = closes[1:] / closes[:-1] - 1
 print(returns)
 print(f"Mean: {returns.mean():.4%}, Std: {returns.std():.4%}")
-# [ 0.01666667 -0.01077283  0.02177852 -0.00834106  0.01542056]
-# Mean: 0.6948%, Std: 1.3428%
+# [ 0.01666667 -0.01077283  0.0217803  -0.00834106  0.01542056]
+# Mean: 0.6951%, Std: 1.3668%
 ```
 Slicing `closes[1:]` and `closes[:-1]` aligns "today" against "yesterday" for every position simultaneously, so the division produces the whole returns array in one vectorized step.
 
@@ -176,8 +176,8 @@ returns = closes[1:] / closes[:-1] - 1
 equity_curve = 10000 * np.cumprod(1 + returns)
 print(equity_curve)
 print(f"Final equity: ${equity_curve[-1]:,.2f}")
-# [10166.67       10057.19       10276.14       10190.42       10347.63     ]
-# Final equity: $10,347.63
+# [10166.67       10057.14       10276.19       10190.48       10347.62     ]
+# Final equity: $10,347.62
 ```
 `1 + returns` converts each return into a growth factor (e.g. 1.5% return becomes 1.015), and `np.cumprod` multiplies those factors together running left to right — exactly how compounding works.
 
@@ -219,7 +219,8 @@ z = zscore(returns)
 flagged = returns[np.abs(z) > 1.5]
 print(z)
 print(f"Flagged: {flagged}")
-# [-0.32  -0.144  -1.777   -0.216  -0.392  -0.68    3.529]
+# [ 0.06173604  0.27781218 -1.88294924  0.16977411 -0.04630203 -0.37041624
+#   1.79034518]
 # Flagged: [-0.08  0.09]
 ```
 `values.mean()` and `values.std()` are scalars, so subtracting and dividing broadcast automatically across the whole array; `np.abs(z) > 1.5` then gives the boolean mask used to pull out the extreme values.
@@ -242,6 +243,6 @@ weights = np.array([0.4, 0.35, 0.25])
 
 mean_r, vol_r = portfolio_stats(returns_matrix, weights)
 print(f"Mean: {mean_r:.4%}, Vol: {vol_r:.4%}")
-# Mean: 0.4212%, Vol: 0.7099%
+# Mean: 0.4950%, Vol: 0.1389%
 ```
 Wrapping the `@` matrix multiplication and the two aggregations in one function means any backtest or risk script can call `portfolio_stats` on any returns matrix and weight vector without re-deriving the math each time — the same reusability principle from Lesson 2, now applied to array math.
