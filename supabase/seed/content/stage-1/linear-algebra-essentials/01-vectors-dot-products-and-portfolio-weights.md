@@ -6,39 +6,57 @@ est_minutes: 25
 
 ## Theory
 
-Let's start with the object you'll use more than any other in this whole curriculum: the vector. Forget the physics-class arrows for a second. A vector is just an ordered list of numbers. If you hold four positions — say Apple, Nvidia, a Treasury bond ETF, and cash — your portfolio can be written as a vector of dollar amounts:
+Let's start with the single object you'll use more than any other in this whole curriculum: the vector.
+
+**Step 1: what a vector actually is.** Before any formula, picture something concrete. Say you hold four positions — Apple, Nvidia, a Treasury bond ETF, and cash. You could describe your holdings in a sentence ("40 thousand in Apple, 25 thousand in Nvidia..."), but math wants that same information written as an ordered list of numbers:
 
 $$v = \begin{bmatrix} 40{,}000 \\ 25{,}000 \\ 20{,}000 \\ 15{,}000 \end{bmatrix}$$
 
-That's it. Four numbers, one for each asset, in a fixed order that you define. The "order" part matters — a vector isn't a bag of numbers, it's a list where position has meaning. Position 1 is always AAPL, position 2 is always NVDA, and so on, for every vector you ever compare to this one.
+That list — four numbers, one slot per asset, in a fixed order you chose — is a vector. Formally: a **vector** is an ordered list of numbers. Nothing more exotic is going on yet. Forget any physics-class image of an arrow in space for now; in this course, a vector is simply a container for related numbers, one number per "thing" you're tracking.
 
-The first thing you do with a dollar-amount vector like this is normalize it into a **weight vector**. Divide every entry by the total portfolio value (\$100,000 here):
+The word "ordered" is doing real work here. A vector isn't a bag of numbers you can shuffle — position 1 always means AAPL, position 2 always means NVDA, and so on, for this vector and for every other vector you ever compare against it. Swap positions 1 and 2, and you no longer have the same portfolio; you have a different one where the Apple money is mislabeled as Nvidia. Fixed order is what lets two different vectors talk to each other meaningfully — you'll rely on that constantly below.
+
+**Step 2: turning dollar amounts into weights.** The dollar vector above tells you sizes, but it doesn't directly tell you *proportions* — and proportions are usually what you actually reason about ("I'm 40% in Apple"). To get there, divide every entry by the total portfolio value. Here the total is \$100,000 (40,000 + 25,000 + 20,000 + 15,000), so:
 
 $$w = \begin{bmatrix} 0.40 \\ 0.25 \\ 0.20 \\ 0.15 \end{bmatrix}$$
 
-Notice the entries sum to 1. That's not a coincidence, it's the defining property of a weight vector: it tells you what fraction of the book is riding on each asset, and the fractions have to add up to the whole book. Every portfolio you'll ever analyze — a stat-arb book, a risk-parity fund, a simple 60/40 — is, at its core, a weight vector sitting on top of a list of assets.
+This new vector is called a **weight vector**, and it has one defining property worth checking by hand: its entries sum to 1 (0.40 + 0.25 + 0.20 + 0.15 = 1.00). That's not a coincidence — dividing every piece by the whole, then adding the pieces back up, always returns you to 1, because you've just re-expressed "the whole" as "100% of itself, split into fractions." Every portfolio you will ever analyze — a stat-arb book, a risk-parity fund, a plain 60/40 — is, underneath, a weight vector sitting on top of a list of assets.
 
-Now, two operations you need cold.
+**Step 3: the two operations you need before anything else — addition and scaling.** These are simple enough that it's tempting to rush past them, but they're the seed of everything that follows, so do them once, carefully. You add two vectors **entry by entry**: add the first entries together, the second entries together, and so on. You **scale** a vector by multiplying every entry by the same number. Want to double every position size in your book? Compute $2w$ — multiply each entry of $w$ by 2. Want to merge two smaller books into one combined book? Add their dollar vectors entry by entry, asset by asset.
 
-**Vector addition and scalar multiplication.** You add vectors entry by entry, and you scale a vector by multiplying every entry by the same number. If you want to double your position sizes, you compute $2w$. If you want to combine two sub-portfolios into one book, you add their dollar vectors. This is completely mechanical, but it's the foundation for the idea that portfolios are *linear combinations* of positions — a concept that becomes important the moment you start thinking about factor exposures (lesson 3) and hedging.
+*Why this matters beyond the mechanics:* the moment you can add and scale vectors, you can describe a portfolio as a **linear combination** — some amount of this position, plus some amount of that position. That single scale-and-add idea is the seed of factor exposures in lesson 3 and hedging in lesson 4. Treat it as "too obvious to matter" now, and those later lessons will feel like brand-new ideas instead of the same idea wearing a bigger outfit.
 
-**The dot product.** This is the one operation that does more work in quant finance than any other piece of linear algebra. For two vectors $a$ and $b$ of the same length $n$:
+**Step 4: the dot product — built from a concrete number first.** Here is the one operation that does more work in quant finance than any other piece of linear algebra, so let's build it slowly instead of dropping the formula first.
+
+Suppose you own 3 shares of a stock trading at \$4, and 2 shares of another trading at 6. You already know, without any new notation, that your total value is $(3)(4) + (2)(6) = 12 + 12 = 24$ dollars: multiply each holding's share count by its price, then add the results together. That, in full, is the dot product — you just computed one without a name for it.
+
+Now the formal definition, which should feel like a label for something you already just did. For two vectors $a$ and $b$ of the same length $n$, the **dot product** is:
 
 $$a \cdot b = a^T b = \sum_{i=1}^n a_i b_i$$
 
-You multiply corresponding entries and sum the results. Geometrically, the dot product measures how much two vectors point in the same direction — it's related to the angle between them via $a \cdot b = \|a\|\|b\|\cos\theta$. But in trading, you'll use it constantly in a much more literal, arithmetic sense: it's a **weighted sum**.
+Read the summation as an instruction: multiply the first entries of $a$ and $b$ together, multiply the second entries together, ..., multiply the $n$-th entries together, then add every one of those products up. One number comes out, no matter how long the vectors are.
 
-Here's the single most important application, and the reason this lesson exists: **expected portfolio return is a dot product.** If $w$ is your weight vector and $r$ is a vector of expected (or realized) returns for the same assets in the same order, then your portfolio return is:
+There's also a geometric story worth knowing exists: the dot product relates to the angle between the two vectors via $a \cdot b = \|a\|\|b\|\cos\theta$, and it measures how much two vectors point in the same direction. You'll meet that angle relationship again once orthogonality comes up in Step 7. But day to day on a desk, you'll use the dot product in the plainer arithmetic sense above — it's a **weighted sum**.
+
+**Step 5: the payoff — expected portfolio return is a dot product.** This is the reason the lesson exists. Suppose $w$ is your weight vector (Step 2) and $r$ is a vector of expected or realized returns for the same assets, listed in the same order. Then your portfolio's return is:
 
 $$R_p = w^T r = \sum_{i=1}^n w_i r_i$$
 
-That's the whole idea of "portfolio return" compressed into one line of algebra. No matter how many assets you hold — four or four thousand — the portfolio return is always just the dot product of the weight vector and the return vector. This is why quants don't think of a portfolio as "a bunch of trades," they think of it as a single vector living in a space with as many dimensions as there are assets in the universe.
+Read it in words before you read it in symbols: multiply each asset's weight by that asset's return, then add all those products together. That's genuinely all "portfolio return" means. Whether you hold 4 assets or 4,000, the calculation never changes shape — it's always the dot product of the weight vector and the return vector. This is exactly why quants stop thinking of a portfolio as "a pile of individual trades" and start thinking of it as a single vector living in a space with one dimension per asset in the universe: once you have $w$ and $r$ as vectors, the entire performance number collapses into one dot product.
 
-A second core idea: **vector length (norm)**. The norm of a vector is $\|v\| = \sqrt{v \cdot v} = \sqrt{\sum v_i^2}$. For a weight vector, the squared norm $\|w\|^2 = \sum w_i^2$ shows up constantly as a crude concentration measure — it's the basis of the Herfindahl index used to measure how diversified (or concentrated) a portfolio is. A portfolio split evenly across $n$ names has $\|w\|^2 = 1/n$; a portfolio that's 100% one name has $\|w\|^2 = 1$. Small norm, diversified; norm close to 1, concentrated. You'll see this idea again when we get to quadratic forms and portfolio variance in lesson 8 — variance itself is built from squared terms in exactly this spirit.
+**Step 6: measuring the size of a vector — the norm.** Sometimes you don't care about direction or composition, you just want "how big is this vector overall?" The **norm** (length) of a vector answers that, and it's built directly on the dot product you just learned: take the dot product of a vector with itself, then take the square root.
 
-One more thing worth internalizing early: **orthogonality**. Two vectors are orthogonal if $a \cdot b = 0$. In trading terms, this is the mathematical definition of "market-neutral with respect to a factor" — if your position vector has zero dot product with a factor-exposure vector, you have no net exposure to that factor. A dollar-neutral long/short book, for instance, is constructed so that its weight vector's dot product with the "all ones" vector is zero: $w^T \mathbf{1} = 0$, meaning longs and shorts cancel in dollar terms. Keep that in the back of your mind — we'll build on it heavily once we get to matrices and factor models.
+$$\|v\| = \sqrt{v \cdot v} = \sqrt{\sum_i v_i^2}$$
 
-The desk-level takeaway: every time you see "portfolio return," "portfolio exposure," or "net exposure to X," someone is computing a dot product, whether they call it that or not. Getting fluent with $w^T r$ now makes matrix multiplication (which is just a bundle of dot products) feel obvious later instead of mysterious.
+Squaring every entry, adding them up, and taking the square root is the same rule that finds the length of the diagonal of a rectangle (Pythagoras) — the norm is exactly that idea extended to as many dimensions as you have entries.
+
+For a weight vector specifically, quants usually skip the square root and work with the **squared norm**, $\|w\|^2 = \sum_i w_i^2$, because that makes a genuinely useful comparison possible: it's a crude but effective concentration measure, the basis of the Herfindahl index used to gauge how diversified — or concentrated — a portfolio is. Build the intuition with two extremes before trusting the formula. A portfolio split perfectly evenly across $n$ names has every weight equal to $1/n$, so $\|w\|^2 = n \times (1/n)^2 = 1/n$ — small, and shrinking further the more names you spread across. A portfolio that's 100% one name has $\|w\|^2 = 1^2 = 1$, the largest this measure can reach. So: small squared norm means diversified, squared norm near 1 means concentrated in a few names. You'll meet this squared-term structure again in lesson 8, where portfolio variance itself is built from exactly this kind of machinery.
+
+**Step 7: orthogonality — when the dot product is exactly zero.** One special case of the dot product deserves its own name, because it shows up constantly in risk management. Two vectors are called **orthogonal** when their dot product equals zero: $a \cdot b = 0$.
+
+Why should a zero dot product mean anything to a trader? Translate it back into the weighted-sum picture from Step 4: if $a \cdot b = 0$, then whatever positive contributions some paired entries make, other paired entries exactly cancel out. In trading terms, this is the precise mathematical definition of "market-neutral with respect to a factor." If your position vector has a zero dot product with a factor-exposure vector, your net exposure to that factor is exactly zero — not "small," exactly zero. A dollar-neutral long/short book is built exactly this way: its weight vector's dot product with the "all ones" vector $\mathbf{1}$ (a vector of nothing but 1's, one per position) is zero, $w^T \mathbf{1} = 0$, which just says the longs and the shorts cancel out in dollar terms. Keep that construction in mind — it reappears once matrices and factor models arrive next lesson.
+
+**The desk-level takeaway.** Every time you hear "portfolio return," "portfolio exposure," or "net exposure to X," someone is computing a dot product, whether or not they use that word. Skip getting genuinely fluent with $w^T r$ now — comfortable enough to compute it by hand for 3 or 4 entries without hesitating — and matrix multiplication in the next lesson (which is nothing but a bundle of dot products, run many times over) will feel like a brand-new topic instead of the same skill, scaled up.
 
 ## Examples
 

@@ -6,43 +6,67 @@ est_minutes: 30
 
 ## Theory
 
-Every lesson so far has been about *rates* — how fast something changes, instant by instant. Now we flip the question: if you know the rate at every instant, how do you recover the *total accumulated amount* over a stretch of time? That's the job of the **integral**, and it turns out to be the exact inverse operation of differentiation. For a trader, this single idea underlies cumulative P&L, realized variance, and the very definition of an option's fair value as a discounted expectation.
+Every lesson so far has been about *rates* — how fast something changes, instant by instant. Now we flip the question around: if you know the rate at every instant, how do you recover the *total accumulated amount* over a stretch of time? That's the job of the **integral**, and it turns out to be the exact inverse operation of differentiation. For a trader, this single idea underlies cumulative P&L, realized variance, and the very definition of an option's fair value as a discounted expectation. As with every lesson so far, we'll build the idea from something simple before writing the general formula.
 
-**The definite integral as accumulated area.** Given a function $f(x)$, the **definite integral** of $f$ from $a$ to $b$,
+**Step 1: The simplest case — a constant rate.**
+
+If your strategy generates a constant \$100 of P&L per hour, and you run it for 3 hours, the total P&L is just $100 \times 3 = 300$ — rate times time, no calculus needed. The complication only arises when the rate *isn't* constant: it speeds up, slows down, or even goes negative at different points in time. You can no longer just multiply one number by another; you need some way to add up a rate that keeps changing, instant by instant, over the whole stretch. That's exactly the problem the integral solves.
+
+**Step 2: Building the integral from tiny slices.**
+
+Here's the intuition, in words, before any notation. Chop the time interval into a huge number of extremely thin slices. Over each tiny slice, the rate is *approximately* constant (because the slice is so thin the rate barely has room to change), so you can approximate that slice's contribution the same way as Step 1: rate at that instant, times the tiny sliver of time. Add up the contributions from every slice, and you get an approximate total. Now let the slices get thinner and thinner, without bound — in the limit, that sum becomes exact, and it's called the **definite integral** of the rate function $f(x)$ from $a$ to $b$:
 
 $$\int_a^b f(x)\,dx$$
 
-represents the (signed) area between the curve $y=f(x)$ and the $x$-axis, from $x=a$ to $x=b$. "Signed" matters: where $f(x)$ is positive, it adds positively to the area; where $f(x)$ is negative, it subtracts. Think of $f(x)$ as a rate — say, dollars of P&L earned per unit time at instant $x$ — then $\int_a^b f(x)\,dx$ is the *total* P&L accumulated between times $a$ and $b$, obtained by summing up infinitely many infinitesimally thin slices of "rate times a tiny sliver of time," $f(x)\,dx$.
+Geometrically, this quantity is the (signed) area between the curve $y=f(x)$ and the $x$-axis, from $x=a$ to $x=b$. "Signed" matters here: wherever $f(x)$ is positive, it contributes positively to the total; wherever $f(x)$ is negative, it subtracts. If $f(x)$ represents dollars of P&L earned per unit time at instant $x$, then $\int_a^b f(x)\,dx$ is the *total* P&L accumulated between times $a$ and $b$ — exactly the generalization of the constant-rate case from Step 1, now allowing the rate to vary freely.
 
-**The Fundamental Theorem of Calculus — the bridge between derivatives and integrals.** This theorem is the single most important structural fact tying together everything in this course. It says: if $F(x)$ is any function whose derivative is $f(x)$ (i.e., $F'(x) = f(x)$ — $F$ is called an **antiderivative** of $f$), then:
+**Step 3: You don't actually need to sum infinitely many slices by hand.**
+
+Summing infinitely many infinitesimal slices sounds like it should be impossibly slow to compute directly — and it would be, if you had to do it that way every time. The **Fundamental Theorem of Calculus** is the result that rescues you from ever needing to. It's the single most important structural fact tying together everything in this course, because it converts the area/summing problem in Step 2 into something you can compute in two steps.
+
+**Step 4: The Fundamental Theorem, built in two steps.**
+
+First, some vocabulary: if $F(x)$ is a function whose derivative is $f(x)$ — meaning $F'(x) = f(x)$ — then $F$ is called an **antiderivative** of $f$. It's the "reverse" of differentiation: instead of starting with a function and finding its rate of change, you start with a rate of change and ask "what function would produce this rate?"
+
+The Fundamental Theorem says: to compute the total accumulated change of a rate function $f$ over an interval $[a,b]$, find any antiderivative $F$ of $f$, then just evaluate it at the two endpoints and subtract:
 
 $$\int_a^b f(x)\,dx = F(b) - F(a)$$
 
-In words: to compute the total accumulated change of a rate function over an interval, find a function whose derivative *is* that rate, and just evaluate it at the two endpoints and subtract. This is remarkable — it converts a (conceptually infinite) summing/area problem into simple evaluation, using the "reverse" of the derivative rules from Lesson 2.
+That's genuinely remarkable when you sit with it: a problem that looked like it required summing infinitely many pieces (Step 2) collapses into evaluating one function at two points and subtracting. Finding that antiderivative is the only real work left — and that's exactly what Step 5 gives you tools for.
 
-**Basic antiderivative rules — running the power rule backward.** Since $\frac{d}{dx}x^{n+1} = (n+1)x^n$, dividing by $(n+1)$ tells us:
+**Step 5: Finding antiderivatives — running the derivative rules backward.**
+
+Since you already know $\frac{d}{dx}x^{n+1} = (n+1)x^n$ from Lesson 2's power rule, dividing both sides by $(n+1)$ tells you how to reverse it:
 
 $$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \quad (n \ne -1)$$
 
-The "$+C$" (an arbitrary constant) appears because differentiation destroys constants ($\frac{d}{dx}[F(x)+C] = F'(x)$ for any constant $C$), so when you reverse the process, you can't know which constant was originally there unless you have extra information (like a known starting value). Other essential reversed rules:
+That "$+C$" is not decoration — it's necessary. Differentiation *destroys* constants: $\frac{d}{dx}[F(x)+C] = F'(x)$ for any constant $C$ whatsoever, since a constant's own derivative is zero. So when you reverse the process and go looking for an antiderivative, you have no way of knowing which constant was originally attached — unless you have extra information, such as a known starting value, to pin it down. (You'll see exactly this "extra information resolves the constant" pattern again in Lesson 8, with initial conditions.) Two other antiderivative rules you'll use constantly:
 
 $$\int e^x\,dx = e^x + C, \qquad \int \frac{1}{x}\,dx = \ln|x| + C$$
 
-**Cumulative P&L as an integral.** If $r(t)$ is your portfolio's instantaneous rate of P&L generation at time $t$ (dollars per unit time), then your total P&L accumulated from time $0$ to time $T$ is:
+**Step 6: Applying this directly — cumulative P&L as an integral.**
+
+Put Steps 2 through 5 together on a concrete financial quantity. If $r(t)$ is your portfolio's instantaneous rate of P&L generation at time $t$ (dollars per unit time), then your total P&L accumulated from time $0$ to time $T$ is:
 
 $$\text{Total P\&L} = \int_0^T r(t)\,dt$$
 
-This is the direct financial reading of "area under the rate curve." It's also exactly why cumulative P&L charts (the classic upward- or downward-drifting line every trader watches) are, mathematically, the integral (the running antiderivative) of the daily P&L series — and conversely, daily P&L is the *derivative* (or, in discrete time, the difference) of cumulative P&L. Integration and differentiation are simply inverse operations applied to the same underlying process, viewed from opposite directions.
+This is the direct financial reading of "area under the rate curve" from Step 2. It's also exactly why a cumulative P&L chart — the classic upward- or downward-drifting line every trader watches — is, mathematically, the running antiderivative of the daily P&L series; and conversely, daily P&L is the *derivative* (or, in discrete time, the day-to-day difference) of cumulative P&L. Integration and differentiation are simply the same underlying process, viewed from opposite directions.
 
-**Expected value as an integral — the bridge to option pricing.** If $X$ is a continuous random variable (say, a stock's terminal price) with probability density function $p(x)$, its expected value is:
+**Step 7: A second application — expected value, and the bridge to option pricing.**
+
+Here's a less obvious place the same machinery shows up. If $X$ is a continuous random variable — say, a stock's terminal price — its behavior is described by a **probability density function** $p(x)$, a function where the area under $p$ between any two values tells you the probability $X$ falls in that range. The **expected value** of $X$, its probability-weighted average outcome, is defined as an integral:
 
 $$E[X] = \int_{-\infty}^{\infty} x\,p(x)\,dx$$
 
-An option's fair value under risk-neutral pricing is, at its core, exactly this kind of integral: the discounted expected value of the payoff, integrated (weighted-averaged) over every possible terminal stock price, using the risk-neutral probability density. You don't need to be able to solve the Black-Scholes integral by hand to appreciate the structural point: **"expected payoff" is fundamentally an integral**, because you're summing (continuously) the payoff at every possible outcome, each weighted by how likely that outcome is. This is precisely why option pricing formulas, at the theoretical level, are written as integrals before anyone ever simplifies them into closed forms like Black-Scholes.
+Why an integral? Because you're doing exactly the same "sum up infinitely many tiny contributions" operation from Step 2 — except now, instead of summing "rate times a sliver of time," you're summing "outcome value times its sliver of probability," across every possible outcome. An option's fair value under risk-neutral pricing is, at its core, exactly this kind of integral: the discounted expected value of the payoff, weighted by the risk-neutral probability density across every possible terminal stock price. You don't need to be able to solve the full Black-Scholes integral by hand to take the structural point away: **"expected payoff" is fundamentally an integral**, for the same reason cumulative P&L is — you're continuously summing something over a range, each piece weighted appropriately.
 
-**Realized variance as an integral (a preview, not full stochastic calculus).** In continuous-time finance, the realized variance of a price path over $[0,T]$ is conceptually $\int_0^T \sigma(t)^2\,dt$, i.e., the accumulated instantaneous variance rate over time. Variance swaps are literally structured to pay out based on an estimate of exactly this integral. You don't need stochastic calculus to appreciate the pattern: whenever you hear "accumulated," "cumulative," "total realized," or "integrated" in a quant finance context, you should immediately think "this is being defined as an integral of some instantaneous rate."
+**Step 8: A preview — realized variance is the same idea again.**
 
-**Numerical integration — when you can't find a clean antiderivative.** Many real-world functions (complex payoff structures, empirically-estimated densities) don't have a nice closed-form antiderivative. In practice, quants approximate definite integrals numerically — using methods like the trapezoidal rule or Monte Carlo simulation (which approximates an integral of an expectation by averaging over many random draws). We won't derive these numerical methods in detail here, but it's important to know they exist precisely *because* the Fundamental Theorem of Calculus doesn't always give you a convenient closed-form $F(x)$ to evaluate — sometimes you need to approximate the area directly.
+In continuous-time finance, the realized variance of a price path over $[0,T]$ is conceptually $\int_0^T \sigma(t)^2\,dt$ — the accumulated instantaneous variance rate over time, exactly the same "rate accumulated into a total" pattern as Step 6, just with a variance rate in place of a P&L rate. Variance swaps are literally structured to pay out based on an estimate of exactly this integral. You don't need stochastic calculus to appreciate the pattern: whenever you hear "accumulated," "cumulative," "total realized," or "integrated" in a quant finance context, that's your cue to immediately think "this is being defined as an integral of some instantaneous rate."
+
+**Step 9: When there's no clean antiderivative to find.**
+
+Everything above assumed you could find a tidy closed-form antiderivative $F(x)$. Many real-world functions — complex payoff structures, empirically-estimated densities — simply don't have one. In practice, quants approximate definite integrals numerically instead, using methods like the trapezoidal rule (approximating the area with a series of straight-line slices) or Monte Carlo simulation (approximating an integral of an expectation by averaging over many random draws). We won't derive these numerical methods in detail here, but it's worth knowing they exist precisely *because* the Fundamental Theorem doesn't always hand you a convenient $F(x)$ — sometimes the only option is to approximate the area directly, going back to something closer to Step 2's original slicing idea.
 
 **Why this lesson matters even though a lot of quant modeling happens numerically.** In practice, much real trading-desk work uses numerical methods rather than hand-computed antiderivatives. But understanding integrals analytically — what they represent, how they invert derivatives, why "expected value" and "cumulative total" are integrals — is what lets you *interpret* those numerical outputs correctly, sanity-check a Greeks-based P&L reconciliation, and recognize when a "cumulative" quantity in a report is fundamentally an integral of something you already understand as a rate.
 

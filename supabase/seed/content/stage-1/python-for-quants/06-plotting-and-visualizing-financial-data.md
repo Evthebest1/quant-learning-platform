@@ -6,9 +6,9 @@ est_minutes: 25
 
 ## Theory
 
-A number in a table is a claim. A chart is evidence. When you tell a PM "the strategy's drawdown was manageable," they will believe the equity curve before they believe your sentence. Plotting isn't decoration on top of your analysis — for a lot of quant work, it *is* the analysis, because the human eye catches regime changes, outliers, and structural breaks that summary statistics can hide entirely (this is the entire lesson behind Anscombe's quartet: wildly different datasets can share identical means, variances, and correlations).
+**Why plotting isn't optional.** A number in a table is a claim. A chart is evidence. Tell a PM "the strategy's drawdown was manageable" and they'll trust the equity curve before they trust your sentence. For a lot of quant work, plotting isn't decoration layered on top of the analysis — it *is* the analysis, because the human eye catches regime changes, outliers, and structural breaks that summary statistics can hide completely. (This is the entire lesson behind Anscombe's quartet: four datasets with identical means, variances, and correlations that look nothing alike once plotted.)
 
-We'll use matplotlib, the standard plotting library that pandas builds directly on top of. The most basic pattern:
+**The tool, and the pattern to adopt from day one.** We'll use matplotlib, the standard Python plotting library, which pandas builds directly on top of. Before looking at the "shortcut" version, learn the explicit version, because it's what the shortcut is secretly doing for you:
 
 ```python
 import matplotlib.pyplot as plt
@@ -25,9 +25,17 @@ ax.set_ylabel("Price ($)")
 plt.show()
 ```
 
-The `fig, ax = plt.subplots()` pattern is worth adopting as your default, even for a single simple chart, over the older `plt.plot(...)` shortcut — `fig` is the overall canvas, `ax` is the actual set of axes you draw on, and having `ax` explicitly means you can add more series, annotations, or a second panel later without restructuring your code. Since pandas Series and DataFrames have a built-in `.plot()` method that wraps matplotlib, you'll often write the even shorter `prices.plot(ax=ax, title="Price History")` — same result, less boilerplate, and it automatically uses the index as the x-axis.
+Two objects come out of `plt.subplots()`, and it's worth knowing what each one is: `fig` is the overall canvas — the whole figure, potentially holding several charts — and `ax` is one actual set of axes you draw onto. Why bother with two objects for a single simple chart? Because having `ax` explicitly means that later, when you want to add a second line, an annotation, or a second panel, you're extending code you already have rather than restructuring it from scratch. Adopt this `fig, ax = plt.subplots()` pattern as your default from the start, even for the simplest chart.
 
-The chart type you'll draw constantly is a **line chart of an equity curve** — this is the single most important visualization in all of quant finance, because it tells you at a glance whether a strategy's returns compound smoothly or lurch through violent drawdowns that a Sharpe ratio alone would hide:
+Since pandas Series and DataFrames have a built-in `.plot()` method that wraps matplotlib for you, you'll often write the shorter form instead:
+
+```python
+prices.plot(ax=ax, title="Price History")
+```
+
+Same result, less boilerplate — and it automatically uses the Series' index (your dates) as the x-axis, which is exactly what you want for time series.
+
+**The single most important chart in quant finance: the equity curve.** An equity curve just plots a portfolio's value over time, and it's the chart you'll draw constantly, because it shows at a glance whether a strategy's returns compound smoothly or lurch through violent drawdowns — something a single Sharpe ratio number can hide entirely.
 
 ```python
 returns = prices.pct_change().fillna(0)
@@ -39,7 +47,7 @@ ax.set_ylabel("Portfolio Value")
 plt.show()
 ```
 
-Right behind the equity curve in importance is the **drawdown chart** — plotting how far below the running peak you are at every point, usually as a filled area so the eye immediately registers depth and duration of pain:
+**Right behind it in importance: the drawdown chart.** A drawdown is how far below the running peak the equity curve currently sits. Plotting it as a *filled* area, rather than a plain line, matters for a specific reason: your eye reads a shaded region's depth and duration far more naturally than it reads a thin line's distance from an axis, and depth-and-duration-of-pain is exactly what a drawdown chart needs to communicate instantly.
 
 ```python
 running_max = equity_curve.cummax()
@@ -52,9 +60,9 @@ ax.set_ylabel("Drawdown (%)")
 plt.show()
 ```
 
-`ax.fill_between` shades the area between the drawdown line and zero — far more visually informative than a plain line for something you want to read as "depth of damage," since your eye reads filled area more naturally than a thin line's distance from an axis.
+`ax.fill_between` shades the area between the drawdown line and zero — that's the mechanism behind the visual effect just described.
 
-For distributions — like the shape of a strategy's daily returns, which matters enormously for understanding tail risk — use a **histogram**:
+**Histograms: seeing the shape of a distribution, not just its average.** A mean return tells you the center of a distribution; it tells you nothing about the shape around that center — and shape is exactly what matters for tail risk. A **histogram** groups values into buckets ("bins") and shows how many observations fall into each one, which is how you see that shape directly:
 
 ```python
 fig, ax = plt.subplots(figsize=(7, 4))
@@ -65,9 +73,9 @@ ax.set_ylabel("Frequency")
 plt.show()
 ```
 
-The `bins` parameter controls granularity — too few bins hides structure, too many makes the shape noisy and hard to read; 20-50 bins is a reasonable starting range for a few years of daily data.
+The `bins` parameter controls how many buckets you split the data into, and it's a genuine tradeoff: too few bins hides real structure by lumping too much together, too many makes the shape noisy and hard to read because each bin has too few observations to be meaningful. For a few years of daily data, 20-50 bins is a reasonable starting range.
 
-When comparing two assets or a strategy against a benchmark, put multiple lines on the same axes with a legend:
+**Comparing series: multiple lines need a legend.** When you're comparing a strategy against a benchmark, or two strategies against each other, put both lines on the same axes:
 
 ```python
 fig, ax = plt.subplots(figsize=(9, 4))
@@ -78,9 +86,9 @@ ax.set_title("Strategy vs. Benchmark")
 plt.show()
 ```
 
-Always include a legend the moment you have more than one series on a chart — an unlabeled multi-line chart is close to useless to anyone but the person who just made it.
+The `label=` argument on each `.plot()` call and the single `ax.legend()` at the end work together: `label` names each series, and `legend()` actually draws the little labeled key on the chart. Skip either one and you have an unlabeled multi-line chart — which is close to useless to anyone but the person who just made it, since there's no way to tell which line is which. Always add a legend the moment a chart has more than one series.
 
-A subplot grid lets you put several related charts together — for instance, equity curve on top and drawdown underneath, sharing the same x-axis so a reader can visually line up a drawdown period with what the equity curve was doing at that exact time:
+**Stacking related charts: subplot grids.** Sometimes you want two charts read together — equity curve on top, drawdown directly below, so a reader can visually line up a drawdown period with exactly what the equity curve was doing at that same moment. `plt.subplots()` can create a grid of multiple panels instead of just one:
 
 ```python
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
@@ -91,11 +99,11 @@ plt.tight_layout()
 plt.show()
 ```
 
-`sharex=True` locks the two panels' x-axes together — zoom or pan one and the other follows, which is exactly the behavior you want when the two charts describe the same timeline. `plt.tight_layout()` is a small habit worth always including at the end of a multi-panel figure — it automatically fixes overlapping titles and labels that would otherwise get clipped.
+Two details worth understanding rather than copying blindly. `sharex=True` locks the two panels' x-axes together, so zooming or panning one moves the other in sync — exactly the behavior you want when both charts describe the same timeline. `plt.tight_layout()`, called once at the end, automatically fixes titles and axis labels that would otherwise overlap or get clipped between the two panels; it's a small habit worth including on every multi-panel figure you build.
 
-A last practical note, specific to working in this kind of notebook/browser environment: avoid anything that needs a native GUI window or file-system popups — stick to `plt.show()` (or simply letting the figure render inline) and, if you ever need to save a chart, `fig.savefig("chart.png")` writes directly to a file rather than opening an interactive window. Everything in this lesson runs cleanly in a sandboxed Python environment with no native OS dependencies.
+**A note on the environment you're working in.** In this notebook/browser-based environment, avoid anything that expects a native GUI window or file-system popup — stick to `plt.show()` (or simply letting the figure render inline), and if you ever need to save a chart, `fig.savefig("chart.png")` writes it directly to a file rather than opening an interactive window. Everything in this lesson runs cleanly with no native OS dependencies.
 
-The discipline to build here: for any nontrivial piece of analysis, plot before you conclude. A weird-looking Sharpe ratio, an unexpectedly flat correlation, a suspicious mean return — nine times out of ten, plotting the underlying series immediately shows you why, whether that's a bad data point, a regime shift, or a real and interesting result.
+**The discipline to build.** For any nontrivial piece of analysis, plot before you conclude. A weird-looking Sharpe ratio, an unexpectedly flat correlation, a suspicious mean return — nine times out of ten, plotting the underlying series immediately shows you why: a bad data point, a regime shift, or occasionally, a real and interesting result you'd have talked yourself out of trusting.
 
 ## Examples
 

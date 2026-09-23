@@ -6,9 +6,11 @@ est_minutes: 25
 
 ## Theory
 
-Every quant tool you'll ever build — a backtester, a risk model, a signal generator — is made of the same handful of Python building blocks: variables, numbers, strings, lists, dictionaries, and control flow. Before we touch NumPy or pandas, you need these basics to be reflexive, because you'll be leaning on them constantly, often buried three layers deep inside a function you wrote six months ago at 2am before a desk review.
+Every quant tool you'll build — a backtester, a risk model, a signal generator — is made of the same small set of Python building blocks: variables, numbers, strings, lists, dictionaries, and control flow. Before touching NumPy or pandas, these need to become reflexive, because you'll lean on them constantly, often three layers deep inside a function you wrote six months ago before a desk review. We'll go through each piece one at a time, building up from the plainest possible idea to the code you'll actually type.
 
-Let's start with numbers, because prices and returns are numbers, and Python has an easy trap here. Python has `int` (whole numbers) and `float` (decimals). Division with `/` always gives you a float:
+**Numbers, one type at a time.** Python has two kinds of numbers you'll use constantly: `int` (a whole number, like `5` or `-3`, with no decimal point) and `float` (a number with a decimal component, like `5.0` or `101.50`). Prices and returns are always floats, because prices move in fractions of a dollar. The one trap worth knowing up front: in Python, dividing with `/` *always* produces a float, even if both numbers happen to be whole — so `100 / 100` gives you `1.0`, not `1`.
+
+That matters because the single most common calculation on a trading desk is a *return*: how much a price changed, expressed as a fraction. In words, before any code: take today's price, divide by yesterday's price, and subtract 1. Dividing gives you "how many times bigger today's price is" (e.g. `1.015` means today is 1.5% bigger); subtracting 1 converts that into "how much bigger," which is the number you actually want to report.
 
 ```python
 price_today = 101.50
@@ -17,28 +19,41 @@ simple_return = price_today / price_yesterday - 1
 print(simple_return)  # 0.015 -> a 1.5% daily return
 ```
 
-That's a 1.5% return. Trivial, but this exact line — `today / yesterday - 1` — is the single most-typed line of code on any trading desk. Get comfortable with it.
+That's a 1.5% return. This exact line — `today / yesterday - 1` — is the single most-typed line of code on any trading desk. Get comfortable with it before moving on.
 
-Strings matter because real market data is messy: ticker symbols, exchange codes, dates as text before you parse them. A few operations you'll use constantly:
+**Strings, built up piece by piece.** A string is just text — a ticker symbol, an exchange code, a date before you've parsed it into a real date object. Real market data arrives messy, so you'll clean strings constantly. Two methods you'll use on almost every string you touch: `.strip()` removes whitespace from the ends, and `.upper()` converts to uppercase. You can chain them, running one right after the other:
 
 ```python
 ticker = "  aapl "
 clean_ticker = ticker.strip().upper()  # "AAPL"
+```
+
+Once you have clean values, you'll usually want to combine them into a readable message. An f-string — written `f"..."` — lets you drop a variable directly into a string by wrapping it in curly braces:
+
+```python
 message = f"{clean_ticker} moved {simple_return:.2%} today"
 print(message)  # "AAPL moved 1.50% today"
 ```
 
-The f-string (`f"..."`) is how you'll format almost every piece of output you produce — P&L reports, log lines, alerts. The `:.2%` format spec turns 0.015 into "1.50%" automatically; learn that one now, you'll type it forever.
+The `:.2%` part is a *format spec* — a mini-instruction telling Python "treat this number as a percentage, with 2 decimal places." It's what turns the raw number `0.015` into the readable string `"1.50%"`. You'll type `:.2%` and its cousins so often in P&L reports and log lines that it's worth memorizing now.
 
-Now, lists. A list is an ordered, mutable sequence — think of a column of daily closing prices:
+**Lists: an ordered sequence you can index into.** A list is Python's basic container for an ordered, mutable sequence of values — think of a column of daily closing prices, in order:
 
 ```python
 closes = [100.00, 101.50, 99.80, 102.30, 103.10]
 ```
 
-You index from zero: `closes[0]` is 100.00, `closes[-1]` (negative indexing) is the most recent price, 103.10. Slicing gives you a sub-sequence: `closes[1:3]` gives `[101.50, 99.80]`. This is the same slicing syntax you'll later use on NumPy arrays and pandas Series, so internalize it here where the mechanics are simple.
+*Indexing* means picking out one element by its position. Python counts positions starting at 0, so `closes[0]` is the first price, `100.00`. Negative indices count from the end, so `closes[-1]` is the most recent price, `103.10` — extremely useful when you don't know or care how long the list is, only that you want "the latest one."
 
-A very common quant pattern is computing something from *pairs* of consecutive elements — like day-over-day returns from a list of closes:
+*Slicing* means pulling out a sub-sequence rather than a single value, using `start:stop`. `closes[1:3]` gives you `[101.50, 99.80]` — starting at index 1, stopping *before* index 3. This is the same slicing syntax you'll use later on NumPy arrays and pandas Series, so it's worth getting comfortable with the mechanics here, where there's nothing else going on to confuse you.
+
+Now that you can index and slice, here's a genuinely common quant task: turning a list of prices into a list of day-over-day returns. Walking through it as explicit steps:
+
+**Step 1:** You need, for every day except the first, that day's price and the previous day's price. There's no "previous day" for the very first price, so the loop starts at index 1, not index 0.
+
+**Step 2:** For each index `i` from 1 onward, apply the same return formula from above: `closes[i] / closes[i - 1] - 1`.
+
+**Step 3:** Collect each computed return into a new, empty list as you go, using `.append()`.
 
 ```python
 returns = []
@@ -49,22 +64,32 @@ print(returns)
 # [0.015, -0.01675..., 0.02505..., 0.00782...]
 ```
 
-This loop-and-append pattern is correct, and it's exactly what NumPy and pandas exist to replace with a single vectorized line later — but you need to understand *why* it's slow and clunky before "vectorization" means anything to you. For now, this is honest, readable code.
+This loop-and-append pattern is correct and readable, and it's exactly what NumPy and pandas exist to replace with a single vectorized line later. But "vectorization" won't mean anything to you as a shortcut until you've felt, hands-on, what the loop version is actually doing — so sit with this version first.
 
-Dictionaries are your key-value lookup tool — perfect for things like a mapping from ticker to price, or a single trade record:
+**Dictionaries: looking things up by name instead of by position.** A list is great when order matters and you access things by position; a dictionary is for when you want to look things up by a meaningful key instead, like a ticker symbol:
 
 ```python
 last_price = {"AAPL": 103.10, "MSFT": 415.20, "NVDA": 118.50}
 print(last_price["MSFT"])  # 415.20
+```
 
+A dictionary can also represent a single structured record — one trade, one position — where each key names a different field:
+
+```python
 trade = {"ticker": "AAPL", "side": "BUY", "qty": 500, "price": 103.10}
 notional = trade["qty"] * trade["price"]
 print(notional)  # 51550.0
 ```
 
-You'll use dictionaries constantly to represent one row of data — one trade, one position, one order — before you graduate to representing many rows as a pandas DataFrame.
+You'll use dictionaries constantly to represent one row of data — one trade, one order — before you graduate to representing *many* rows at once as a pandas DataFrame.
 
-Control flow — `if`/`elif`/`else` and loops — is how you encode rules. A simple risk check:
+**Control flow: encoding a rule as a decision.** `if`, `elif` ("else if"), and `else` let your code make different choices depending on a condition. A simple risk check, built up step by step:
+
+**Step 1:** Decide the strictest condition — the one that should block everything else — and check it first: is the position over the hard limit?
+
+**Step 2:** If not, check a looser condition: is it getting close to the limit?
+
+**Step 3:** If neither, everything's fine.
 
 ```python
 position_limit = 10000
@@ -78,11 +103,17 @@ else:
     print("OK")
 ```
 
-Notice the ordering: check the strictest condition first. This "check the tightest bound first" pattern shows up everywhere in risk code — get it right here and it'll save you from subtle bugs later where a loose check accidentally masks a tight one.
+Why check the strictest condition first? If you reversed the order and checked the "near limit" warning before the hard "over limit" block, an over-limit position would technically satisfy both conditions — and Python stops at the *first* one that matches, so it would silently print a mere warning for something that should have been blocked. This "check the tightest bound first" pattern shows up everywhere in risk code; getting it right here saves you from that exact class of bug later.
 
-Last piece: booleans and comparisons combine with `and`, `or`, `not` — not `&&`/`||` like some other languages. `current_notional > 0 and current_notional < position_limit` is valid Python; the C-style operators simply don't exist here (you'll meet `&` and `|` again in NumPy/pandas, but they mean something different there — bitwise/elementwise operators, not boolean logic on scalars).
+**Booleans and comparisons.** Conditions like `current_notional > position_limit` evaluate to `True` or `False` — Python's boolean type. To combine multiple conditions, Python uses the words `and`, `or`, and `not`, not the `&&`/`||` symbols you may have seen in other languages:
 
-That's genuinely most of what you need before we speed things up with arrays. The mental model to keep: a list of numbers plus a loop can compute anything a quant needs — it's just slow and verbose. Every later lesson is about doing the same computations more concisely and more efficiently, not about doing fundamentally new things.
+```python
+current_notional > 0 and current_notional < position_limit
+```
+
+Hold onto that detail: you'll meet `&` and `|` again once you reach NumPy and pandas, but there they mean something different (an elementwise operation applied across a whole array), not boolean logic on a single value — a distinction that trips people up if you don't flag it now.
+
+That's most of what you need before we speed things up with arrays. The mental model to keep: a list of numbers plus a loop can compute anything a quant needs — it's just slow and verbose. Every lesson from here on is about doing the same computations more concisely and more efficiently, not about doing fundamentally new things.
 
 ## Examples
 

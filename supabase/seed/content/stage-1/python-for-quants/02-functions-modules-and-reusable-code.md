@@ -6,40 +6,54 @@ est_minutes: 25
 
 ## Theory
 
-Here's a pattern you'll see on every real desk: someone writes a one-off script to compute a Sharpe ratio for a report, and six months later that same block of code has been copy-pasted into four different notebooks, each with a slightly different bug because someone "fixed something" in only one copy. Functions exist to prevent exactly this. A function is a named, reusable piece of logic — write the calculation once, call it everywhere, fix it once when you find a bug.
+**Why functions exist, told through a scenario.** Picture this: someone on the desk writes a quick script to compute a Sharpe ratio for a report. Six months later, that same block of code has been copy-pasted into four different notebooks — and along the way, someone "fixed a bug" in only one of the four copies. Now four versions of "the same" calculation quietly disagree with each other, and nobody notices until numbers stop matching. A **function** is Python's tool for preventing exactly this: a named, reusable piece of logic that you write once and call everywhere, so that fixing a bug means fixing it in exactly one place.
 
-The basic shape:
+**Step 1: define it.** Here's the smallest possible function — turning the return formula from Lesson 1 into something reusable:
 
 ```python
 def daily_return(price_today, price_yesterday):
     return price_today / price_yesterday - 1
 ```
 
-`def` starts the definition, the parentheses hold the inputs (parameters), and `return` sends a value back to whoever called the function. Calling it is just `daily_return(101.5, 100.0)`, which evaluates to `0.015`.
+Three parts to notice individually. `def` starts the definition and names the function (`daily_return`). The parentheses list its **parameters** — the inputs it needs, here `price_today` and `price_yesterday`. `return` is the keyword that sends a value back out to whoever called the function; without it, the function would run but hand nothing back.
 
-Parameters can have default values, which is enormously useful for quant code where you often want a "usual" setting but occasionally need to override it:
+**Step 2: call it.** Defining a function does nothing by itself — it just teaches Python the recipe. To actually run it, you *call* it by name with real values in place of the parameters:
+
+```python
+daily_return(101.5, 100.0)  # evaluates to 0.015
+```
+
+**Default parameter values — one "usual" setting, overridable.** Often a function has a value that's almost always the same but occasionally needs to change. Python lets you give a parameter a **default value** — a value it uses automatically if the caller doesn't supply one:
 
 ```python
 def annualize_return(period_return, periods_per_year=252):
     return (1 + period_return) ** periods_per_year - 1
 ```
 
-Call `annualize_return(0.001)` and Python assumes 252 trading days. Call `annualize_return(0.02, periods_per_year=12)` when you're annualizing a monthly return instead. This is far safer than writing two separate functions or, worse, remembering to change a magic number by hand every time.
+Call `annualize_return(0.001)` and Python assumes 252 trading days, since you didn't say otherwise. Call `annualize_return(0.02, periods_per_year=12)` when you're annualizing a monthly return instead. Why does this matter beyond convenience? Because the alternative — writing two separate functions, or remembering to hand-edit a hardcoded `252` every time you need something different — is exactly the kind of manual step a busy desk eventually forgets, producing a silently wrong annualized number.
 
-Functions can return more than one value, which Python handles via tuples:
+**Returning more than one value.** Sometimes a single calculation naturally produces several results at once — say, a return series' average *and* its spread. Python lets a function return multiple values by separating them with commas, which bundles them into a **tuple** (an ordered, fixed group of values):
 
 ```python
 def return_stats(returns):
     avg = sum(returns) / len(returns)
     spread = max(returns) - min(returns)
     return avg, spread
+```
 
+To use both values, you *unpack* the tuple into two named variables in one line:
+
+```python
 mean_r, spread_r = return_stats([0.01, -0.02, 0.03])
 ```
 
-This "unpacking" pattern — `a, b = some_function(...)` — is idiomatic Python and shows up constantly once you're returning multiple diagnostics from a single calculation (mean and volatility, best and worst trade, entry and exit signal).
+This `a, b = some_function(...)` pattern is idiomatic Python, and you'll reach for it constantly once you're returning multiple diagnostics from one calculation — mean and volatility, best and worst trade, entry and exit signal.
 
-Now, why does this matter for *organizing* a project, not just writing one function? Because as your codebase grows past a handful of functions, you don't want them all crammed into one script. Python lets you split code across files called **modules**. If you have a file `metrics.py` containing your `daily_return` and `annualize_return` functions, any other file in the same folder can do:
+**Modules: splitting code across files, one step at a time.** As your codebase grows past a handful of functions, cramming them all into one script becomes unmanageable. Python's answer is the **module** — any `.py` file is automatically a module, and its functions become available to other files. Concretely:
+
+**Step 1:** Put your reusable functions in their own file — say, `metrics.py` — containing `daily_return` and `annualize_return`.
+
+**Step 2:** From a different file in the same folder, bring that file's functions into scope with `import`:
 
 ```python
 import metrics
@@ -47,7 +61,7 @@ import metrics
 r = metrics.daily_return(101.5, 100.0)
 ```
 
-or import specific names directly:
+**Step 3 (an alternative to Step 2):** If you'd rather not prefix every call with `metrics.`, import specific names directly:
 
 ```python
 from metrics import daily_return, annualize_return
@@ -55,9 +69,9 @@ from metrics import daily_return, annualize_return
 r = daily_return(101.5, 100.0)
 ```
 
-This is the mechanism behind essentially every library you'll use — `import numpy as np` and `import pandas as pd` are the exact same idea, just importing code someone else wrote instead of your own `metrics.py`. Understanding modules demystifies imports: a library is just someone else's well-organized functions, bundled up and installable.
+Why does this matter beyond your own files? Because this is the *exact* mechanism behind every library you'll ever use — `import numpy as np` and `import pandas as pd` are doing precisely what `import metrics` does above, just importing code someone else wrote instead of your own. Once you understand modules, "a library" stops being a mysterious black box and becomes simply someone else's well-organized functions, bundled up and made installable.
 
-A word on docstrings and naming, because "reusable" code has to be *readable* by future-you and by teammates, not just runnable. A docstring is a string literal right after the `def` line that documents what the function does:
+**Docstrings: writing for future-you.** "Reusable" only helps if the code is also *readable* — by a teammate, or by you in six months with no memory of why you wrote it this way. A **docstring** is a string placed immediately after the `def` line, describing what the function does, its inputs, and what it returns:
 
 ```python
 def sharpe_ratio(returns, risk_free_rate=0.0, periods_per_year=252):
@@ -75,9 +89,9 @@ def sharpe_ratio(returns, risk_free_rate=0.0, periods_per_year=252):
     return (mean_excess / std) * (periods_per_year ** 0.5)
 ```
 
-Six months from now, when a teammate calls this function and gets a weird number, the docstring is what saves them from having to reverse-engineer your math. On a desk, undocumented "magic" functions are a liability — someone eventually trusts a number they shouldn't.
+What would go wrong without it? Six months from now, a teammate calls this function, gets a weird number, and has no way to check whether they misunderstood an input — so they either guess or reverse-engineer your math line by line. On a desk, an undocumented "magic" function is a liability: someone eventually trusts a number they shouldn't have.
 
-Finally, a practical convention worth adopting immediately: keep functions small and focused on **one job**. `sharpe_ratio` computes a Sharpe ratio — it shouldn't also fetch data from a file or print a report. This separation (sometimes called "single responsibility") is what makes functions testable and composable: you can call `sharpe_ratio` from a backtester, a live dashboard, or a unit test, because it doesn't assume anything about where its input came from or what happens to its output. We'll build on this composability heavily once we get to pandas and building actual analysis pipelines.
+**One job per function.** A last, practical convention: keep each function focused on doing exactly **one job**. `sharpe_ratio` computes a Sharpe ratio — it shouldn't also fetch data from a file or print a report. This is sometimes called the "single responsibility" principle, and the payoff is concrete: a function that does only one thing can be called from a backtester, a live dashboard, or a test, because it never assumes anything about where its input came from or what happens to its output afterward. We'll lean on this composability heavily once we reach pandas and start building real analysis pipelines.
 
 ## Examples
 

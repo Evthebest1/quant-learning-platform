@@ -6,7 +6,9 @@ est_minutes: 30
 
 ## Theory
 
-NumPy gave you fast, uniform arrays. But real market data is rarely a clean, single-typed grid — it's a table with dates, tickers, prices, volumes, and it has *labels* you need to keep track of. That's what pandas is for. Its two core objects are the **Series** (a labeled 1D array — think one column, with an index) and the **DataFrame** (a labeled 2D table — think a full spreadsheet, with rows and columns both carrying labels).
+**Why pandas, when NumPy already exists.** NumPy gave you fast, uniform arrays — but real market data is rarely a clean, single-typed grid. It's a table: dates down the side, tickers across the top, prices and volumes filling it in, and crucially, *labels* attached to every row and column that you need to keep track of. NumPy arrays don't know or care what date row 3 belongs to; pandas is built specifically to fix that.
+
+**Two objects, introduced one at a time.** Pandas has two core objects. A **Series** is a labeled, one-dimensional array — think of it as a single column, where every value has an attached label (usually a date). A **DataFrame** is a labeled, two-dimensional table — think a full spreadsheet, where both rows and columns carry labels. Start with the Series, since a DataFrame is really just several Series bundled together.
 
 ```python
 import pandas as pd
@@ -24,9 +26,9 @@ print(closes)
 Freq: B, dtype: float64
 ```
 
-That index is the whole point — every value knows what date it belongs to, and pandas will align data by that index automatically when you combine Series, which saves you from a huge class of bugs where two arrays get silently misaligned (day 3 of one array lining up with day 5 of another).
+That attached `index` — the column of dates on the left — is the entire point of a Series. Why does it matter? Because pandas uses it to **align** data automatically whenever you combine two Series: it matches values up by their actual date labels, not by their raw position in the list. This quietly prevents a whole class of bug that's easy to hit with plain NumPy arrays, where day 3 of one array can silently end up lined up against day 5 of another with nothing to warn you.
 
-Arithmetic on a Series works exactly like NumPy — it's vectorized — but the index comes along for the ride:
+**From price to return: `.shift()`, introduced before the shortcut.** Arithmetic on a Series works exactly like NumPy — it's vectorized — but the index rides along. To compute a return, you first need "yesterday's price, lined up against today's row." That's what `.shift(1)` does: it moves every value forward by one position, so that when you then divide, each row is comparing today against the value that used to be one row above it.
 
 ```python
 returns = closes / closes.shift(1) - 1
@@ -41,62 +43,73 @@ print(returns)
 Freq: B, dtype: float64
 ```
 
-`.shift(1)` moves every value forward by one position — "yesterday's price, aligned to today's row." This replaces the `closes[1:] / closes[:-1]` slicing trick from NumPy with something more explicit and, importantly, something that keeps dates attached, and it correctly produces `NaN` (Not a Number, pandas' missing-value marker) for the first row, since there's no prior day to compare against. We'll deal with `NaN` properly in the next lesson — for now, know that it appears naturally whenever an operation has nothing to compute against.
+Notice the first row is `NaN` ("Not a Number," pandas' marker for missing data) — there's no prior day for the very first row to divide against, so pandas correctly refuses to invent one. This is expected, not a bug, and it will come up constantly; we deal with `NaN` properly in the next lesson. In practice, you won't write the shift-and-divide by hand — pandas gives you a built-in shortcut, `pct_change()`, that does exactly this in one call, which you'll meet below.
 
-A **DataFrame** is a dict-like collection of Series sharing the same index — literally, a DataFrame is a set of columns:
+**DataFrame: a dictionary of columns sharing one index.** A DataFrame is best understood as a dict-like collection of Series that all share the same index — literally, a set of named columns:
 
 ```python
 data = pd.DataFrame({
     "close": [100.0, 101.5, 99.8, 102.3, 103.1],
     "volume": [1_200_000, 980_000, 1_500_000, 1_100_000, 1_050_000],
 }, index=dates)
-print(data)
-```
-```
-              close   volume
-2024-01-02  100.0  1200000
-2024-01-03  101.5   980000
-2024-01-04   99.8  1500000
-2024-01-05  102.3  1100000
-2024-01-08  103.1  1050000
 ```
 
-Column access is `data["close"]` (returns a Series); adding a new column is just assignment: `data["return"] = data["close"].pct_change()` — `pct_change()` is pandas' built-in equivalent of the shift-and-divide we did manually above, and it's the version you should actually use in real code.
+Accessing one column, `data["close"]`, hands you back a Series — exactly the object you already know how to work with. Adding a new column is just assignment, and this is where `pct_change()` earns its keep:
 
-Row selection uses two accessors that trip up almost everyone at first: `.loc` selects by **label** (the actual index value, e.g. a date), and `.iloc` selects by **integer position** (like list indexing), regardless of what the labels are:
+```python
+data["return"] = data["close"].pct_change()
+```
+
+**Selecting rows: two accessors, and why they're easy to confuse.** Pandas gives you two ways to pull out rows, and almost everyone mixes them up at first, so it's worth learning the distinction deliberately rather than by trial and error.
+
+- `.loc` selects by **label** — the actual index value, such as a specific date.
+- `.iloc` selects by **integer position** — like ordinary list indexing, counting from 0, regardless of what the labels say.
 
 ```python
 data.loc["2024-01-04"]        # the row labeled that date
 data.iloc[2]                  # the third row, by position (same row here)
-data.loc["2024-01-02":"2024-01-04"]   # label-based slice, INCLUSIVE of endpoint
-data.iloc[0:2]                        # position-based slice, EXCLUSIVE of endpoint
 ```
 
-That inclusive-vs-exclusive distinction is a classic gotcha: `.loc` slices include both endpoints (because label ranges are about "which rows," not "how many"), while `.iloc` behaves like normal Python slicing. Get in the habit of asking yourself which one you're using every time you slice.
+Where this gets genuinely tricky is slicing a range of rows, because the two accessors don't even agree on whether the endpoint is included:
 
-Boolean masking works exactly like NumPy, extended to whole rows:
+```python
+data.loc["2024-01-02":"2024-01-04"]   # label-based slice, INCLUDES the endpoint
+data.iloc[0:2]                        # position-based slice, EXCLUDES the endpoint
+```
+
+Why the difference? `.loc` slicing is about "which rows, by label" — and a label range naturally includes both ends, the same way "pages 2 through 4" means page 4 is included. `.iloc` slicing behaves like ordinary Python list slicing, which always stops *before* the end index. What would go wrong if you mixed this up? An off-by-one error that silently includes or excludes one extra day — exactly the kind of bug that doesn't crash anything, just quietly shifts a result by one row. Get in the habit of asking yourself which accessor you're using every time you slice.
+
+**Boolean masking, same idea as NumPy, now across whole rows.** Filtering rows works exactly like the array masking from Lesson 3, just applied to an entire row at once instead of a single value:
 
 ```python
 big_volume_days = data[data["volume"] > 1_100_000]
 ```
 
-For actual time-series work — the thing you'll do constantly — pandas gives you **resampling** and **rolling windows**. Resampling changes the frequency of your data (e.g., daily to weekly):
+**Two time-series-specific tools: resampling and rolling windows.** These are the two operations you'll reach for constantly once you're doing real time-series work, so it's worth understanding what each one is *for* before using it.
+
+**Resampling** changes the frequency of your data — for example, collapsing daily rows into one row per week:
 
 ```python
 weekly_close = data["close"].resample("W").last()
 ```
 
-Rolling windows compute something over a moving slice of data — the canonical example being a moving average:
+**Rolling windows** compute something over a moving slice of consecutive rows — the classic example is a moving average, where each row's value is the average of itself and the few rows before it:
 
 ```python
 data["ma_3"] = data["close"].rolling(window=3).mean()
 ```
 
-This produces `NaN` for the first two rows (not enough history yet for a 3-day window), then a proper trailing 3-day average from row three onward. `.rolling()` combined with `.mean()`, `.std()`, `.sum()`, or `.max()` covers an enormous fraction of real technical-indicator and risk-metric code: moving averages, rolling volatility, rolling drawdown, rolling Sharpe.
+Walk through what this actually produces: the first two rows get `NaN`, because there aren't yet 3 rows of history to average over — exactly the same "not enough data yet" situation you saw with `.shift()`. From the third row onward, you get a proper trailing 3-day average. `.rolling()` combined with `.mean()`, `.std()`, `.sum()`, or `.max()` covers a large fraction of real technical-indicator and risk-metric code: moving averages, rolling volatility, rolling drawdown, rolling Sharpe.
 
-Last critical concept: reading real data. You'll almost always load a CSV of historical prices with `pd.read_csv("prices.csv", parse_dates=["date"], index_col="date")` — `parse_dates` converts the date column from plain text into actual datetime objects (so `.resample()` and date-based `.loc` slicing work), and `index_col` sets that column as the DataFrame's index instead of leaving it as an ordinary column. Getting this line right at load time saves you from fighting string-formatted dates for the rest of your analysis.
+**Loading real data correctly, the first time.** You'll almost always start by reading a CSV of historical prices. Getting the load line right matters more than it looks:
 
-The overall mental model: NumPy is "fast math on grids of numbers"; pandas is "fast math on *labeled* grids of numbers, with first-class support for time." Everything from here forward in this course builds on DataFrames as the default way you'll hold and manipulate market data.
+```python
+pd.read_csv("prices.csv", parse_dates=["date"], index_col="date")
+```
+
+`parse_dates=["date"]` tells pandas to convert that column from plain text into real datetime objects — without this, `.resample()` and date-based `.loc` slicing simply won't work, because pandas would just see ordinary strings instead of dates. `index_col="date"` then sets that column as the DataFrame's index, rather than leaving it as an ordinary column you'd have to reference separately every time. Getting this one line right at load time saves you from fighting string-formatted dates for the rest of your analysis.
+
+**The mental model to leave with.** NumPy is "fast math on grids of numbers." Pandas is "fast math on *labeled* grids of numbers, with first-class support for time." Everything from here forward in this course builds on DataFrames as the default way you'll hold and manipulate market data.
 
 ## Examples
 

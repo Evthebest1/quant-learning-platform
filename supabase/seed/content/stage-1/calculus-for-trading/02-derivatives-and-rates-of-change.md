@@ -6,21 +6,31 @@ est_minutes: 30
 
 ## Theory
 
-If limits are the foundation, the derivative is the first real tool built on top of it — and it's arguably the single most important mathematical object in quantitative finance. Every "Greek" you'll ever quote on a desk (delta, gamma, vega, theta, rho) is a derivative. So it's worth building this concept slowly and getting the intuition rock-solid.
+If limits are the foundation, the derivative is the first real tool built on top of them — and it's arguably the single most important mathematical object in quantitative finance. Every "Greek" you'll ever quote on a desk (delta, gamma, vega, theta, rho) is a derivative. Let's build the idea slowly, from something you already understand — an average speed — up to the precise, instantaneous version a trading desk actually uses.
 
-**From average rate of change to instantaneous rate of change.** Suppose $f(x)$ is some function — say, the price of an option as a function of the underlying stock price $x$. The *average* rate of change of $f$ between $x$ and $x+h$ is the familiar "rise over run":
+**Step 1: Start with something concrete — the average rate of change.**
+
+Suppose $f(x)$ is the price of an option as a function of the underlying stock price $x$. If the stock is at $x=40$ and the option is worth $f(40) = 3.00$, and the stock moves to $x=41$ where the option is worth $f(41)=3.60$, then over that move the option gained 0.60 for a 1 move in the stock. That ratio, $\frac{0.60}{1} = 0.60$, is the **average rate of change** of the option price over that stretch. In general, for a move from $x$ to $x+h$:
 
 $$\frac{f(x+h) - f(x)}{h}$$
 
-This tells you the average slope of the secant line connecting the two points $(x, f(x))$ and $(x+h, f(x+h))$. It's useful, but it blurs together everything that happens between $x$ and $x+h$. If you want the rate of change *at the exact instant* $x$ — not averaged over some window — you shrink $h$ toward zero and take the limit:
+This is just "rise over run" — the slope of the straight line connecting the two points $(x, f(x))$ and $(x+h, f(x+h))$, called a **secant line**. It's a genuinely useful number, but it has a blind spot: it blurs together everything that happened *between* $x$ and $x+h$. If the option's price accelerated partway through that move and decelerated later, the average rate of change hides all of that — it only tells you about the net effect over the whole interval.
+
+**Step 2: Shrink the interval to get the rate at one exact instant.**
+
+To find the rate of change *at the exact instant* $x$ — not averaged over some window, but the true instantaneous slope right there — you shrink $h$ toward zero. As $h$ gets smaller, the secant line gets closer to just touching the curve at a single point rather than crossing it at two points, and the interval you're averaging over shrinks until the "blurring" problem from Step 1 disappears. Taking that shrinking process all the way to its limit gives you:
 
 $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
 
-This is the definition of the **derivative** of $f$ at $x$, often also written $\frac{df}{dx}$. Geometrically, it's the slope of the tangent line to the curve $y = f(x)$ at the point $x$ — the "instantaneous slope." A function is called **differentiable** at $x$ if this limit exists there.
+This is the definition of the **derivative** of $f$ at $x$, also written $\frac{df}{dx}$. Geometrically, it's the slope of the **tangent line** — the line that just grazes the curve $y=f(x)$ at the point $x$ without crossing through it — rather than the secant line's cruder two-point slope. A function is called **differentiable** at $x$ if this limit actually exists there (some functions have no well-defined instantaneous slope at certain points, which is Step 3, next).
 
-Note the connection to Lesson 1: differentiability requires the limit to exist, which requires continuity at that point. But continuity is not sufficient — recall $f(x) = |x|$ is continuous at $x=0$, yet it has a sharp corner there. Approaching from the right, the slope is $+1$; approaching from the left, the slope is $-1$. The two one-sided limits of the difference quotient disagree, so $f'(0)$ doesn't exist. A kinked payoff (like a vanilla option's payoff at the strike, at expiry) has exactly this issue — it's continuous but not differentiable at the kink.
+**Step 3: Differentiability needs continuity — but continuity alone isn't enough.**
 
-**Basic derivative rules.** You won't re-derive these from the limit definition every time — you'll use a toolkit of standard rules. The ones you need immediately:
+Recall from Lesson 1 that a limit only exists if both one-sided limits agree. Applied here, that means differentiability requires the underlying function to be continuous at that point (no gap or jump to average across). But continuity is *not sufficient* on its own — a function can be perfectly continuous and still have no well-defined slope. The standard example is $f(x) = |x|$ at $x=0$. Approaching from the right, the slope of the difference quotient is $+1$; approaching from the left, it's $-1$. The two one-sided limits of the difference quotient disagree, so $f'(0)$ doesn't exist, even though $f$ itself has no gap or jump at $x=0$ — it just has a sharp corner. A vanilla option's payoff, at expiry, has exactly this issue at the strike: it's continuous (no jump in value) but not differentiable (there's a kink) right at the strike price.
+
+**Step 4: A toolkit of shortcut rules — so you don't re-derive the limit every time.**
+
+You won't grind through the limit definition every time you need a derivative — you'll use a small set of standard rules, each of which is itself provable from the limit definition above (you'll do exactly that for $f(x)=x^2$ in Example 1). Here's the toolkit you need immediately:
 
 - **Power rule**: $\frac{d}{dx} x^n = n x^{n-1}$
 - **Constant multiple**: $\frac{d}{dx}[c \cdot f(x)] = c \cdot f'(x)$
@@ -30,21 +40,27 @@ Note the connection to Lesson 1: differentiability requires the limit to exist, 
 - **Exponential**: $\frac{d}{dx} e^x = e^x$
 - **Natural log**: $\frac{d}{dx} \ln x = \frac{1}{x}$
 
-The chain rule — arguably the most important one for finance, since almost every quantity you'll differentiate is a composite function of something else — gets its own full lesson next (Lesson 3), because it deserves the space.
+One rule is deliberately missing from this list: the **chain rule**, for differentiating a function of a function. It's arguably the most important single rule for finance, since almost every quantity you'll differentiate is a composite of several layers — so it gets its own full lesson next (Lesson 3) rather than a single bullet point here.
 
-**Higher-order derivatives.** You can differentiate a derivative. The **second derivative**, written $f''(x)$ or $\frac{d^2f}{dx^2}$, measures the rate of change *of the rate of change* — i.e., how the slope itself is changing. Geometrically, it tells you about curvature: $f''(x) > 0$ means the function curves upward (convex), $f''(x) < 0$ means it curves downward (concave). This will become central in Lesson 6 (optimization and convexity) and is exactly what "gamma" measures for an option.
+**Step 5: Differentiating a derivative — the second derivative.**
 
-**Why this is the language of trading sensitivity.** Consider an option pricing function $V(S, \sigma, t, r)$ depending on the underlying spot price $S$, volatility $\sigma$, time $t$, and interest rate $r$. Every Greek is just a partial derivative of $V$ with respect to one of these inputs, holding the others fixed:
+Since $f'(x)$ is itself a function of $x$, nothing stops you from differentiating it again. Do that, and you get the **second derivative**, written $f''(x)$ or $\frac{d^2f}{dx^2}$. What does it mean? $f'(x)$ measures the rate of change of $f$; $f''(x)$ measures the rate of change *of that rate of change* — in other words, how the slope itself is changing as $x$ moves. Geometrically, this tells you about **curvature**: if $f''(x) > 0$, the slope is increasing, which means the curve bends upward (convex, like the inside of a bowl); if $f''(x) < 0$, the slope is decreasing, which means the curve bends downward (concave, like the top of a dome). This becomes central in Lesson 6 (optimization and convexity), and it's exactly what "gamma" measures for an option, as you'll see in Step 6.
+
+**Step 6: Why this is the language of trading sensitivity.**
+
+Now put the pieces together. Consider an option pricing function $V(S, \sigma, t, r)$ that depends on the underlying spot price $S$, volatility $\sigma$, time $t$, and interest rate $r$. Every Greek you'll ever quote is just a derivative of $V$ with respect to one of these inputs, holding the others fixed for the moment (this "holding others fixed" idea is a **partial derivative**, formally covered in Lesson 5 — for now, just read it the same way you read an ordinary derivative):
 
 - **Delta** $\Delta = \frac{\partial V}{\partial S}$ — how much the option price moves per \$1 move in the underlying.
-- **Gamma** $\Gamma = \frac{\partial^2 V}{\partial S^2}$ — how much delta itself moves per \$1 move in the underlying (the second derivative — curvature of the price curve).
+- **Gamma** $\Gamma = \frac{\partial^2 V}{\partial S^2}$ — how much delta itself moves per \$1 move in the underlying (the second derivative from Step 5 — curvature of the price curve).
 - **Vega** — sensitivity to volatility, $\frac{\partial V}{\partial \sigma}$.
 - **Theta** — sensitivity to time decay, $\frac{\partial V}{\partial t}$ (with a sign convention).
 - **Rho** — sensitivity to interest rates, $\frac{\partial V}{\partial r}$.
 
-We haven't formally covered partial derivatives yet (that's Lesson 5), but the pattern to internalize right now is simpler: **a derivative is a precise, local measure of sensitivity.** "How much does my P&L move if this one input wiggles by a tiny amount, holding everything else fixed?" is a question calculus answers directly and exactly, rather than through some rough approximation. This is why derivatives (the calculus kind) show up under the name "derivatives" (the financial instrument kind) is not a coincidence in spirit, even though the terms arose somewhat independently — an option's value is fundamentally about its *sensitivity* to an underlying, and sensitivity is a derivative.
+The pattern to internalize right now, before we've even formally covered partial derivatives, is simpler than the list makes it look: **a derivative is a precise, local measure of sensitivity.** "How much does my P&L move if this one input wiggles by a tiny amount, holding everything else fixed?" is a question calculus answers directly and exactly, rather than through a rough approximation. This is also why "derivatives" (the calculus concept) and "derivatives" (the financial instrument, i.e. options and swaps) share a name in spirit, even though the two usages arose somewhat independently: an option's value is fundamentally about its *sensitivity* to an underlying, and sensitivity is a derivative.
 
-There's a practical trading implication too: **delta tells you your hedge ratio.** If a call option has $\Delta = 0.60$, that means for a small move in the stock, the option's value moves by roughly 60% as much — so to be delta-neutral, you'd short 60 shares of stock per 100 option contracts (adjusting for contract multipliers). This isn't a hand-wavy approximation of hedging; it comes directly from the mathematical definition of the derivative as the instantaneous rate of change of the option price with respect to the stock price. As the stock moves, delta itself changes (that's gamma), so real hedging is a continuous re-balancing act — which is exactly why higher-order derivatives matter, not just the first one.
+**Step 7: Why this matters concretely — delta as your hedge ratio.**
+
+Here's the practical payoff. If a call option has $\Delta = 0.60$, that means for a small move in the stock, the option's value moves by roughly 60% as much. So to be delta-neutral — meaning your position's value doesn't move (to first order) if the stock ticks — you'd short 60 shares of stock per 100 option contracts (adjusting for contract multipliers). This isn't a hand-wavy rule of thumb; it follows directly from the mathematical definition of the derivative as the instantaneous rate of change of the option price with respect to the stock price. And because delta itself changes as the stock moves — that's exactly what gamma measures — real hedging is a continuous re-balancing act, not a one-time calculation. That's precisely why higher-order derivatives matter here, not just the first one.
 
 ## Examples
 
@@ -111,7 +127,7 @@ $$\frac{d}{dx}\left[\frac{u}{v}\right] = \frac{u'v - uv'}{v^2} = \frac{2x(x+1) -
 **Solution 5.** (a) Differentiate term by term:
 $$P'(y) = -4200 + 30000y.$$
 (b) At $y = 0.05$: $P'(0.05) = -4200 + 30000(0.05) = -4200 + 1500 = -2700$.
-The negative sign confirms the well-known inverse relationship between bond price and yield: as yield rises, price falls, at a rate of roughly \$2,700 per unit (100 percentage points) change in yield near this yield level — i.e., roughly \$0.27 per basis point (since 100 percentage points = 10{,}000 basis points, $2700 / 10{,}000 = 0.27$), consistent with the bond having negative dollar duration with respect to yield.
+The negative sign confirms the well-known inverse relationship between bond price and yield: as yield rises, price falls, at a rate of roughly \$2,700 per unit (100 percentage points) change in yield near this yield level — i.e., roughly 0.27 per basis point (since 100 percentage points = 10{,}000 basis points, $2700 / 10{,}000 = 0.27$), consistent with the bond having negative dollar duration with respect to yield.
 
 **Solution 6.** Differentiate:
 $$\Pi'(n) = 0.8 - 0.0008n.$$

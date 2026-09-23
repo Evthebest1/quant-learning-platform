@@ -6,9 +6,13 @@ est_minutes: 25
 
 ## Theory
 
-Every quant who has worked with real market data has a story about a bad print that blew up a backtest — a \$0.01 tick from a data vendor glitch, a stock split that wasn't adjusted for, a missing day that shifted an entire return series by one row. Clean, textbook data like we've used in the last four lessons doesn't exist in the wild. This lesson is about the unglamorous but essential skill of noticing when your data is lying to you, and fixing it before it corrupts every calculation downstream.
+**Why this lesson exists.** Every quant who's worked with real market data has a story about a bad print that quietly blew up a backtest — a \$0.01 tick from a vendor glitch, a stock split that wasn't adjusted for, a missing day that shifted an entire return series by one row. The clean, textbook data you've used in the last four lessons doesn't exist in the wild. This lesson teaches the unglamorous but essential skill of noticing when your data is lying to you, and fixing it before it corrupts every calculation downstream.
 
-The first thing to understand is `NaN` (Not a Number), pandas' representation of missing data. You've already seen it appear naturally from `.pct_change()` and `.rolling()`. It also shows up when you load a CSV with blank cells, when you merge two datasets that don't perfectly overlap, or when a vendor simply didn't have a quote for a given day. The danger with `NaN` is that it's contagious: almost any arithmetic involving `NaN` produces `NaN`, and by default most pandas aggregations (`.mean()`, `.sum()`) silently *skip* `NaN` values rather than erroring — which is convenient until it quietly changes what your numbers mean without telling you.
+**Missing data: what `NaN` actually is.** `NaN` stands for "Not a Number" — it's pandas' way of marking a value as missing rather than zero, blank, or absent from the table. You've already met it: it appears naturally from `.pct_change()` and `.rolling()` whenever there isn't enough prior data. It also shows up when a CSV has a genuinely blank cell, when you merge two datasets that don't perfectly overlap, or when a vendor simply had no quote for a given day.
+
+**Why `NaN` is dangerous, specifically.** Two behaviors combine to make `NaN` a trap for the unwary. First, it's *contagious*: almost any arithmetic involving `NaN` produces `NaN` right back (`5 + NaN` is `NaN`). Second, and more subtly, most pandas aggregations — `.mean()`, `.sum()` — silently *skip* `NaN` values by default rather than raising an error. That's often convenient, but it means a column that's 40% missing will still confidently hand you back a mean, computed from whatever 60% happened to survive, with nothing telling you that's what happened.
+
+**Step 1 of any cleaning workflow: measure how much is missing, before deciding what to do about it.**
 
 ```python
 import pandas as pd
@@ -19,22 +23,24 @@ print(prices.isna())          # boolean mask of where NaN lives
 print(prices.isna().sum())    # count of missing values -> 2
 ```
 
-`.isna()` is your first diagnostic tool — always check how much of your data is missing before deciding what to do about it. There are three broad strategies, and picking the wrong one for the situation is a classic beginner mistake:
+`.isna()` gives you a `True`/`False` array marking exactly where the gaps are; summing it (recall `True` counts as 1) gives you a quick total. Always run this check before touching a new dataset — it takes one line and tells you whether you're dealing with a minor gap or a fundamentally broken series.
 
-**Drop it.** `prices.dropna()` removes rows with missing values entirely. This is safe when missing data is rare and random, but dangerous for time series — dropping a row silently shifts the index gap, so a 3-day rolling window computed *after* dropping will quietly span more calendar days than you think.
+**Step 2: choose a fix — and understand that the three common options are not interchangeable.** Picking the wrong one for the situation is a classic, costly beginner mistake, because each option encodes a different assumption about *why* the data is missing.
 
-**Forward-fill it.** `prices.ffill()` carries the last known value forward — appropriate when a missing quote genuinely means "the price didn't change" (e.g., a market holiday for one exchange while others traded), or when you're aligning trading calendars across different assets. Never forward-fill a return series, though — a repeated price would incorrectly imply a zero return on the filled day when really you just have no information.
-
-**Interpolate it.** `prices.interpolate()` linearly estimates missing values between known points — reasonable for smoothly-varying series (like an index level) but risky for prices that can gap discontinuously; interpolation invents a smooth path that never actually existed in the market.
+- **Drop it** — `prices.dropna()` removes rows with missing values entirely. This is safe when missing data is rare and effectively random. It's dangerous for time series specifically, though: dropping a row silently closes the gap in the index, so a 3-day rolling window computed *after* dropping will quietly span more calendar days than you think it does.
+- **Forward-fill it** — `prices.ffill()` carries the last known value forward in time. This is the right choice when a missing quote genuinely means "the price didn't change" — for example, one exchange closed for a local holiday while others kept trading, or you're aligning two different assets' trading calendars. What you must never do is forward-fill a *return* series: a repeated price implies a return of exactly zero on the filled day, when the truth is you simply have no information — those are two very different claims.
+- **Interpolate it** — `prices.interpolate()` draws a straight line between the two known points on either side of the gap and fills in along it. This is reasonable for smoothly-varying series, like an index level that moves continuously. It's risky for prices that can gap discontinuously (an earnings surprise, a halt), because interpolation invents a smooth path through the gap that never actually existed in the market.
 
 ```python
 print(prices.ffill())
 print(prices.interpolate())
 ```
 
-Choosing between these isn't mechanical — it's a judgment call about *why* the data is missing, and you should always be able to explain that judgment call to a colleague reviewing your code.
+The takeaway: choosing between these three isn't mechanical. It's a judgment call about why the gap exists, and you should always be able to explain that judgment to a colleague reviewing your code.
 
-Beyond missing data, you'll constantly face **wrong-type data** — numbers stored as text because a CSV had a stray currency symbol or comma, like `"\$1,234.50"` instead of `1234.50`. Loading this naively gives you an `object` dtype column that looks numeric but silently fails on arithmetic:
+**Wrong-type data: when a number isn't really a number yet.** A second common failure mode has nothing to do with missing values — it's data that *looks* numeric but is stored as text, usually because a CSV export included a currency symbol or thousands separator, like `"\$1,234.50"` instead of `1234.50`. Load this naively and pandas gives you an `object` dtype column (its catch-all type for text and mixed data) that *looks* like numbers to the eye but silently fails the moment you try arithmetic on it.
+
+Fixing it is a two-step process: first strip out the non-numeric characters, then convert the type.
 
 ```python
 raw = pd.Series(["$1,234.50", "$987.10", "$1,502.00"])
@@ -46,9 +52,9 @@ print(cleaned)
 # dtype: float64
 ```
 
-`.str` gives you access to vectorized string methods on a Series, and `.astype(float)` performs the actual type conversion once the text is numeric-clean. Always check `df.dtypes` after loading a new dataset — a price column showing up as `object` instead of `float64` is an immediate red flag that something needs cleaning before you trust any downstream math.
+`.str` is what unlocks vectorized string operations on a Series — here, `.str.replace(...)` strips out the `$` and `,` characters from every entry at once. Only once the text is genuinely numeric-clean does `.astype(float)` perform the actual type conversion. A cheap habit worth adopting permanently: check `df.dtypes` right after loading any new dataset. A price column showing up as `object` instead of `float64` is an immediate red flag that something needs cleaning before you trust a single downstream calculation.
 
-Then there's **outlier and bad-print detection** — values that are numerically valid but economically implausible, like a stock printing at \$0.01 for one tick due to a data error, or a return of +500% that's actually a stock split that wasn't properly adjusted. A common, robust technique is flagging returns that are extreme relative to the series' own recent volatility:
+**Outliers and bad prints: valid-looking numbers that are still wrong.** This is a subtler category than missing or mistyped data — the value is a perfectly normal-looking float, but economically implausible: a stock printing at \$0.01 for one tick due to a feed error, or a "return" of +500% that's really an unadjusted stock split. The standard technique is to flag returns that are extreme *relative to the series' own recent behavior*, rather than against some fixed cutoff.
 
 ```python
 returns = pd.Series([0.01, -0.02, 0.015, 4.80, -0.01, 0.02])  # one obviously bad print
@@ -59,11 +65,11 @@ suspect = returns[robust_z.abs() > 5]
 print(suspect)
 ```
 
-Using the median and median absolute deviation (MAD) instead of mean and standard deviation matters here: the mean and std are themselves distorted by the very outlier you're trying to detect, whereas median-based statistics are far more resistant to a single bad print skewing the whole calculation.
+Why median and MAD (median absolute deviation) instead of the more familiar mean and standard deviation? Because the mean and standard deviation are themselves distorted by the very outlier you're trying to catch — one wild 480% return drags the mean upward and inflates the standard deviation, which can actually make the outlier look *less* extreme by comparison. Median-based statistics barely move in response to a single bad value, so they give you a much more honest yardstick for how far outside "normal" a suspicious print really is.
 
-Finally, **duplicates**. Real feeds sometimes deliver the same row twice — a re-sent trade confirmation, a duplicated end-of-day snapshot. `df.duplicated()` flags them, and `df.drop_duplicates()` removes them; for time-indexed data, check for duplicate index values specifically with `df.index.duplicated()`, since a duplicated date can silently double-count a day's volume or badly break a `.resample()` call.
+**Duplicates: the same row arriving twice.** Real data feeds occasionally deliver a row more than once — a re-sent trade confirmation, a duplicated end-of-day snapshot. `df.duplicated()` flags repeated rows, and `df.drop_duplicates()` removes them. For time-indexed data specifically, check for duplicate *index* values with `df.index.duplicated()` — a duplicated date is worse than an ordinary duplicate row, because it can silently double-count a day's volume or badly break a `.resample()` call that assumes each date appears once.
 
-The overarching discipline this lesson teaches: never trust a new dataset blindly. Check shape, check dtypes, check for `NaN`, check for duplicates, sanity-check a few extreme values against what you'd expect — every single time, before you build anything on top of it. This five-minute habit is what separates a robust research pipeline from one that produces a beautiful, confidently wrong backtest result.
+**The habit this whole lesson is really teaching.** Never trust a new dataset blindly. Every single time, before building anything on top of it: check its shape, check its dtypes, check for `NaN`, check for duplicates, and sanity-check a handful of extreme values against what you'd actually expect to see. This five-minute habit, repeated without exception, is what separates a robust research pipeline from one that produces a beautiful, confidently wrong backtest result.
 
 ## Examples
 

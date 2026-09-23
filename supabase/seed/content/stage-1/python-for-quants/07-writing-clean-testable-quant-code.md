@@ -6,9 +6,9 @@ est_minutes: 25
 
 ## Theory
 
-Six lessons in, you can already compute returns, clean messy data, and chart the results. This lesson is about a different skill: making sure the code that does all that is actually *trustworthy*. In quant work, a silent bug in a Sharpe ratio calculation doesn't crash your program — it just quietly produces a wrong number that looks plausible, gets reported to a PM, and possibly drives real capital allocation. Clean, testable code is how you catch that before it ships, not how you make your code prettier for its own sake.
+**What's actually at stake in this lesson.** Six lessons in, you can compute returns, clean messy data, and chart the results. This lesson is about a different skill: making sure the code that does all that is actually *trustworthy*. In quant work, a silent bug in a Sharpe ratio calculation doesn't crash your program — it just quietly produces a wrong number that looks entirely plausible, gets reported to a PM, and possibly drives real capital allocation. Clean, testable code is how you catch that before it ships; it's not about making your code prettier for its own sake.
 
-The first habit is **pure functions**: a function whose output depends only on its inputs, with no hidden dependence on external state and no side effects (it doesn't modify anything outside itself, print to the screen, or read a file). Compare:
+**Habit 1: pure functions — starting from what can go wrong.** Consider a function that updates a running portfolio value:
 
 ```python
 # Impure: depends on and mutates external state
@@ -17,15 +17,21 @@ portfolio_value = 100000
 def apply_return(r):
     global portfolio_value
     portfolio_value *= (1 + r)
+```
 
+What makes this dangerous isn't that it's wrong today — it's that its behavior depends on something outside the function itself (the current value of `portfolio_value`), and calling it silently changes that external state. Call it twice by accident from two different places in a large notebook — an easy mistake to make — and your portfolio value is now corrupted, with no error message telling you so.
+
+Compare it to a **pure function**: one whose output depends *only* on the values you pass in, with no hidden dependence on anything external and no side effects (it doesn't modify anything outside itself, print to the screen, or read a file).
+
+```python
 # Pure: same inputs always give the same output, no hidden state
 def apply_return(value, r):
     return value * (1 + r)
 ```
 
-The pure version is trivially testable — call it with known inputs, check the output. The impure version requires you to track the entire program's state to reason about what it does, and calling it twice in a row from different places (a mistake that's easy to make in a large notebook) silently corrupts your results. Push as much of your quant logic as possible into pure functions; keep the impure, stateful parts (writing files, printing reports, mutating a running P&L) as a thin, obvious layer wrapped around them.
+Why does purity matter so much? Because a pure function is trivially testable — you call it with known inputs and check the output, and you can predict in advance exactly what should come back. The impure version requires you to mentally track the entire program's state just to reason about what one call does. The practical rule: push as much of your quant logic as possible into pure functions, and keep the impure, stateful parts — writing files, printing reports, mutating a running P&L — as a thin, obvious layer wrapped around them.
 
-The second habit is **assertions and input validation** — checking that a function's inputs make sense before doing expensive or misleading work with them:
+**Habit 2: checking inputs before trusting them.** A function that computes something meaningful should first check that its inputs actually make sense, before doing expensive or misleading work with them.
 
 ```python
 def sharpe_ratio(returns, periods_per_year=252):
@@ -38,15 +44,15 @@ def sharpe_ratio(returns, periods_per_year=252):
     return (mean_r / std_r) * (periods_per_year ** 0.5)
 ```
 
-Notice the two different tools here. `assert` is for catching programmer errors — conditions that should never be false if the rest of your code is correct, typically checked during development and testing. `raise ValueError(...)` is for catching legitimate runtime conditions that a caller might hit with valid-looking but problematic data — like a genuinely flat return series producing a division by zero. The distinction matters: `assert` statements can be stripped out in optimized Python runs, so never rely on them for something that must always be checked in production; use explicit `if`/`raise` for anything that protects against real bad data.
+Notice there are two different tools here doing two different jobs, and mixing them up matters. `assert` is for catching **programmer errors** — conditions that should never be false if the rest of your code is written correctly, typically checked during development. `raise ValueError(...)` is for catching **legitimate runtime conditions** that a caller might genuinely hit with valid-looking but problematic data — like a real, flat return series that would otherwise produce a division by zero. Why does the distinction matter in practice? Because `assert` statements can be stripped out entirely when Python runs in an optimized mode — so if a check must always run, no matter how the code is deployed, it needs to be an explicit `if`/`raise`, not an `assert`.
 
-The third, and most important, habit is **writing tests** — code whose entire job is to check that your other code is correct. Python's built-in way to do this is simple assertions in a dedicated function, or using the `unittest`/`pytest`-style pattern. Here's the minimal, dependency-free version:
+**Habit 3: writing tests — the core idea before the code.** A **test** is code whose entire job is to check that your other code is correct. Before looking at how to write one, understand the mental move that makes a test useful: you don't just "run the function and see what happens." You deliberately construct an input where you *already know*, independently of the code, what the right answer should look like — and then you check that the function agrees with that known answer.
+
+For example: feed a Sharpe ratio calculation a series of *near-constant, positive* returns. You don't need to run any code to know the answer should be a very large positive number — that's a property of the Sharpe ratio formula itself, predictable in advance. Here's that idea as an actual, dependency-free test function:
 
 ```python
 def test_sharpe_ratio():
     # Known case: constant positive returns should give a very high Sharpe
-    constant_returns = [0.001] * 10
-    # can't use exactly-zero-vol case since it raises, so add tiny noise
     noisy_returns = [0.001, 0.0011, 0.0009, 0.001, 0.0012, 0.0009, 0.001, 0.001, 0.0011, 0.0009]
     result = sharpe_ratio(noisy_returns)
     assert result > 5, f"Expected a large Sharpe for near-constant positive returns, got {result}"
@@ -61,13 +67,11 @@ def test_sharpe_ratio():
 test_sharpe_ratio()
 ```
 
-The key idea behind a good test isn't "run the function and see what happens" — it's "construct an input where you *already know* what the right answer should look like, then check the function agrees." Near-constant positive returns should produce a very high Sharpe ratio; that's a property you can predict without running the code, which makes it a genuinely useful check.
+**Habit 4: edge cases — where bugs like to hide.** An **edge case** is an input sitting right at the boundary of what's valid: an empty list, a single element, all-zero returns, all-identical values, a negative price. A function that handles "normal" data perfectly but crashes — or worse, silently misbehaves — on an empty list is a landmine sitting in your codebase. What would go wrong if you skipped testing these? You'd discover the bug for the first time during an actual market event, which is precisely when data tends to get weird and precisely when you can least afford a broken calculation.
 
-A closely related concept is the **edge case** — inputs at the boundary of what's valid, where bugs love to hide: an empty list, a single element, all-zero returns, all-identical values, negative prices. A function that works on "normal" data but crashes or silently misbehaves on an empty list is a landmine waiting in your codebase; explicitly testing edge cases up front is far cheaper than discovering them in production during a market event, which is exactly when data tends to get weird.
+**Habit 5: descriptive naming and small functions, revisited from Lesson 2.** A variable or function named `sr` tells a reader nothing; `sharpe_ratio` tells them everything without needing a comment. This connects directly to testability: a 60-line function doing five different things is nearly impossible to test in isolation, because any test of it is really testing five things tangled together at once. Break it into five small, named functions instead, and each one becomes independently checkable — the combination then becomes trivial to verify piece by piece. A useful tell: if you find yourself writing a comment like `# now compute the drawdown` in the middle of a long function, that's usually a signal the code under the comment wants to be its own named function.
 
-The fourth habit ties back to Lesson 2: **descriptive naming and small functions**. `sr` tells a reader nothing; `sharpe_ratio` tells them everything. A 60-line function doing five different things is nearly impossible to test in isolation — break it into five small functions, each independently testable, and the combination becomes trivial to verify piece by piece. If you find yourself writing a comment like `# now compute the drawdown`, that's usually a signal the code under the comment wants to be its own named function.
-
-Finally, a practical workflow tip specific to quant research code: whenever you fix a bug, write a test that would have caught it, *before* you fix the underlying issue, and confirm the test fails first. This "regression test" then permanently protects against that exact bug ever silently reappearing after a future refactor — and over a career, the accumulated pile of these tests becomes one of the most valuable assets in a quant codebase, quietly catching mistakes before they reach a live report or a live trading system.
+**A practical workflow habit to take with you.** Whenever you fix a real bug, write a test that would have caught it *before* you touch the underlying fix, and confirm that test actually fails first (if it doesn't fail, it isn't testing the bug). This is called a **regression test**, and it permanently protects against that exact bug silently reappearing after some future refactor. Over a career, the accumulated pile of these tests becomes one of the most valuable assets in a quant codebase — quietly catching mistakes before they reach a live report or a live trading system.
 
 ## Examples
 

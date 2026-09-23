@@ -6,44 +6,79 @@ est_minutes: 30
 
 ## Theory
 
-Real pricing models don't depend on one variable — they depend on several at once. An option's value depends on spot, strike, time to expiry, volatility, and the interest rate, all simultaneously. A portfolio's value depends on the price of every position it holds. To talk about sensitivity in this richer setting, you need **partial derivatives**, and to talk about a *total* change from moving several variables at once, you need the **multivariable chain rule** and the **total differential**. This lesson is where the single-variable machinery from Lessons 2–4 gets generalized to the real, multi-factor world every desk actually operates in.
+Real pricing models don't depend on one variable — they depend on several at once. An option's value depends on spot, strike, time to expiry, volatility, and the interest rate, all simultaneously. A portfolio's value depends on the price of every position it holds. Lessons 2–4 taught you to handle one input at a time; this lesson generalizes that machinery to the multi-factor world every desk actually operates in. We'll build each new idea from a simple concrete case before writing the general formula.
 
-**Partial derivatives — holding everything else fixed.** If $f(x, y)$ is a function of two (or more) variables, the **partial derivative with respect to $x$**, written $\frac{\partial f}{\partial x}$, measures the rate of change of $f$ with respect to $x$ *while treating every other variable as a constant*. Mechanically, this means you differentiate exactly as you did in Lessons 2–3, just pretending the other variables are ordinary numbers:
+**Step 1: Freezing everything except one variable.**
+
+Take a function of two variables, $f(x,y) = x^2 y$. Suppose $y$ is fixed at $y=3$ for a moment — then $f$ becomes an ordinary function of $x$ alone: $f(x,3) = 3x^2$, and you already know how to differentiate that from Lesson 2: $\frac{d}{dx}[3x^2] = 6x$. That's the entire idea of a **partial derivative**: pick one variable to differentiate with respect to, and treat every other variable as if it were just a fixed number — a constant — for that calculation.
+
+**Step 2: The formal notation, and why it looks different from an ordinary derivative.**
+
+The **partial derivative of $f$ with respect to $x$**, written $\frac{\partial f}{\partial x}$ (the symbol $\partial$ is a stylized "d," used specifically to signal "there's more than one variable here, and I'm holding the others fixed"), is defined the same way an ordinary derivative is — as a limit of a difference quotient — except now $y$ is carried along, unchanged, on both sides of the subtraction:
 
 $$\frac{\partial f}{\partial x} = \lim_{h\to 0} \frac{f(x+h, y) - f(x,y)}{h}$$
 
-For example, if $f(x,y) = x^2 y + 3y^3$, then:
+Mechanically, this changes nothing about *how* you differentiate: you use exactly the same rules from Lessons 2–3, just pretending every variable other than the one you're targeting is an ordinary number.
 
-$$\frac{\partial f}{\partial x} = 2xy \quad \text{(treat $y$ as a constant multiplier)}$$
-$$\frac{\partial f}{\partial y} = x^2 + 9y^2 \quad \text{(treat $x$ as a constant, differentiate the $y$-terms)}$$
+**Step 3: A worked illustration.**
 
-Nothing conceptually new happens here beyond "freeze everything except the one variable you're differentiating with respect to." The notation $\partial$ (a stylized "d") is simply a signal that you're in a multivariable context and holding other inputs fixed.
+For $f(x,y) = x^2 y + 3y^3$, find both partial derivatives. Differentiating with respect to $x$ (treating $y$ as a fixed constant multiplier on $x^2$, and noticing the $3y^3$ term has no $x$ in it at all, so it vanishes like any constant would):
 
-**This is exactly what the Greeks are.** An option value $V(S, \sigma, t, r, K)$ is a function of five variables. Every Greek is one partial derivative:
+$$\frac{\partial f}{\partial x} = 2xy$$
+
+Differentiating with respect to $y$ instead (now $x^2$ is the fixed constant multiplier, and this time the $3y^3$ term is the one that actually changes):
+
+$$\frac{\partial f}{\partial y} = x^2 + 9y^2$$
+
+Nothing conceptually new happened in either calculation beyond "freeze everything except the one variable you're differentiating with respect to."
+
+**Step 4: This is exactly what the Greeks are.**
+
+An option value $V(S, \sigma, t, r, K)$ is a function of five variables. Every Greek you've heard quoted on a desk is just one partial derivative of $V$:
 
 $$\Delta = \frac{\partial V}{\partial S}, \qquad \text{Vega} = \frac{\partial V}{\partial \sigma}, \qquad \Theta = -\frac{\partial V}{\partial t}, \qquad \rho = \frac{\partial V}{\partial r}$$
 
-Each Greek isolates one channel of risk by asking, "if only *this* input moved, holding all the others fixed, how much would the price move?" This is precisely the partial derivative definition — no more, no less. Understanding this cold demystifies why traders can quote five separate "Greek" numbers for the exact same option: they're just the five partial derivatives of one multivariable function.
+Each Greek isolates one channel of risk by asking, "if only *this* input moved, holding all the others fixed, how much would the price move?" — precisely the partial-derivative definition from Step 2, no more and no less. Understanding this cold demystifies why traders quote five separate "Greek" numbers for the exact same option: they're simply the five partial derivatives of one multivariable function, each computed the way you just practiced in Step 3.
 
-**Second-order and mixed partials.** Just as in one variable, you can take a second derivative. $\frac{\partial^2 V}{\partial S^2}$ is gamma. But with multiple variables, a new type of second derivative appears: the **mixed partial**, $\frac{\partial^2 V}{\partial S\,\partial \sigma}$, which measures how delta itself changes as volatility changes (equivalently, how vega changes as spot changes). This particular mixed partial has a name on real desks: **vanna**. Under mild smoothness conditions (true for essentially every pricing function you'll encounter), mixed partials are symmetric — it doesn't matter which order you differentiate in: $\frac{\partial^2 V}{\partial S \partial \sigma} = \frac{\partial^2 V}{\partial \sigma \partial S}$. This is a genuinely convenient fact, not just a technicality: it means "how does vega change when spot moves" and "how does delta change when vol moves" are guaranteed to be the exact same number.
+**Step 5: Differentiating twice, with two variables — the mixed partial.**
 
-**The gradient.** Collect all the first partial derivatives of $f(x,y,z,\dots)$ into a vector, and you get the **gradient**:
+Just as in one variable, you can take a second derivative. $\frac{\partial^2 V}{\partial S^2}$ (differentiate with respect to $S$, then with respect to $S$ again) is gamma, exactly as in Lesson 2. But with more than one variable available, a genuinely new possibility opens up: you could differentiate with respect to *one* variable, then differentiate the result with respect to a *different* variable. That's called a **mixed partial**. For an option, $\frac{\partial^2 V}{\partial S\,\partial \sigma}$ — first differentiate $V$ with respect to $S$ (getting delta as a function of $S$ and $\sigma$), then differentiate that result with respect to $\sigma$ — measures how delta itself changes as volatility changes. This particular mixed partial has a name on real desks: **vanna**.
+
+**Step 6: A convenient fact about mixed partials — order doesn't matter.**
+
+Here's a fact worth knowing precisely because it saves work and because it's genuinely surprising the first time you see it: under mild smoothness conditions that hold for essentially every pricing function you'll encounter, mixed partials are **symmetric** — it doesn't matter which order you differentiate in:
+
+$$\frac{\partial^2 V}{\partial S \partial \sigma} = \frac{\partial^2 V}{\partial \sigma \partial S}$$
+
+In plain terms: "how does vega change when spot moves" and "how does delta change when vol moves" are guaranteed to be the exact same number, computed either way. You'll verify this directly for a specific function in Example 3.
+
+**Step 7: Packaging every partial into one object — the gradient.**
+
+If a function depends on several variables, you'll often want *all* of its partial derivatives at once, not just one at a time. Collect them into a vector, in order, and you get the **gradient**:
 
 $$\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}, \dots\right)$$
 
-The gradient is the natural multivariable generalization of "the derivative" — it packages every partial sensitivity into one object, and (as you'll use directly in Lesson 6) it points in the direction of steepest increase of $f$. For a trading book, the gradient of your P&L function with respect to all your risk factors *is* your full risk report: every entry is one factor's sensitivity, holding the others fixed.
+The gradient is the natural multivariable generalization of "the derivative" — it packages every partial sensitivity into a single object, and (as you'll use directly in Lesson 6) it points in the direction of steepest increase of $f$. For a trading book, the gradient of your P&L function with respect to all your risk factors *is* your full risk report: every entry is one factor's sensitivity, holding the others fixed exactly as in Step 1.
 
-**The total differential — combining sensitivities when everything moves at once.** In practice, several inputs move simultaneously: spot ticks, vol shifts, and a day passes, all at once. The **total differential** tells you how to combine the individual partial sensitivities into one estimate of the total change:
+**Step 8: What happens when several inputs move at the same time?**
+
+Everything so far assumed you move one variable while freezing the rest. But in practice several inputs move simultaneously — spot ticks, vol shifts, and a day passes, all at once. Here's the key insight that makes combining them easy: for *small* simultaneous moves, the effects add up independently, one term per variable, rather than interacting with each other in some complicated way. This additive combination is called the **total differential**:
 
 $$dV = \frac{\partial V}{\partial S}dS + \frac{\partial V}{\partial \sigma}d\sigma + \frac{\partial V}{\partial t}dt + \frac{\partial V}{\partial r}dr$$
 
-This is the direct multivariable generalization of the first-order Taylor approximation from Lesson 4 — instead of one term $f'(a)(x-a)$, you sum one such term *per variable*. In practice, this is exactly the formula behind a standard **Greeks-based P&L attribution**: you compute each Greek once, multiply by the actual observed move in that factor, and sum the pieces to explain (or predict) your total P&L:
+This is the direct multivariable generalization of the first-order Taylor approximation from Lesson 4 — instead of one term $f'(a)(x-a)$, you sum one such term *per variable*.
+
+**Step 9: The total differential in practice — Greeks-based P&L attribution.**
+
+In practice, this is exactly the formula behind a standard **Greeks-based P&L attribution**: compute each Greek once, multiply it by the actual observed move in that factor, and sum the pieces to explain (or predict) your total P&L:
 
 $$\Delta V \approx \Delta \cdot \Delta S + \text{Vega}\cdot\Delta\sigma + \Theta\cdot\Delta t + \rho\cdot\Delta r$$
 
-This decomposition is exactly how risk management reports break down "why did we make or lose money today" into "X% from delta, Y% from vega, Z% from theta" — each term is one factor's partial derivative multiplied by that factor's actual move, added together via the total differential.
+This decomposition is exactly how a risk-management report breaks down "why did we make or lose money today" into "X% from delta, Y% from vega, Z% from theta" — each term is one factor's partial derivative multiplied by that factor's actual move, added together via the total differential.
 
-**Why order matters less than you'd think, but structure matters a lot.** A common early confusion is worrying about "which variable to differentiate first" in a mixed partial, or whether partial derivatives somehow interact multiplicatively rather than additively in the total differential. They don't multiply in the total differential — each partial contributes its own additive term, precisely because the total differential is a linear (first-order) approximation, summing independent, small, first-order effects. Nonlinear interactions between two variables moving together (like the vanna effect above) only show up once you go to second order — which is exactly the generalization of the delta-gamma logic from Lesson 4, now extended across multiple variables at once. That fuller multivariable Taylor expansion is what a genuinely complete P&L attribution uses; the first-order total differential above is the workhorse approximation for small, simultaneous moves.
+**Step 10: A common early confusion, addressed directly.**
+
+A natural worry at this point: do partial derivatives somehow interact *multiplicatively* in the total differential, the way the two factors did in the chain rule (Lesson 3)? No — each partial contributes its own separate, additive term, precisely because the total differential is a *linear* (first-order) approximation, summing independent, small effects. Genuine interactions between two variables moving *together* — like the vanna effect from Step 6 — only show up once you go to second order, which is exactly the generalization of the delta-gamma logic from Lesson 4, now extended across multiple variables at once. That fuller, second-order multivariable Taylor expansion is what a truly complete P&L attribution uses; the first-order total differential above is the workhorse approximation for small, simultaneous moves, and the one you'll use in the examples and problems below.
 
 ## Examples
 

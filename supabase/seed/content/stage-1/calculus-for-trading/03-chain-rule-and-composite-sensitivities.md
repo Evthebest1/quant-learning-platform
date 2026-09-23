@@ -6,9 +6,19 @@ est_minutes: 25
 
 ## Theory
 
-Here's a question that comes up constantly on a real desk: you know how an option's price responds to implied volatility, and you know how implied volatility itself tends to move when the underlying sells off (the well-known "vol skew" effect). How much does the option's price *actually* move, once you account for both effects together? You can't just multiply two unrelated numbers and hope for the best — you need the **chain rule**, the tool for differentiating a function of a function.
+Here's a question that comes up constantly on a real desk: you know how an option's price responds to implied volatility, and you know how implied volatility itself tends to move when the underlying sells off (the well-known "vol skew" effect). How much does the option's price *actually* move, once you account for both effects together? You can't just multiply two unrelated numbers and hope for the best — you need the **chain rule**, the tool for differentiating a function whose input is itself another function. We'll build it from a simple example before writing any general formula.
 
-**The setup.** Suppose $y$ depends on $u$, and $u$ in turn depends on $x$. So $y = f(u)$ and $u = g(x)$, which makes $y$ a **composite function** of $x$: $y = f(g(x))$. The chain rule says:
+**Step 1: What is a "function of a function"?**
+
+Suppose $u = x^2$, and separately, $y = u + 5$. If you wanted $y$ in terms of $x$ directly, you'd substitute: $y = x^2 + 5$. Nothing exotic is happening — $y$ depends on $x$ *through* $u$. This layered relationship, where an "outer" function ($y = u+5$) is applied to the output of an "inner" function ($u = x^2$), is called a **composite function**, and we write it as $y = f(g(x))$ where $g$ is the inner function and $f$ is the outer one.
+
+**Step 2: Why can't you just differentiate the outer part and stop there?**
+
+If you only looked at the outer relationship $y = u+5$, you'd say $\frac{dy}{du}=1$ and conclude $y$ doesn't change as $x$ changes — obviously wrong, since $y=x^2+5$ clearly does depend on $x$. The missing piece is that $u$ itself moves as $x$ moves ($\frac{du}{dx}=2x$), and that movement has to be accounted for too. This is the entire motivation for the chain rule: you need to track *both* how the outer function reacts to the inner one, *and* how the inner one reacts to $x$, then combine them.
+
+**Step 3: The chain rule, stated formally.**
+
+If $y=f(u)$ and $u=g(x)$, so that $y$ is a composite function of $x$ via $y=f(g(x))$, the chain rule says:
 
 $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$$
 
@@ -16,35 +26,45 @@ or, in prime notation, if $y = f(g(x))$ then
 
 $$\frac{dy}{dx} = f'(g(x)) \cdot g'(x)$$
 
-Read it as: "the rate of change of the outer function with respect to the inner one, times the rate of change of the inner function with respect to $x$." The notation $\frac{dy}{du}\cdot\frac{du}{dx}$ looks like the $du$'s are literally canceling, like fractions — they're not *technically* fractions, but that mnemonic is a genuinely useful and mostly-safe way to remember the rule and even to set up multi-step chains.
+Read it as: "the rate of change of the outer function with respect to the inner one, times the rate of change of the inner function with respect to $x$." The notation $\frac{dy}{du}\cdot\frac{du}{dx}$ looks like the $du$'s are literally canceling, as if these were ordinary fractions — they're not *technically* fractions, but that mnemonic is a genuinely useful and mostly-safe way to remember the rule, and it even helps you set up multi-step chains, coming up in Step 5.
 
-**Why it's not optional.** Nearly every function you'll actually differentiate in finance is a composite. A bond price is a function of yield, which is a function of the discount curve, which is a function of central bank policy expectations. An option price is a function of $d_1$ and $d_2$ (in Black-Scholes), which are themselves functions of spot, strike, volatility, time, and rate. If you tried to expand every composite into one giant explicit formula before differentiating, you'd drown. The chain rule lets you differentiate layer by layer, which is both more tractable and less error-prone.
+**Step 4: Why this isn't optional — nearly everything in finance is a composite.**
 
-**Multi-step chains.** The chain rule extends to any number of nested layers. If $y = f(g(h(x)))$, then
+Nearly every function you'll actually differentiate in finance is layered like this. A bond price is a function of yield, which is a function of the discount curve, which is a function of central bank policy expectations. An option price is a function of two intermediate quantities called $d_1$ and $d_2$ (in Black-Scholes), which are themselves functions of spot, strike, volatility, time, and rate. If you tried to expand every one of these composites into one giant explicit formula before differentiating, you'd drown in algebra. The chain rule lets you differentiate layer by layer instead, which is both more tractable and far less error-prone.
+
+**Step 5: Chaining more than two layers.**
+
+The chain rule extends to any number of nested layers, not just two. If $y = f(g(h(x)))$ — three layers deep — then
 
 $$\frac{dy}{dx} = f'(g(h(x))) \cdot g'(h(x)) \cdot h'(x)$$
 
-Each layer contributes one factor, evaluated at the appropriate "input from the layer below."
+Each layer contributes exactly one multiplicative factor, evaluated at the appropriate "input from the layer below." The pattern is mechanical once you see it: peel off the outermost layer, multiply by the derivative of the next layer in, and keep going until you run out of layers.
 
-**Chain rule with exponentials and logs — the workhorses of finance.** Two combinations show up so often they're worth memorizing directly:
+**Step 6: Two combinations worth memorizing directly — exponentials and logs.**
+
+Because continuous compounding, discount factors, and log-returns are exponential or logarithmic functions of *other* quantities almost by definition, two chain-rule combinations show up constantly enough that it's worth knowing them by heart rather than re-deriving them each time:
 
 $$\frac{d}{dx} e^{g(x)} = e^{g(x)} \cdot g'(x), \qquad \frac{d}{dx}\ln(g(x)) = \frac{g'(x)}{g(x)}$$
 
-These are everywhere because continuous compounding, discount factors, and log-returns are exponential/log functions of other quantities almost by definition. For example, a discount factor $D(t) = e^{-rt}$ is an exponential function of $t$ (with $r$ fixed) — differentiating it with respect to $t$ requires exactly the exponential chain rule above.
+For example, a discount factor $D(t) = e^{-rt}$ is an exponential function of $t$ (with $r$ held fixed) — differentiating it with respect to $t$ is a direct application of the first formula above, with $g(t) = -rt$ playing the role of the inner function.
 
-**Composite sensitivities in risk management.** This is where the chain rule earns its keep on a desk. Suppose the value of your portfolio $V$ depends on an economic factor $F$ (say, a broad equity index level), but $F$ itself depends on time $t$ evolving according to some path (or on another variable like a currency rate). If you want $\frac{dV}{dt}$ — how your portfolio value moves as time passes, mediated through $F$ — you use:
+**Step 7: Composite sensitivities — where the chain rule earns its keep in risk management.**
+
+Suppose the value of your portfolio $V$ depends on an economic factor $F$ — say, a broad equity index level — but $F$ itself depends on time $t$, evolving along some path. If you want to know $\frac{dV}{dt}$, how your portfolio value moves as time passes, mediated entirely through $F$, you can't just guess at a combined number. You chain the two sensitivities together:
 
 $$\frac{dV}{dt} = \frac{dV}{dF}\cdot\frac{dF}{dt}$$
 
-$\frac{dV}{dF}$ is your **exposure** — how sensitive your book is to a move in the factor — and $\frac{dF}{dt}$ is how fast that factor itself is moving. Multiply them together and you get your actual realized rate of P&L change. This decomposition is exactly how risk desks think about "factor exposure": you don't need to separately model every possible driver of your P&L from scratch; you chain together your sensitivity to an intermediate factor with that factor's own dynamics.
+Here, $\frac{dV}{dF}$ is your **exposure** — how sensitive your book is to a move in the factor — and $\frac{dF}{dt}$ is how fast that factor itself is moving. Multiply them together and you get your actual realized rate of P&L change. This is exactly how risk desks think about "factor exposure" in practice: rather than separately modeling every possible driver of your P&L from scratch, you chain together your sensitivity to an intermediate factor with that factor's own dynamics.
 
-**A very concrete instance: vega times vol-of-vol-driver.** Suppose an option's price $V$ is a function of implied volatility $\sigma$, and $\sigma$ itself is a function of the underlying spot price $S$ (this is the empirical "skew" relationship — vol tends to rise as spot falls, for equities). Then the *total* sensitivity of $V$ to $S$, accounting for both the direct spot effect and the indirect vol-skew effect, has a chain-rule piece added to it:
+**Step 8: A concrete, fully worked instance — skew-adjusted delta.**
+
+Let's walk through a real complication this solves. Suppose an option's price $V$ is a function of implied volatility $\sigma$, and $\sigma$ itself is a function of the underlying spot price $S$ — this is the empirical "skew" relationship, where vol tends to rise as spot falls for equities. If you only looked at the option's direct sensitivity to spot (its raw delta, holding vol fixed) you'd be missing an entire channel: spot moving *also* moves vol, which *also* moves the option price. The chain rule tells you exactly how to add that missing piece back in:
 
 $$\frac{dV}{dS}\bigg|_{\text{skew-adjusted}} = \underbrace{\frac{\partial V}{\partial S}}_{\text{delta, vol fixed}} + \underbrace{\frac{\partial V}{\partial \sigma}}_{\text{vega}} \cdot \underbrace{\frac{d\sigma}{dS}}_{\text{skew slope}}$$
 
-This is a genuinely important real-world correction: a naive "sticky-strike" delta that ignores the skew term systematically mis-hedges options books, and it's a textbook example of why traders talk about "skew-adjusted delta" as distinct from plain Black-Scholes delta. (We're using a partial derivative notation here as a preview of Lesson 5 — for now, just read $\partial$ the same way you'd read $d$: a rate of change holding other things fixed.)
+(We're using partial-derivative notation $\partial$ here as a preview of Lesson 5 — for now, just read $\partial$ exactly the way you'd read $d$: a rate of change holding other things fixed.) The first term is the direct effect of spot on price; the second term — vega times the skew slope — is the *indirect* effect, spot moving vol, which then moves price. This is a genuinely important real-world correction: a naive "sticky-strike" delta that ignores this second term systematically mis-hedges an options book, which is exactly why traders distinguish "skew-adjusted delta" from plain Black-Scholes delta.
 
-The chain rule is also the computational backbone of *implied* quantities: to back out implied volatility from a market price, or to compute how a small change in an assumed parameter cascades through a multi-step pricing model, you are — whether you realize it or not — applying the chain rule at every link. Get comfortable differentiating composites now, because Lesson 4 (Taylor series) and Lesson 5 (multivariable sensitivity) both lean on it heavily.
+**Why this matters going forward.** The chain rule is also the computational backbone of *implied* quantities: backing out an implied volatility from a market price, or tracing how a small change in one assumed parameter cascades through a multi-step pricing model, is — whether you notice it or not — an application of the chain rule at every link in the chain. Get comfortable differentiating composites now, because Lesson 4 (Taylor series) and Lesson 5 (multivariable sensitivity) both lean on it heavily.
 
 ## Examples
 

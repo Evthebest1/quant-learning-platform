@@ -6,7 +6,7 @@ est_minutes: 30
 
 ## Theory
 
-Go back to Lesson 1's return-loop:
+**Where we left off, and the problem to solve.** Go back to Lesson 1's return-loop:
 
 ```python
 returns = []
@@ -14,7 +14,9 @@ for i in range(1, len(closes)):
     returns.append(closes[i] / closes[i - 1] - 1)
 ```
 
-This works, but it's slow at scale and it's verbose for something conceptually simple: "divide each price by the one before it." NumPy exists to fix both problems. Its core object is the **array** (`ndarray`), a fixed-type, fixed-size grid of numbers that supports **vectorized** operations — meaning an operation you write once gets applied to every element at once, without an explicit Python loop.
+This works, but it's slow at real scale and it's more code than the underlying idea deserves — the idea is just "divide each price by the one before it." NumPy exists to fix both problems at once.
+
+**The core idea, in words before code.** NumPy's central object is the **array** (formally an `ndarray`) — a grid of numbers, all of the same type, stored so that math can run over the whole grid at once instead of one element at a time. The key word is **vectorized**: instead of writing a loop that repeats an operation once per element, you write the operation *once*, and NumPy applies it to every element for you, internally, without you writing the loop yourself.
 
 ```python
 import numpy as np
@@ -25,41 +27,61 @@ print(returns)
 # [ 0.015      -0.01674877  0.0250501   0.00782014]
 ```
 
-That one line replaces the entire loop. `closes[1:]` is "every price except the first," `closes[:-1]` is "every price except the last" — lining these up element-by-element and dividing gives you day-over-day returns in a single vectorized statement. This isn't just shorter to write; under the hood NumPy runs the division in compiled C code over contiguous memory, which is dramatically faster than a Python-level loop once you're working with thousands or millions of prices — the exact volumes you hit with tick data or multi-year daily histories across hundreds of tickers.
+That one line replaces the entire loop. It's worth pausing on *why* it works, rather than just trusting it: `closes[1:]` means "every price except the first" (start at index 1, go to the end), and `closes[:-1]` means "every price except the last" (start at the beginning, stop before the last one). Lined up side by side, position by position, `closes[1:]`'s first entry is "today" and `closes[:-1]`'s first entry is "yesterday" for that same today — so dividing the two arrays elementwise gives you every day-over-day return, all at once, in the same order as the loop version.
 
-The mental shift you need to make: stop thinking "loop over each element and do X," start thinking "what operation, applied to the whole array at once, produces what I want?" A few core moves:
+This isn't just shorter to type. Under the hood, NumPy runs that division in compiled C code over a contiguous block of memory, which is dramatically faster than a Python-level loop once you're working with thousands or millions of prices — exactly the volumes you hit with tick data or multi-year daily histories across hundreds of tickers. We'll make that speed difference concrete with real numbers at the end of this lesson.
 
-**Elementwise arithmetic.** `+`, `-`, `*`, `/`, `**` all apply elementwise between two same-shaped arrays, or between an array and a single number (this is called *broadcasting*):
+**The mental shift.** Stop thinking "loop over each element and do X." Start thinking "what single operation, applied to the whole array at once, produces what I want?" The rest of this lesson is a tour of the core moves that make that shift possible.
+
+**Elementwise arithmetic and broadcasting.** "Elementwise" means an operation applies position-by-position between two arrays of the same shape: `+`, `-`, `*`, `/`, `**` all work this way.
 
 ```python
 prices = np.array([100.0, 102.0, 98.0])
 shares = np.array([10, -5, 20])
-position_values = prices * shares          # elementwise
-scaled_prices = prices * 1.02              # broadcasting a scalar
+position_values = prices * shares          # elementwise: each price times its own share count
 ```
 
-**Boolean masking.** Comparisons on an array produce a boolean array, which you can then use to filter:
+But what if one side is just a single number, not a whole array? NumPy handles that too, via **broadcasting** — stretching the single number across every position automatically, as if it had been repeated to match:
+
+```python
+scaled_prices = prices * 1.02              # every price scaled by the same 2%
+```
+
+**Boolean masking, built up step by step.** This is the vectorized replacement for an `if` check inside a loop, and it's worth seeing in two stages rather than one.
+
+**Step 1:** A comparison on an array doesn't give you one `True`/`False` — it gives you a whole new array of `True`/`False` values, one per element:
 
 ```python
 returns = np.array([0.02, -0.05, 0.01, -0.08, 0.03])
+returns < -0.03
+# array([False,  True, False,  True, False])
+```
+
+**Step 2:** You can use that boolean array to *index* the original array, which pulls out only the positions where the mask is `True`:
+
+```python
 big_losses = returns[returns < -0.03]
 print(big_losses)
 # [-0.05 -0.08]
 ```
 
-`returns < -0.03` evaluates to `[False, True, False, True, False]`, and indexing `returns` with that boolean array pulls out only the `True` positions. This masking pattern is how you'll filter for outlier days, breached risk limits, or any conditional subset — without writing a single `if` inside a loop.
+This masking pattern — comparison, then index with the result — is how you'll filter for outlier days, breached risk limits, or any conditional subset, without ever writing an `if` inside a loop.
 
-**Aggregation functions.** NumPy ships built-in reductions that collapse an array to a single number (or to fewer dimensions): `np.mean`, `np.std`, `np.sum`, `np.min`, `np.max`, `np.median`, `np.cumsum`, `np.cumprod`.
+**Aggregation: collapsing an array to a summary number.** An **aggregation** function takes a whole array and reduces it to fewer numbers — often just one. NumPy ships the common ones built in: `np.mean`, `np.std`, `np.sum`, `np.min`, `np.max`, `np.median`.
 
 ```python
 print(np.mean(returns))    # -0.014
 print(np.std(returns))     # 0.0432...
-print(np.cumsum(returns))  # [ 0.02 -0.03 -0.02 -0.1  -0.07]
 ```
 
-`np.cumsum` is worth pausing on: it gives you a *running total* at each point, which is exactly the shape you need for a cumulative return curve or a running P&L line. `np.cumprod` does the same but multiplicatively — the right tool for compounding returns into an equity curve: `equity_curve = 100 * np.cumprod(1 + returns)`.
+Two aggregations are worth learning separately because they *don't* collapse to a single number — they keep a running record instead. `np.cumsum` gives you a running total at each position: the value at position 3 is the sum of everything up through position 3. That shape is exactly what you need for a cumulative P&L line. `np.cumprod` does the same but multiplicatively, which is exactly what compounding is:
 
-**2D arrays.** NumPy arrays aren't limited to one dimension. A 2D array is a grid — rows and columns — useful for representing, say, daily returns of several tickers at once, with each column a ticker:
+```python
+print(np.cumsum(returns))  # [ 0.02 -0.03 -0.02 -0.1  -0.07]
+equity_curve = 100 * np.cumprod(1 + returns)
+```
+
+**2D arrays: a grid of rows and columns.** So far every array has been a single row. NumPy arrays can also be two-dimensional — a genuine grid, useful for holding, say, several tickers' daily returns at once, with each column one ticker:
 
 ```python
 returns_matrix = np.array([
@@ -68,15 +90,20 @@ returns_matrix = np.array([
     [-0.01, 0.03,  0.020],  # day 3
 ])
 print(returns_matrix.shape)          # (3, 3) -> 3 days, 3 tickers
+```
+
+Aggregating a 2D array raises a new question that trips up almost everyone the first time: mean *across what*? The `axis` argument answers it. Before looking at code, walk through it by hand on the tiny grid above: if you wanted "the average return of AAPL alone," you'd average straight down its column (0.01, 0.02, -0.01). If you wanted "the average return across all three tickers on day 1," you'd average straight across its row (0.01, -0.02, 0.005). NumPy calls "collapse straight down each column" `axis=0`, and "collapse straight across each row" `axis=1`:
+
+```python
 print(returns_matrix.mean(axis=0))   # mean return per ticker (down each column)
 print(returns_matrix.mean(axis=1))   # mean return per day (across each row)
 ```
 
-The `axis` argument is where most beginners get tripped up: `axis=0` collapses rows (giving you one value per column), `axis=1` collapses columns (one value per row). A trick that helps it stick: axis 0 is "the direction you'd walk down the rows," so aggregating along axis 0 gives you a per-column summary.
+A trick that helps it stick: axis 0 is "the direction you'd walk down the rows," so aggregating along axis 0 gives you one summary value per column.
 
-One more essential concept: **dtype**. Every NumPy array has a single, uniform data type for all its elements (`float64`, `int64`, `bool`, etc.), unlike a Python list which can mix types freely. This uniformity is exactly what makes vectorized math fast, but it also means you need to be deliberate — mixing `int` and `float` division works fine, but accidentally loading data as strings (common with messy CSVs) will silently break your math or throw confusing errors. We'll deal with that head-on in the data cleaning lesson.
+**Dtype: why the grid has to be uniform.** Every NumPy array has a single **dtype** — one data type shared by every element (`float64`, `int64`, `bool`, and so on) — unlike a Python list, which can freely mix an `int`, a `float`, and a string in the same list. This uniformity is exactly what makes vectorized math fast: NumPy doesn't need to check each element's type separately. But it also means you need to be deliberate. Mixing `int` and `float` in arithmetic works fine and produces a `float` result. Accidentally loading a column as text (extremely common with messy CSVs) will silently break your math or throw a confusing error, because NumPy will treat the whole column as one uniform text dtype rather than numbers. We'll deal with that head-on in the data cleaning lesson.
 
-The efficiency point is worth being concrete about, since it's the entire reason NumPy exists: computing returns and volatility for 500 tickers across 10 years of daily data (roughly 1.25 million data points) with a Python loop can take seconds; the vectorized NumPy equivalent takes milliseconds. That gap only grows as your universe and history grow, and it's the difference between a backtest that runs in a coffee break versus one you kick off before lunch.
+**The speed difference, made concrete.** Computing returns and volatility for 500 tickers across 10 years of daily data — roughly 1.25 million data points — with a Python loop can take several seconds; the vectorized NumPy equivalent takes milliseconds. That gap only grows as your universe and history grow, and it's the practical difference between a backtest that runs in a coffee break versus one you kick off before lunch.
 
 ## Examples
 

@@ -6,39 +6,57 @@ est_minutes: 30
 
 ## Theory
 
-Here's a problem every options trader faces constantly: recomputing a full option price from scratch (via Black-Scholes, or worse, a Monte Carlo simulation) every time the underlying ticks is too slow for real-time risk management. What you actually want is a fast, good-enough *approximation* of how the price changes for small moves — and that's precisely what a Taylor series gives you. This lesson is where derivatives (Lesson 2) stop being abstract sensitivity numbers and become a genuinely practical approximation engine. This is also the single most direct link between calculus and the "Greeks" language traders use every day.
+Here's a problem every options trader faces constantly: recomputing a full option price from scratch — via Black-Scholes, or worse, a Monte Carlo simulation — every time the underlying ticks is too slow for real-time risk management. What you actually want is a fast, good-enough *approximation* of how the price changes for small moves, without re-running the expensive calculation. That's precisely what a **Taylor series** gives you. This lesson is where derivatives (Lesson 2) stop being abstract sensitivity numbers and become a genuinely practical approximation engine — and it's the most direct link between calculus and the "Greeks" language traders use every day.
 
-**The core idea.** If you know a function's value and its derivatives at one point $a$, you can approximate the function's value at a nearby point $x$ without ever re-evaluating the original (possibly complicated) function. The **Taylor series** of $f$ centered at $a$ is:
+**Step 1: The core intuition, with plain numbers before any formula.**
 
-$$f(x) = f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \frac{f'''(a)}{3!}(x-a)^3 + \cdots$$
+Suppose an option is currently worth \$10.00 when the stock is at 100, and you know its delta — its price sensitivity — is 0.50 (meaning the price moves about 0.50 for every 1 move in the stock). If the stock ticks up to 101, you don't need to re-run the pricing model at all: you can estimate the new price as $10.00 + 0.50(1) = 10.50$. You're using one known value (the price at your starting point) plus one known rate of change (the slope there) to estimate a *nearby* value, without ever touching the original function again. That's the entire idea behind everything in this lesson — the rest is just making it more precise and extending it further.
 
-Each term adds a correction based on a higher-order derivative. In practice, you almost never use infinitely many terms — you truncate after one, two, or three terms, because for $x$ close to $a$, the higher-order terms shrink extremely fast (they're multiplied by $(x-a)^n$, which is tiny when $x-a$ is small and $n$ is large).
+**Step 2: Turning that intuition into a formula — the linear (tangent-line) approximation.**
 
-**First-order approximation — the linear (tangent-line) approximation.** Truncating after the first derivative term:
+Generalizing the example above: if you know a function's value $f(a)$ and its derivative $f'(a)$ at some point $a$, you can estimate the function's value at a nearby point $x$ as:
 
 $$f(x) \approx f(a) + f'(a)(x-a)$$
 
-This is just the equation of the tangent line at $a$ — you're approximating the curve by the straight line that touches it at $a$ and has the same slope there. In trading terms, if $V(S)$ is an option's value as a function of spot, and $S_0$ is the current spot:
+This is exactly the equation of the **tangent line** at $a$ — you're approximating the curve by the straight line that touches it at $a$ and has the same slope there, rather than the true, possibly-curved function. In trading terms, if $V(S)$ is an option's value as a function of spot, and $S_0$ is the current spot:
 
 $$V(S) \approx V(S_0) + \Delta \cdot (S - S_0)$$
 
-where $\Delta = V'(S_0)$ is delta. This is exactly "delta hedging": you're using a linear (first-order) approximation of the true, curved option-price function. It's a good approximation for small moves, but it systematically misses something for larger moves — because the true function is curved, and a straight line can't capture curvature.
+where $\Delta = V'(S_0)$ is delta. This is exactly "delta hedging" in mathematical form: you're using a first-order (linear) approximation of the true, curved option-price function. It's a good approximation for small moves — but it has a systematic blind spot for larger moves, which is what Step 3 addresses.
 
-**Second-order approximation — bringing in convexity.** Add the next term:
+**Step 3: Why the linear approximation isn't good enough on its own.**
+
+A straight line has one property that will always eventually betray it: it can't bend. The true option-price function *does* bend — it has curvature — so for a large enough move in the stock, the straight-line estimate from Step 2 will drift away from the real price, even if it was accurate for small moves. You need a way to capture that bending. That's exactly what the next derivative order gives you.
+
+**Step 4: Adding curvature — the second-order (delta-gamma) approximation.**
+
+Recall from Lesson 2 that the second derivative measures curvature: how the slope itself is changing. Adding a correction term built from the second derivative gives:
 
 $$f(x) \approx f(a) + f'(a)(x-a) + \frac{f''(a)}{2}(x-a)^2$$
 
-In option terms, this is the famous **delta-gamma approximation**:
+In option terms, with $\Gamma = V''(S_0)$ (gamma), this becomes the famous **delta-gamma approximation**:
 
 $$V(S) \approx V(S_0) + \Delta(S-S_0) + \frac12\Gamma(S-S_0)^2$$
 
-where $\Gamma = V''(S_0)$ is gamma. This single formula is one of the most-used approximations in all of derivatives trading. It's why gamma matters: it's the *correction term* that captures how much your delta-only hedge underestimates (or overestimates) the true P&L for a move of a given size. A position with large positive gamma will earn more than the linear approximation suggests on a big move in either direction — this is literally what people mean when they say "long gamma benefits from volatility."
+This single formula is one of the most-used approximations in all of derivatives trading. It's why gamma matters in the first place: it's the *correction term* that captures how much a delta-only hedge underestimates (or overestimates) the true P&L for a move of a given size. A position with large positive gamma earns more than the linear approximation alone would suggest, on a big move in either direction — this is literally what people mean when they say "long gamma benefits from volatility."
 
-**Why truncate at all, and how much error are you accepting?** Every time you truncate a Taylor series, you leave out a **remainder term**, representing everything the truncated approximation misses. For small $(x-a)$, that remainder is small — formally, the size of the error is controlled by the next term you dropped and how large the corresponding derivative gets over the interval between $a$ and $x$. Practically: the smaller the move, the better a low-order Taylor approximation performs, and the larger the move, the more you need higher-order terms (or the true, non-approximated function) to stay accurate. This is exactly the tradeoff behind why delta-gamma hedges get "reset" frequently — a hedge good for a 1% move in the underlying can become materially wrong for a 10% move, because the third derivative (and beyond) starts to matter.
+**Step 5: The general pattern — the full Taylor series.**
 
-**Taylor series as a modeling assumption, not just an approximation trick.** Sometimes you don't have a clean closed-form pricing formula at all — you have a model that's expensive to evaluate directly (a Monte Carlo simulation, say). Taylor expansion around a base case lets you build a fast local model: compute the Greeks once (expensively, via simulation or a pricing library), then use the local Taylor expansion for rapid what-if scenario analysis across many nearby scenarios without re-running the expensive model every time. This is standard practice in real-time risk systems: full repricing happens periodically, and Taylor-based approximation fills the gaps in between.
+Steps 2 and 4 are the first two terms of a longer pattern. If you know a function's value and *all* of its derivatives at a point $a$, you can write out the full **Taylor series** of $f$ centered at $a$:
 
-**Connecting back — why this lesson sits here.** Lesson 2 gave you the first derivative as "instantaneous rate of change." Lesson 3 gave you tools to differentiate composites. This lesson shows you *what the derivative (and its higher-order siblings) are actually for*: building a local model of a function's behavior that's cheap to evaluate and good enough for small moves. Lesson 5 will extend this to functions of several variables at once (the full multivariable Taylor expansion behind a complete Greeks-based P&L attribution), and Lesson 6 will use the second-derivative term specifically to reason about convexity and optimization.
+$$f(x) = f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \frac{f'''(a)}{3!}(x-a)^3 + \cdots$$
+
+Each additional term adds a correction based on a progressively higher-order derivative, divided by a growing factorial ($2! = 2$, $3! = 6$, and so on). In practice, you almost never use infinitely many terms — you truncate after one, two, or occasionally three terms, because for $x$ close to $a$, the higher-order terms shrink extremely fast: they're multiplied by $(x-a)^n$, which becomes tiny when $x-a$ is small and $n$ is large, and divided by a rapidly-growing factorial on top of that.
+
+**Step 6: How much error are you accepting by truncating — and does it matter?**
+
+Every time you cut the series short, you leave out a **remainder term** representing everything the truncated approximation misses. For small $(x-a)$, that remainder stays small — formally, the size of the error is governed by the next term you dropped and how large the corresponding derivative gets over the stretch between $a$ and $x$. The practical takeaway: the smaller the move, the better a low-order Taylor approximation performs, and the larger the move, the more you need higher-order terms — or the exact, non-approximated function — to stay accurate. This is exactly the tradeoff behind why delta-gamma hedges get "reset" frequently on a desk: a hedge that's good for a 1% move in the underlying can become materially wrong for a 10% move, because the third derivative (and beyond) starts to matter at that scale.
+
+**Step 7: Taylor series as a modeling shortcut, not just a math trick.**
+
+Sometimes you don't have a clean closed-form pricing formula at all — you have a model that's expensive to evaluate directly, like a Monte Carlo simulation. Taylor expansion around a base case lets you build a fast *local* model instead: compute the Greeks once, expensively, via simulation or a pricing library, and then use the local Taylor expansion for rapid what-if scenario analysis across many nearby scenarios, without re-running the expensive model every single time. This is standard practice in real-time risk systems — full repricing happens periodically, and Taylor-based approximation fills the gaps in between.
+
+**Why this lesson sits where it does.** Lesson 2 gave you the first derivative as "instantaneous rate of change." Lesson 3 gave you tools to differentiate composites. This lesson shows you *what the derivative — and its higher-order siblings — are actually for*: building a local model of a function's behavior that's cheap to evaluate and good enough for small moves. Lesson 5 extends this same idea to functions of several variables at once (the full multivariable Taylor expansion behind a complete Greeks-based P&L attribution), and Lesson 6 uses the second-derivative term specifically to reason about convexity and optimization.
 
 ## Examples
 

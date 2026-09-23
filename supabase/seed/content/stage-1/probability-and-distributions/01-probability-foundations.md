@@ -6,29 +6,40 @@ est_minutes: 25
 
 ## Theory
 
-Every model you'll ever build on a trading desk — a volatility surface, a fill-probability estimate, a risk limit — is a probability statement wearing a disguise. Before we can disguise anything, we need the bare skeleton: what a probability actually *is*, formally, and what rules it's forced to obey. This sounds pedantic. It isn't. Half the "intuitive" probability mistakes that blow up desks (miscounting outcomes, double-counting overlapping events, confusing "and" with "or") trace back to skipping this chapter.
+Every model you'll ever build on a trading desk — a volatility surface, a fill-probability estimate, a risk limit — is a probability statement wearing a disguise. Before we can disguise anything, we need the bare skeleton: what a probability actually *is*, formally, and what rules it's forced to obey. This sounds pedantic. It isn't. Half the "intuitive" probability mistakes that blow up desks (miscounting outcomes, double-counting overlapping events, confusing "and" with "or") trace back to skipping this chapter. We'll build the whole framework one small piece at a time, starting from a single coin flip and ending at the exact rules a trading desk's risk numbers have to obey.
 
-**Sample spaces.** Start with an experiment — anything with an uncertain outcome: a coin flip, tomorrow's close-to-close return on SPY, whether a given limit order fills in the next second. The **sample space**, denoted $\Omega$, is the set of every possible outcome. For a coin flip, $\Omega = \{H, T\}$. For a die, $\Omega = \{1,2,3,4,5,6\}$. For a stock's daily return, $\Omega$ is (in a continuous model) the entire real line, or in practice some bounded range once you account for circuit breakers.
+**Step 1: Start with an experiment.** Anything with an uncertain outcome counts — a coin flip, tomorrow's close-to-close return on SPY, whether a given limit order fills in the next second. Before you can say anything mathematical about uncertainty, you first need to nail down, in plain words, exactly what the "menu" of possible outcomes is. That menu has a name.
 
-The sample space has to be **exhaustive** (every possible outcome is in there) and its elements have to be **mutually exclusive** (exactly one outcome happens per trial). Get either wrong and every downstream calculation is contaminated. A common desk mistake: defining $\Omega$ for "market direction tomorrow" as $\{\text{up}, \text{down}\}$ and forgetting "unchanged" — fine for a coarse model, fatal if you're pricing a binary that pays on "up" specifically.
+**Step 2: The sample space.** The **sample space**, denoted $\Omega$ (the Greek letter omega), is simply the set of every possible outcome of the experiment. Take the simplest possible case: flip one coin. There are two possible outcomes, heads or tails, so $\Omega = \{H, T\}$. Roll a die, and $\Omega = \{1,2,3,4,5,6\}$ — six possible outcomes, nothing more exotic than that. Now scale up to something a trading desk actually cares about: a stock's daily return. Here $\Omega$ is (in a continuous model) the entire real number line, or in practice some bounded range once you account for circuit breakers — but the idea is identical to the coin flip, just with infinitely many possible outcomes instead of two.
 
-**Events.** An **event** is any subset of $\Omega$ — a collection of outcomes you're willing to lump together as "the thing I care about happened." Rolling an even number is the event $E = \{2,4,6\} \subset \Omega$. "The stock closes up more than 2%" is an event carved out of the continuous sample space of returns. Events are just sets, so everything you know about set operations — union ($\cup$, "or"), intersection ($\cap$, "and"), complement (${}^c$, "not") — applies directly to combining probabilistic statements.
+Why insist on writing this down explicitly, even for something as trivial as a coin? Because two properties have to hold, and it's astonishingly easy to violate them without noticing:
 
-**The axioms.** Kolmogorov's three axioms are the entire legal foundation of probability. A function $P$ mapping events to numbers is a valid probability measure if and only if:
+- **Exhaustive**: every possible outcome has to be somewhere in $\Omega$. Leave one out, and you've built a model that literally cannot describe part of reality.
+- **Mutually exclusive**: exactly one outcome happens per trial — the elements of $\Omega$ can't overlap.
 
-1. **Non-negativity**: $P(E) \geq 0$ for every event $E$.
-2. **Normalization**: $P(\Omega) = 1$. Something in the sample space happens, with certainty.
-3. **Countable additivity**: for any sequence of mutually exclusive events $E_1, E_2, \ldots$, $$P\left(\bigcup_{i} E_i\right) = \sum_i P(E_i).$$
+Here's what goes wrong if you skip this check. A common desk mistake is defining $\Omega$ for "market direction tomorrow" as $\{\text{up}, \text{down}\}$ and forgetting "unchanged." That's a fine simplification if all you need is a coarse directional model — but it's fatal if you're pricing a binary option that pays out specifically on "up," because now your sample space silently excludes a real possible outcome, and every probability you compute from it is quietly wrong.
 
-That's it. Everything else — every formula you'll ever use — is a theorem derived from these three statements. For instance, $P(E^c) = 1 - P(E)$ falls straight out of axioms 2 and 3, since $E$ and $E^c$ partition $\Omega$. And the general **addition rule**,
-$$P(A \cup B) = P(A) + P(B) - P(A \cap B),$$
-comes from correcting axiom 3 for the case where $A$ and $B$ overlap — you'd double-count $A \cap B$ if you just added $P(A) + P(B)$.
+**Step 3: Events.** Once you have a sample space, you can start asking questions about it — "did the die come up even?", "did the stock close up more than 2%?" Each such question corresponds to a subset of $\Omega$: the collection of outcomes for which the answer is "yes." That subset is called an **event**. Rolling an even number, for the die example above, is the event $E = \{2,4,6\}$, a subset of $\Omega = \{1,...,6\}$. "The stock closes up more than 2%" is an event carved out of the continuous sample space of returns — a whole interval of the real line, rather than a handful of discrete points.
+
+Because events are just sets, everything you already know about combining sets carries over directly to combining probabilistic statements: union ($\cup$, meaning "or"), intersection ($\cap$, meaning "and"), and complement (written ${}^c$, meaning "not"). Concretely: if $A$ is "roll is even" and $B$ is "roll is at least 4," then $A \cup B$ is "roll is even OR at least 4," $A \cap B$ is "roll is even AND at least 4," and $A^c$ is "roll is not even." Nothing new is being invented here — this is ordinary set logic, just relabeled for probability.
+
+**Step 4: The axioms — the legal rules a probability has to obey.** Now we can finally ask: what makes a number $P(E)$ a *valid* probability for an event $E$? Before stating this formally, build the intuition with a plain example. If a fair coin has $P(H) = 0.5$, that number has to behave sensibly: it can't be negative (a "-20% chance" is meaningless), the probability of *something* happening has to be 100%, and if you break "something happens" into non-overlapping pieces, their probabilities have to add up correctly. Kolmogorov's three axioms are exactly this intuition, made precise. A function $P$ mapping events to numbers is a valid probability measure if and only if it satisfies all three, one at a time:
+
+1. **Non-negativity**: $P(E) \geq 0$ for every event $E$. (No probability is ever negative.)
+2. **Normalization**: $P(\Omega) = 1$. Something in the sample space happens, with certainty — probability 1 is the mathematical way of saying "guaranteed."
+3. **Countable additivity**: for any sequence of *mutually exclusive* events $E_1, E_2, \ldots$ (no overlap between any of them), the probability of "at least one of these happens" is just the sum of their individual probabilities: $$P\left(\bigcup_{i} E_i\right) = \sum_i P(E_i).$$
+
+That's the entire legal foundation. Everything else — every formula you'll ever use in this course — is a theorem you can derive from these three rules, not a new assumption you have to take on faith.
+
+**Step 5: Your first derived rule — the complement.** Watch how axioms 2 and 3 combine to hand you something new. Take any event $E$ and its complement $E^c$ ("not $E$"). These two events are mutually exclusive (an outcome can't both be in $E$ and not in $E$) and exhaustive (together they cover all of $\Omega$). Axiom 3 then says $P(E) + P(E^c) = P(\Omega)$, and axiom 2 says the right-hand side is exactly 1. Rearranging: $$P(E^c) = 1 - P(E).$$ This is the **complement rule**, and it's not a separate axiom — it's a direct, two-line consequence of the ones you already have.
+
+**Step 6: A trickier derived rule — combining overlapping events.** Axiom 3 only applies cleanly when events don't overlap. But what if you want $P(A \cup B)$ when $A$ and $B$ *do* overlap? Try a small concrete case first: suppose $P(A) = 0.5$, $P(B) = 0.5$, and they overlap on a fifth of the space, $P(A \cap B) = 0.2$. If you naively added $P(A) + P(B) = 1.0$, you'd be claiming certainty — but that's wrong, because you counted the overlapping region twice, once as part of $A$ and once as part of $B$. The fix is to subtract that double-counted piece back out once. Formalized, this is the **addition rule**: $$P(A \cup B) = P(A) + P(B) - P(A \cap B).$$
 
 **Why traders care about getting this exactly right.** Every risk model, every P&L distribution, every "probability of touching this level" number a desk quotes is only as trustworthy as the sample space and event definitions underneath it. When a quant says "there's a 15% chance we breach the stop before expiry," that number is meaningless unless the sample space (all possible price paths), the event (the subset of paths that touch the stop), and the measure $P$ (which probability model — real-world or risk-neutral, historical or implied) have all been specified precisely. Sloppy event definitions are how people end up with probabilities that don't sum to one, or "probabilities" above 1 or below 0 — a dead giveaway that someone violated an axiom without noticing.
 
-There's also a subtler, very desk-relevant point buried in axiom 3: **additivity only holds for mutually exclusive events.** A classic trading error is treating correlated risk events as if they were independent additive slices — for example, assuming the probability of "credit spreads widen" plus the probability of "equity vol spikes" gives you the probability of "a risk-off event," when in reality these events overlap heavily (they tend to happen together). Failing to subtract the intersection is exactly the mistake the addition rule exists to prevent, and it's a mistake that shows up in real risk reports, not just homework.
+There's also a subtler, very desk-relevant point buried in axiom 3: **additivity only holds for mutually exclusive events.** A classic trading error is treating correlated risk events as if they were independent additive slices — for example, assuming the probability of "credit spreads widen" plus the probability of "equity vol spikes" gives you the probability of "a risk-off event," when in reality these events overlap heavily (they tend to happen together). Skipping Step 6's subtraction is exactly the mistake the addition rule exists to prevent, and it's a mistake that shows up in real risk reports, not just homework.
 
-Finally, note what probability theory does *not* tell you: where the numbers $P(E)$ actually come from. The axioms are consistency rules, not a recipe for assigning probabilities to "Fed cuts 50bp in December" or "this stock reports earnings above consensus." That assignment — from historical frequency, from a model, from subjective judgment, from market-implied prices — is a modeling choice layered on top of this mathematical scaffolding. Keeping that separation in your head (axioms = grammar, probability assignment = the sentence you choose to say) will save you from a lot of confused arguments about "true" probabilities later in this course, especially once we get to risk-neutral pricing.
+**One last, important distinction.** Notice that nothing in the axioms tells you where the numbers $P(E)$ actually come from. The axioms are consistency rules, not a recipe for assigning probabilities to "Fed cuts 50bp in December" or "this stock reports earnings above consensus." That assignment — from historical frequency, from a model, from subjective judgment, from market-implied prices — is a modeling choice layered on top of this mathematical scaffolding. Keeping that separation in your head (axioms = grammar, probability assignment = the sentence you choose to say) will save you from a lot of confused arguments about "true" probabilities later in this course, especially once we get to risk-neutral pricing.
 
 ## Examples
 
@@ -54,9 +65,9 @@ $P(\text{breach}) = 1 - 0.99 = 0.01$ by the complement rule. Over 250 independen
 
 ## Problems
 
-**Problem 1.** A trading strategy is classified each day into exactly one of: "win," "loss," "flat." Over a long history, $P(\text{win}) = 0.45$, $P(\text{loss}) = 0.40$. What is $P(\text{flat})$, and what is $P(\text{not a loss})$?
+**Problem 1.** A trading strategy is classified each day into exactly one of: "win," "loss," "flat." Over a long history, $P(\text{win}) = 0.45$, $P(\text{loss}) = 0.40$. What is $P(\text{flat})$, and what is P(\text{not a loss})$?
 
-**Problem 2.** Let $A$ = "stock A closes up" and $B$ = "stock B closes up" on a given day, with $P(A) = 0.55$, $P(B) = 0.50$, and $P(A \cap B) = 0.35$. Find $P(A \cup B)$ and $P(\text{neither closes up})$.
+**Problem 2.** Let $A = "stock A closes up" and $B$ = "stock B closes up" on a given day, with $P(A) = 0.55$, $P(B) = 0.50$, and $P(A \cap B) = 0.35$. Find $P(A \cup B)$ and $P(\text{neither closes up})$.
 
 **Problem 3.** Explain, using the axioms, why it is impossible for a valid probability measure to assign $P(A) = 0.7$ and $P(A^c) = 0.4$ to complementary events $A$ and $A^c$.
 
@@ -71,7 +82,7 @@ $P(\text{breach}) = 1 - 0.99 = 0.01$ by the complement rule. Over 250 independen
 **Solution 1.**
 "Win," "loss," "flat" are mutually exclusive and exhaustive (they partition $\Omega$), so by axiom 3, $P(\text{win}) + P(\text{loss}) + P(\text{flat}) = 1$.
 $0.45 + 0.40 + P(\text{flat}) = 1 \Rightarrow P(\text{flat}) = 0.15$.
-$P(\text{not a loss}) = 1 - P(\text{loss}) = 1 - 0.40 = 0.60$ (this also equals win + flat = 0.45 + 0.15, a good consistency check).
+\$P(\text{not a loss}) = 1 - P(\text{loss}) = 1 - 0.40 = 0.60\$ (this also equals win + flat = 0.45 + 0.15, a good consistency check).
 
 **Solution 2.**
 $P(A \cup B) = P(A) + P(B) - P(A \cap B) = 0.55 + 0.50 - 0.35 = 0.70$.

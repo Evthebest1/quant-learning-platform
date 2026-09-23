@@ -53,14 +53,73 @@ rotate a key, that's the only kind of thing that needs his input now.
 To deploy a change manually instead of waiting on git-push auto-deploy:
 `vercel --prod --yes` from the project root.
 
-## Explicit content gate — do not skip
+## CURRENT STATE / NEXT STEPS (read this first)
 
-Stages 2–7 (189 more lessons), the 104 articles, the practice problem bank,
-and the 10 project-vault entries are **deliberately not written yet**. This
-was an explicit checkpoint Evan approved in the original plan: prove Stage
-1's quality/tone/format, get his sign-off, *then* scale up. Do not generate
-this content until he's reviewed Stage 1 and said to proceed — jumping ahead
-risks a large volume of content in an unapproved voice/format.
+Evan reviewed Stage 1 live: tone/writing approved ("really good"), with one
+change request — Theory sections should be **more progressive and
+beginner-friendly** (explicit "Step 1, Step 2…" scaffolding, one idea at a
+time, define terms before use, intuition/simple number before formula,
+~900–1600 words). He then said to apply that to all of Stage 1 and build
+Stage 2. **The old "content gate" is lifted for Stage 2**; Stages 3–7,
+articles, practice bank, and vault are still not written (build order in
+`quant-platform-spec.md` §6; same phased approach — but Evan has approved the
+style now, so continue stage by stage).
+
+Done this session (all committed, NOT yet seeded to Supabase):
+- All 44 Stage 1 Theory sections rewritten in the new style (Examples/
+  Problems/Solutions untouched).
+- All 42 Stage 2 lessons written in `supabase/seed/content/stage-2/`
+  (the-instrument-map 8, market-microstructure 9,
+  no-arbitrage-and-pricing-logic 8, options-greeks-and-volatility 9,
+  exotic-and-structured-products 8).
+- `scripts/seed.ts` and `check-content.ts` now walk `stage-N/` dirs
+  (previously hardcoded stage-1). All 86 lessons pass `check-content`,
+  `check-math-render`, `check-problems`.
+
+**Do these next, in order:**
+1. **Correctness review of Stage 2 (NOT DONE).** Five review agents were
+   dispatched (one per module, plus one spot-check of new numeric claims in
+   the revised Stage 1 Theory sections) but all died with an API rate-limit
+   error (session limit, reset 3:10pm Europe/Paris) before doing anything —
+   no edits were made by them. Re-dispatch them: for each Stage 2 module,
+   have an agent re-derive every worked example/solution and check
+   financial facts/signs (Greeks signs/ranges, barrier logic, put-call
+   parity, cost-of-carry, etc.), fixing in place; plus one agent verifying
+   new numeric mini-examples in Stage 1 Theory. This pass found 32 real
+   errors in Stage 1 last time, so don't skip it.
+2. Re-run `npm run check-math-render` and `check-content`/`check-problems`
+   after any agent edits (agents re-introduce LaTeX bugs — see below).
+3. `npm run seed` (upsert; uses `.env.local`, already has real Supabase
+   creds) to push Stage 1 revisions + Stage 2 to the live DB. Verify in the
+   browser (roadmap should show Stage 2 modules clickable; a lesson renders).
+   Site auto-deploys on push but content is in the DB, so seeding is what
+   updates it.
+4. Tell Evan to read Stage 2; then continue Stage 3 (Quantitative Core:
+   stochastic processes, time series, portfolio theory & risk, rates/credit/
+   fixed income, optimization) using the same pipeline: define lesson lists
+   per module (spec gives only counts, see `supabase/seed/modules.json`),
+   dispatch one writing agent per module in parallel, then fix-scripts →
+   check scripts → correctness-review agents → seed.
+
+## Content authoring pipeline lessons (important)
+
+- Lesson format: `supabase/seed/content/stage-N/<module-slug>/NN-slug.md`,
+  YAML frontmatter (title, order, est_minutes) + exactly four headings
+  `## Theory`, `## Examples`, `## Problems`, `## Solutions`. Problems are
+  `**Problem N.**`, solutions `**Solution N.**`.
+- **Recurring LaTeX bug (remark-math + KaTeX):** a bare `$` used for
+  currency, or `\$` used INSIDE an open `$...$` span, or an unescaped `%`
+  inside math, breaks delimiter pairing and silently garbles prose. Agents
+  reintroduce it constantly and their self-reports of "clean" are NOT
+  reliable (Market Microstructure claimed clean; had 100+ instances). Always
+  run, until every one reports 0 fixes: `npx tsx scripts/fix-math-currency-inside.ts`,
+  `fix-math-dollars.ts`, `fix-math-percent.ts`, then `npm run check-math-render`
+  (fails on KaTeX errors and on 20+-letter "mashed" runs). Some typos
+  (missing/extra `$`) still need manual fixes; the render check pinpoints them.
+  Prefer prose `\$250` outside math, bare numbers inside math.
+- Theory revision/authoring agents sometimes also re-break lines outside
+  their scope; always diff/check after.
+- Tell agents the LaTeX rules explicitly, but verify independently.
 
 ## Key architectural decisions (don't re-litigate without a real reason)
 

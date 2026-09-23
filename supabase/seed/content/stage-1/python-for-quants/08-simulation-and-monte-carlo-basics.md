@@ -6,21 +6,20 @@ est_minutes: 30
 
 ## Theory
 
-So far, every calculation you've done has used one fixed, historical sequence of returns. But history is just one path out of infinitely many that could have happened, and the future is going to be yet another path you haven't seen. Monte Carlo simulation is the tool for reasoning about the *range* of outcomes a strategy or a portfolio could plausibly produce, by generating many synthetic paths under some assumed statistical model and studying how they behave collectively.
+**The limitation this lesson addresses.** Every calculation you've done so far has used one fixed, historical sequence of returns. But history is only one path out of infinitely many that could plausibly have happened, and the future is going to be yet another path you haven't seen yet. **Monte Carlo simulation** is the technique for reasoning about the *range* of outcomes a strategy or portfolio could plausibly produce — not by looking at the one path that actually happened, but by generating many synthetic paths under an assumed statistical model, and studying how they behave collectively.
 
-The core building block is NumPy's random number generation. Modern NumPy code should use a `Generator` object rather than the older global `np.random.seed()` style, because it avoids subtly interfering with other code's random state and makes reproducibility explicit and local:
+**Step 1: generate one random path.** The building block is NumPy's random number generation. Modern NumPy code uses a `Generator` object rather than the older global `np.random.seed()` style, for a concrete reason: a `Generator` keeps its own private state, so it can't accidentally interfere with some other code's random numbers elsewhere in your program, and it makes reproducibility explicit rather than relying on a global setting someone else might change.
 
 ```python
 import numpy as np
 
 rng = np.random.default_rng(seed=42)
 daily_returns = rng.normal(loc=0.0005, scale=0.012, size=252)
-print(daily_returns[:5])
 ```
 
-`rng.normal(loc, scale, size)` draws `size` values from a normal distribution with mean `loc` and standard deviation `scale` — here, one simulated year of daily returns with a 0.05% average daily return and 1.2% daily volatility. The `seed` argument makes this exactly reproducible: run it again with the same seed and you get the identical sequence, which matters enormously for debugging and for anyone trying to verify your results.
+`rng.normal(loc, scale, size)` draws `size` values from a normal distribution with mean `loc` and standard deviation `scale`. Here, that's one simulated year of daily returns, averaging 0.05% per day with 1.2% daily volatility. The `seed` argument is what makes this exactly reproducible: run this exact code again with `seed=42` and you get the identical sequence of "random" numbers back — which matters enormously when you're debugging your own code, or when a colleague needs to independently verify your result.
 
-A single simulated path isn't the point, though — Monte Carlo's power comes from generating *many* paths at once and looking at the distribution of outcomes. NumPy makes this a matter of adding one more dimension to your random draw:
+**Step 2: generate many paths at once, not just one.** A single simulated path isn't actually the point — Monte Carlo's real power comes from generating *many* paths and looking at the distribution of outcomes across all of them. The good news is this doesn't require a loop over separate calls; NumPy lets you add one more dimension to the same random draw:
 
 ```python
 n_days = 252
@@ -32,30 +31,37 @@ print(simulated_returns.shape)
 # (5000, 252)
 ```
 
-That single call generates 5,000 independent one-year return paths, each with 252 daily returns, as a 2D array — rows are simulations, columns are days. Turning each row into an equity curve is the same `cumprod` trick from Lesson 3, applied along the day axis:
+Read the shape carefully: this single call generated 5,000 independent one-year return paths, each 252 days long, all at once, as a 2D array where each *row* is one full simulation and each *column* is one day.
+
+**Step 3: turn each path of returns into a path of portfolio values.** This is the same `cumprod` compounding trick from Lesson 3, applied along the day axis of the whole 2D array at once:
 
 ```python
 equity_paths = 100 * np.cumprod(1 + simulated_returns, axis=1)
 final_values = equity_paths[:, -1]  # last column: ending value of every simulation
+```
 
+`axis=1` here means "compound across the days within each row," which is exactly what you want — each simulation's own path should compound independently of every other simulation's path. `equity_paths[:, -1]` then pulls out the last column: the final, one-year-later value of every single simulation.
+
+**Step 4: summarize the distribution of outcomes with percentiles.** Instead of one number ("the expected ending value"), you now have 5,000 of them — a full distribution. **Percentiles** answer questions like "what value does 5% of the distribution fall below?"
+
+```python
 print(f"Median outcome: {np.median(final_values):.2f}")
 print(f"5th percentile: {np.percentile(final_values, 5):.2f}")
 print(f"95th percentile: {np.percentile(final_values, 95):.2f}")
 ```
 
-This is the heart of Monte Carlo risk analysis: instead of one number ("the expected ending value"), you get a full distribution, and percentiles of that distribution tell you about the *range* of plausible outcomes — including the unlucky tail, which is usually what you actually care about as a risk manager. A 5th percentile ending value well below your capital requirement is a much more useful risk signal than an average that looks fine.
+Why does this matter more than an average? Because a 5th-percentile ending value well below your capital requirement is a far more useful risk signal than an average that looks perfectly fine — the average can hide a genuinely painful unlucky tail that you, as a risk manager, actually care about.
 
-This same technique directly answers one of the most common practical questions in quant finance: **value at risk (VaR)**. The 5% VaR of a portfolio is, informally, "the loss level that's exceeded only 5% of the time." With simulated returns in hand, computing it is a single line:
+**A direct application: Value at Risk (VaR).** This exact percentile technique directly answers one of the most common practical questions in quant finance. **Value at Risk (VaR)** at, say, the 95% confidence level is, informally: "the loss level that's exceeded only 5% of the time." With simulated returns already in hand, computing it is a single line:
 
 ```python
 one_day_returns = simulated_returns[:, 0]  # just look at day 1 across all simulations
 var_95 = np.percentile(one_day_returns, 5)
-print(f"1-day 95% VaR: {var_95:.2%}")
 ```
 
-Notice VaR here is expressed as a return (negative means a loss) — multiply by portfolio value to get it in dollar terms. This simulation-based approach to VaR ("Monte Carlo VaR") is one of three standard methods used on real desks, alongside historical simulation (using actual past returns instead of a fitted distribution) and the parametric method (assuming normality and computing VaR analytically). Monte Carlo's advantage is flexibility — you can bake in fat tails, correlation structure, or path-dependent features that the parametric method can't easily handle.
+Notice VaR here comes out expressed as a return (a negative number means a loss); multiply by portfolio value to convert it into dollar terms. This simulation-based approach — "Monte Carlo VaR" — is one of three standard methods used on real desks, alongside historical simulation (using actual past returns instead of a fitted distribution) and the parametric method (assuming normality and computing VaR with a formula, no simulation needed). Monte Carlo's advantage over both is flexibility: you can bake in fat tails, correlation structure, or path-dependent features that the parametric method can't easily handle.
 
-A slightly more realistic model than pure i.i.d. normal returns is **geometric Brownian motion (GBM)**, the standard continuous-time model behind option pricing and long-horizon simulations. Its discrete-time simulation formula for price is:
+**A more realistic return model: geometric Brownian motion (GBM).** So far we've assumed each day's return is drawn independently from a normal distribution. **Geometric Brownian motion** is the standard continuous-time model behind option pricing and long-horizon simulations, and its discrete-time simulation formula looks like this:
 
 ```python
 def simulate_gbm_paths(s0, mu, sigma, n_days, n_paths, rng):
@@ -67,9 +73,9 @@ def simulate_gbm_paths(s0, mu, sigma, n_days, n_paths, rng):
     return price_paths
 ```
 
-The `(mu - 0.5 * sigma**2) * dt` term (the "drift correction") is the classic subtlety of GBM: without it, the *average* simulated path would drift upward faster than the true expected return `mu`, because compounding random noise introduces an upward bias in the mean of `exp(x)` versus the mean of `x`. This is exactly the kind of detail that separates "code that runs" from "code that's actually correct" — always sanity-check your simulated paths' average return against your intended input parameters before trusting the output.
+One term here deserves a dedicated explanation rather than being glossed over: `(mu - 0.5 * sigma ** 2) * dt`, the **drift correction**. Without it, the *average* simulated path would drift upward faster than the true expected return `mu` you fed in. Why? Because compounding random noise introduces a mathematical bias: the average of `exp(x)` across many random draws of `x` is higher than `exp(average of x)` — a consequence of how exponentials curve. The drift correction term exists purely to cancel that bias out, so the simulation's actual average growth rate matches the `mu` you specified. This is exactly the kind of detail that separates "code that runs" from "code that's actually correct" — always sanity-check your simulated paths' average return against your intended input parameters before trusting the output.
 
-Finally, a word on when Monte Carlo is (and isn't) the right tool. It shines when you need the *shape* of an outcome distribution, not just its center — retirement withdrawal simulations, option pricing where payoffs are nonlinear, portfolio stress testing under many scenarios at once. It's overkill (and can even mislead) when a closed-form or historical approach is simpler and more directly grounded in observed data — never reach for simulation reflexively when a plain historical backtest answers the same question more transparently. And always remember: a Monte Carlo simulation is only as good as the distributional assumptions you feed it. "Assume returns are normally distributed" is a real, load-bearing assumption — real markets have fatter tails and more extreme moves than a normal distribution predicts, so treat simulated tail outcomes as a useful lower bound on risk, not a guarantee.
+**When Monte Carlo is — and isn't — the right tool.** It shines when you need the *shape* of an outcome distribution, not just its center: retirement withdrawal simulations, option pricing with nonlinear payoffs, portfolio stress testing across many scenarios at once. It's overkill, and can even mislead, when a closed-form formula or a plain historical approach answers the same question more simply and more directly grounded in observed data — don't reach for simulation reflexively when a plain historical backtest would do. And one caveat to carry forward permanently: a Monte Carlo simulation is only ever as good as the distributional assumptions you feed it. "Assume returns are normally distributed" is a real, load-bearing assumption — real markets have fatter tails and more extreme moves than a normal distribution predicts. Treat simulated tail outcomes as a useful lower bound on risk, not a guarantee.
 
 ## Examples
 

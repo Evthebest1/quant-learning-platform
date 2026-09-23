@@ -6,11 +6,11 @@ est_minutes: 25
 
 ## Theory
 
-You've been vectorizing code since Lesson 3 without necessarily stopping to ask *why* it's faster, or *how much* faster, or *when it stops mattering*. This closing lesson makes that explicit: understanding the real cost of a Python loop, how to measure performance honestly instead of guessing, and how to decide when optimization is actually worth your time versus when it's premature polish on code that runs fine as-is.
+**What this closing lesson makes explicit.** You've been vectorizing code since Lesson 3 without necessarily stopping to ask *why* it's faster, *how much* faster, or *when it stops mattering*. This lesson answers all three: the real cost of a Python loop, how to measure performance honestly instead of guessing, and how to decide when optimizing is actually worth your time versus premature polish on code that already runs fine.
 
-Start with the "why." Pure Python is an interpreted, dynamically-typed language: every time you write `a + b` in a loop, Python has to check the types of `a` and `b` at runtime, look up the right addition method, and do this all over again on the next iteration — even if `a` and `b` are always floats. NumPy sidesteps this entirely: a vectorized operation like `array_a + array_b` is dispatched *once* to a compiled C loop that already knows the data type and can process the whole array using contiguous memory and CPU-level optimizations. The Python-level loop overhead essentially disappears, which is why the speedup isn't marginal — it's often 50x to 200x for realistic numeric workloads.
+**Why a loop is slow, explained mechanically.** Python is an interpreted, dynamically-typed language. That second phrase matters concretely: it means every time you write `a + b` inside a loop, Python has to check what type `a` and `b` actually are *at that exact moment*, look up the correct addition behavior for that type, and repeat this whole check on the very next iteration — even if `a` and `b` are always floats and nothing ever changes. NumPy sidesteps this entirely. A vectorized operation like `array_a + array_b` gets dispatched *once*, to a single compiled C loop that already knows the data type in advance and processes the entire contiguous block of memory using CPU-level optimizations, with no per-element type-checking overhead at all. That's why the resulting speedup isn't marginal — for realistic numeric workloads it's routinely 50x to 200x.
 
-You should never estimate performance by intuition — always measure. Python's `timeit` module is the standard tool, and it's simple to use directly:
+**Rule 1: never estimate performance by intuition — measure it.** Python's `timeit` module is the standard tool for this, and it's simple to use directly.
 
 ```python
 import timeit
@@ -31,14 +31,12 @@ def vectorized_returns(closes):
 loop_time = timeit.timeit(lambda: loop_returns(closes_list), number=50)
 vec_time = timeit.timeit(lambda: vectorized_returns(closes_array), number=50)
 
-print(f"Loop:       {loop_time:.4f}s")
-print(f"Vectorized: {vec_time:.4f}s")
-print(f"Speedup:    {loop_time / vec_time:.1f}x")
+print(f"Speedup: {loop_time / vec_time:.1f}x")
 ```
 
-Running this on 10,000 prices typically shows something like a 40-80x speedup, and the gap widens further as the data size grows — this is a general pattern, not a one-off fluke of this particular calculation. `timeit.timeit(..., number=50)` runs the function 50 times and reports total elapsed time, which smooths out noise from any single run being unusually fast or slow due to other things happening on the machine.
+`timeit.timeit(..., number=50)` runs the given function 50 times in a row and reports the *total* elapsed time — running it many times, rather than once, matters because it smooths out noise from any single run being unusually fast or slow due to unrelated things happening on the machine at that instant. Running this on 10,000 prices typically shows something like a 40-80x speedup, and that gap widens further as the data size grows — this is a general pattern you should expect to see again and again, not a one-off fluke of this particular calculation.
 
-The natural next question once you know *something* is slow is *what part* of it is slow — that's what profiling answers, as opposed to timing, which only tells you the total. Python's built-in `cProfile` module breaks a run down function-by-function:
+**Rule 2: once you know something is slow, find out exactly which part — that's profiling, not timing.** Timing tells you a total; **profiling** breaks that total down function-by-function, so you can see *where* the time actually goes. Python's built-in `cProfile` module does this:
 
 ```python
 import cProfile
@@ -47,8 +45,7 @@ import pstats
 def slow_analysis(closes):
     returns = loop_returns(closes)
     total = sum(returns)
-    avg = total / len(returns)
-    return avg
+    return total / len(returns)
 
 profiler = cProfile.Profile()
 profiler.enable()
@@ -59,19 +56,19 @@ stats = pstats.Stats(profiler).sort_stats("cumulative")
 stats.print_stats(5)
 ```
 
-This prints a table showing how many times each function was called and how much total time was spent inside it — invaluable once your code has more than one or two moving parts, because your intuition about "which part is slow" is frequently wrong. A common real-world surprise: a function that looks fast in isolation turns out to be called thousands of times from inside a loop elsewhere, and *that* repetition, not the function itself, is where all the time goes. Profiling finds this; guessing usually doesn't.
+This prints a table of how many times each function was called and how much total time was spent inside it. Why bother, once you already suspect something is slow? Because your intuition about *which* part is slow is frequently wrong once your code has more than one or two moving parts. A common real-world surprise: a function that looks perfectly fast in isolation turns out to be called thousands of times from inside a loop elsewhere in the pipeline, and it's that repetition — not the function itself — where all the time actually goes. Profiling finds this reliably; guessing usually doesn't.
 
-Now for the practical playbook, since vectorization isn't the *only* lever and isn't always the *first* one to pull:
+**The practical playbook, now that you can measure.** Vectorization is a powerful lever, but it isn't the *only* one, and it isn't always the *first* one to reach for.
 
-**Not everything can be vectorized cleanly.** Genuinely path-dependent logic — where computing day `t` requires the *result* of day `t-1`, not just the raw data at `t-1` — resists simple array slicing. A trailing stop-loss that only moves in one direction, or a state machine tracking "are we currently in a position," often needs a loop. When you hit this, don't force an unnatural vectorization that becomes unreadable; write the clear loop, and if it's genuinely a bottleneck, that's when you reach for a specialized tool. `numba`'s `@njit` decorator, for example, compiles ordinary-looking Python loop code to machine code and can approach or match NumPy's speed on inherently sequential logic — but that's a targeted fix for a proven bottleneck, not something to reach for by default (and it's worth noting it needs a native compilation step unavailable in fully sandboxed browser environments like Pyodide, so it's a tool for a real backend environment, not something you'd rely on inside this course's exercises).
+**Not everything can be vectorized cleanly.** Some logic is genuinely path-dependent: computing day `t` requires the *result* your code produced at day `t-1`, not just the raw input data at `t-1`. A trailing stop-loss that only ever moves in one direction, or a state machine tracking "are we currently in a position," resists a clean array-slicing rewrite, because there's no way to know day `t`'s answer without already having computed day `t-1`'s answer first. When you hit this kind of logic, don't force an unnatural vectorization that becomes unreadable and hard to trust — write the clear loop instead. If that loop turns out to be a genuine, measured bottleneck, that's the point at which a specialized tool like `numba`'s `@njit` decorator (which compiles ordinary-looking Python loop code down to machine code, and can approach NumPy's speed even on inherently sequential logic) becomes worth reaching for — a targeted fix for a proven problem, not a default. Worth noting for this course specifically: `numba` requires a native compilation step that isn't available in a fully sandboxed browser environment like the one running these exercises, so it's a tool for a real backend environment, not something you'd use inside these lessons.
 
-**Measure before you optimize, always.** The single most common performance mistake isn't writing slow code — it's spending a day optimizing a function that accounts for 2% of total runtime while an unnoticed bottleneck elsewhere eats the other 90%. This is exactly why profiling comes before rewriting: it tells you where your time actually goes, not where you assume it goes.
+**Always measure before you optimize.** The single most common performance mistake isn't writing slow code in the first place — it's spending a full day optimizing a function that accounts for 2% of total runtime, while an unnoticed bottleneck elsewhere quietly eats the other 90%. This is exactly why profiling comes *before* rewriting anything: it tells you where your time actually goes, rather than where you assume it goes.
 
-**Readable-but-slightly-slower usually beats clever-but-fragile.** If a loop-based version runs in 200 milliseconds and is only called once per day in a batch report, vectorizing it to run in 3 milliseconds is a waste of effort — that's 197 milliseconds nobody will ever notice, spent making the code harder for a colleague to follow. Optimization effort should scale with how often code runs and how much time it actually consumes, not with how satisfying it is to make something fast.
+**Readable-but-slightly-slower usually beats clever-but-fragile.** Suppose a loop-based version of some calculation runs in 200 milliseconds and is called once per day inside a batch report. Vectorizing it down to 3 milliseconds saves 197 milliseconds that nobody will ever notice — while making the code meaningfully harder for a colleague (or future you) to follow. Optimization effort should scale with how often code actually runs and how much total time it consumes, not with how satisfying it feels to make something faster.
 
-**pandas has vectorization traps of its own.** `.apply()` on a DataFrame looks vectorized because there's no explicit `for` loop in your code, but under the hood it's often iterating row-by-row in Python, with close to the same overhead as writing the loop yourself. Prefer actual vectorized pandas/NumPy operations (`.pct_change()`, boolean masks, `.rolling()`) over `.apply()` whenever the logic can be expressed that way — reserve `.apply()` for genuinely row-dependent logic that can't be vectorized, exactly like the ticker-specific price-range check from Lesson 5.
+**pandas has its own vectorization trap: `.apply()`.** `.apply()` on a DataFrame *looks* vectorized, because there's no explicit `for` loop visible in your code — but under the hood, it's frequently iterating row-by-row in ordinary Python, with close to the same overhead as if you'd written that loop yourself. Prefer genuinely vectorized pandas/NumPy operations — `.pct_change()`, boolean masks, `.rolling()` — whenever the logic can be expressed that way, and reserve `.apply()` for the rare, genuinely row-dependent logic that truly can't be vectorized, like the ticker-specific price-range check from Lesson 5.
 
-The overall discipline to leave this course with: write the clear, obviously-correct version first (often a simple loop, exactly like you did in Lesson 1). If and when it's actually too slow for its real use case, measure to find out where, then vectorize that specific part. Speed you don't need is not free — it costs readability, and readability is what lets you (and everyone after you) trust the code enough to trade real money on it.
+**The overall discipline to leave this course with.** Write the clear, obviously-correct version first — often a simple loop, exactly like you did back in Lesson 1. If and when it turns out to actually be too slow for its real use case, measure to find out precisely where, then vectorize that specific part. Speed you don't need is never free: it costs readability, and readability is what lets you — and everyone after you — trust the code enough to actually trade real money on it.
 
 ## Examples
 
