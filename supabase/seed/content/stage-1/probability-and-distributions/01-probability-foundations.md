@@ -65,9 +65,9 @@ $P(\text{breach}) = 1 - 0.99 = 0.01$ by the complement rule. Over 250 independen
 
 ## Problems
 
-**Problem 1.** A trading strategy is classified each day into exactly one of: "win," "loss," "flat." Over a long history, $P(\text{win}) = 0.45$, $P(\text{loss}) = 0.40$. What is $P(\text{flat})$, and what is P(\text{not a loss})$?
+**Problem 1.** A trading strategy is classified each day into exactly one of: "win," "loss," "flat." Over a long history, $P(\text{win}) = 0.45$, $P(\text{loss}) = 0.40$. What is $P(\text{flat})$, and what is $P(\text{not a loss})$?
 
-**Problem 2.** Let $A = "stock A closes up" and $B$ = "stock B closes up" on a given day, with $P(A) = 0.55$, $P(B) = 0.50$, and $P(A \cap B) = 0.35$. Find $P(A \cup B)$ and $P(\text{neither closes up})$.
+**Problem 2.** Let $A$ = "stock A closes up" and $B$ = "stock B closes up" on a given day, with $P(A) = 0.55$, $P(B) = 0.50$, and $P(A \cap B) = 0.35$. Find $P(A \cup B)$ and $P(\text{neither closes up})$.
 
 **Problem 3.** Explain, using the axioms, why it is impossible for a valid probability measure to assign $P(A) = 0.7$ and $P(A^c) = 0.4$ to complementary events $A$ and $A^c$.
 

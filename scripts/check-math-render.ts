@@ -3,7 +3,7 @@
 // check for math-rendering correctness (format validation in check-content
 // only checks that the four headings exist, not that the math inside them
 // is valid).
-import { readdirSync, statSync } from "fs";
+import { readdirSync, readFileSync, statSync } from "fs";
 import path from "path";
 import { parseLessonFile } from "./parse-lesson";
 import { renderLessonMarkdown } from "../src/lib/markdown";
@@ -44,11 +44,37 @@ function findMashedRuns(html: string): string[] {
   return matches;
 }
 
+// A stray/missing "$" that happens to pair up with the next one renders as
+// short valid math, so neither check above sees it. Math never spans lines
+// in these files (display $$ blocks aside), so an odd count of unescaped "$"
+// on a prose line is always a delimiter bug.
+function findUnbalancedLines(source: string): string[] {
+  const bad: string[] = [];
+  let inCode = false;
+  source.split("\n").forEach((line, i) => {
+    if (line.trimStart().startsWith("```")) {
+      inCode = !inCode;
+      return;
+    }
+    if (inCode) return;
+    const stripped = line.replaceAll("\\$", "").replace(/`[^`]*`/g, "").replaceAll("$$", "");
+    if ((stripped.match(/\$/g) ?? []).length % 2) bad.push(`line ${i + 1}: ${line.slice(0, 100)}`);
+  });
+  return bad;
+}
+
 async function main() {
   const files = walk(CONTENT_ROOT).sort();
   let totalErrors = 0;
 
   for (const file of files) {
+    const unbalanced = findUnbalancedLines(readFileSync(file, "utf-8"));
+    if (unbalanced.length > 0) {
+      totalErrors += unbalanced.length;
+      console.error(`FAIL ${path.relative(CONTENT_ROOT, file)} [unbalanced $]:`);
+      for (const l of unbalanced) console.error(`  ${l}`);
+    }
+
     const lesson = parseLessonFile(file);
     const sections: [string, string][] = [
       ["Theory", lesson.theory_md],

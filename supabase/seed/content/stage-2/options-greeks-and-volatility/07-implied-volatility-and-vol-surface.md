@@ -43,7 +43,7 @@ Every Greek in the last three lessons — delta, gamma, theta, vega — was comp
 ## Examples
 
 **Example 1: Solving for implied volatility, informally.**
-A one-month, at-the-money call is trading at \$2.90 with $S=K=50$, $r=0.04$. Plugging $\sigma=0.20$ into Black-Scholes gives a theoretical price of about $2.35$ — too low compared to the 2.90 market price. Trying $\sigma=0.28$ gives about $2.95$ — very close. Trying $\sigma=0.275$ gives almost exactly $2.90$. So the implied volatility of this option is approximately 27.5%. Notice this is *higher* than either of our first two guesses — the market is pricing in more expected turbulence than a "reasonable-sounding" starting assumption of 20% would suggest.
+A three-month, at-the-money call is trading at \$2.98 with $S=K=50$, $r=0.04$, $T=0.25$. Plugging $\sigma=0.20$ into Black-Scholes gives a theoretical price of about $2.24$ — too low compared to the 2.98 market price. Trying $\sigma=0.28$ gives about $3.03$ — very close, slightly high. Trying $\sigma=0.275$ gives almost exactly $2.98$. So the implied volatility of this option is approximately 27.5%. Notice this is well *above* our 20% starting guess — the market is pricing in more expected turbulence than a "reasonable-sounding" starting assumption of 20% would suggest.
 
 *Why this matters on a desk:* this iterative search is precisely what a "solver" function does inside any trading terminal in a fraction of a second — but doing it by hand once, as above, makes clear that implied volatility is discovered by matching the model to the market, not read off some external data source.
 

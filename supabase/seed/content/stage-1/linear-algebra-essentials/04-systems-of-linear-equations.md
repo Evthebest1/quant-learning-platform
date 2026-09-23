@@ -109,7 +109,7 @@ Cash flow matching gives:
 $$\begin{aligned} 0.10x_1 + 1.05x_2 &= 1000 \quad \text{(Year 1)}\\ 1.10x_1 + 0x_2 &= 1000 \quad \text{(Year 2)} \end{aligned}$$
 From equation 2: $x_1 = 1000/1.10 = 909.0\overline{90}$.
 Substitute into equation 1: $0.10(909.09) + 1.05x_2 = 1000 \Rightarrow 90.909 + 1.05x_2 = 1000 \Rightarrow 1.05x_2 = 909.091 \Rightarrow x_2 = 865.80$ (approx).
-So the desk needs roughly \$909.09 face units of Bond X and $865.80 face units of Bond Y. Check Year 2: $1.10(909.09) = 1000.0$ ✓. Check Year 1: $0.10(909.09)+1.05(865.80) = 90.91+909.09 \approx 1000.0$ ✓ (small rounding).
+So the desk needs roughly \$909.09 face units of Bond X and \$865.80 face units of Bond Y. Check Year 2: $1.10(909.09) = 1000.0$ ✓. Check Year 1: $0.10(909.09)+1.05(865.80) = 90.91+909.09 \approx 1000.0$ ✓ (small rounding).
 
 **Solution 6.**
 Multiply equation 1 by $-2$: $-2x_1+4x_2=-6$, which is exactly equation 2. The system is really just one independent equation, $x_1-2x_2=3$, repeated. Let $x_2 = t$ (free parameter, any real number). Then $x_1 = 3+2t$. General solution:

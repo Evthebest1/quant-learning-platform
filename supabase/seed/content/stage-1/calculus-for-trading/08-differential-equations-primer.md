@@ -42,7 +42,7 @@ That final expression, $k\cdot y(t)$, is exactly the right-hand side of the orig
 
 **Step 5: Why this course asks you to verify solutions rather than derive them.**
 
-Deriving a differential equation's solution from scratch requires specialized techniques that, for anything more complex than the two equations in this lesson, sit beyond an introductory course. What matters far more for how quants actually work day to day is the skill from Step 4: given a proposed solution, plug it and its derivative back into the equation and confirm both sides agree. You'll use this exact skill to check a solution against a more complex model in Step 9, and again, symbolically, in Problem 6.
+Deriving a differential equation's solution from scratch requires specialized techniques that, for anything more complex than the two equations in this lesson, sit beyond an introductory course. What matters far more for how quants actually work day to day is the skill from Step 4: given a proposed solution, plug it and its derivative back into the equation and confirm both sides agree. You'll use this exact skill to check a solution against a more complex model in Step 8, and again, symbolically, in Problem 6.
 
 **Step 6: Why one equation describes infinitely many curves — and how you pick the right one.**
 

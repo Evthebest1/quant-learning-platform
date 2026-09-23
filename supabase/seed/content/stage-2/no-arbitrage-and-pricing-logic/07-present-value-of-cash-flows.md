@@ -55,10 +55,10 @@ PV = \frac{60}{1.05} + \frac{60}{1.05^2} + \frac{1060}{1.05^3}
 $$
 
 $$
-PV \approx 57.14 + 54.42 + 915.87 \approx 1{,}027.43
+PV \approx 57.14 + 54.42 + 915.67 \approx 1{,}027.23
 $$
 
-**Step 6d — interpret the result.** This bond is worth about $1,027.43$ today — *more* than its $1,000$ face value, because its 6% coupon rate is more generous than the 5% rate the market currently requires for bonds like it. A bond priced above its face value like this is said to trade "at a premium"; one priced below face value trades "at a discount." Notice you could split this bond's cash flows into "an annuity of $60$ for 3 years" plus "a single lump sum of $1,000$ at year 3," price each piece separately using Steps 2/4 and Lesson 6, and add them — that's exactly how Step 6c works under the hood.
+**Step 6d — interpret the result.** This bond is worth about $1,027.23$ today — *more* than its $1,000$ face value, because its 6% coupon rate is more generous than the 5% rate the market currently requires for bonds like it. A bond priced above its face value like this is said to trade "at a premium"; one priced below face value trades "at a discount." Notice you could split this bond's cash flows into "an annuity of $60$ for 3 years" plus "a single lump sum of $1,000$ at year 3," price each piece separately using Steps 2/4 and Lesson 6, and add them — that's exactly how Step 6c works under the hood.
 
 **Step 7: why this matters — what would go wrong if you got it backwards.**
 
@@ -72,7 +72,7 @@ This is, quite literally, how every bond in the world gets priced day to day: ta
 
 **Example 1: pricing a short stream of uneven cash flows.**
 
-A contract promises $200$ in 1 year, $300$ in 2 years, and $150$ in 3 years, with a discount rate of 4% per year. $PV = \frac{200}{1.04}+\frac{300}{1.04^2}+\frac{150}{1.04^3} \approx 192.31+277.37+133.36 \approx 603.04$.
+A contract promises $200$ in 1 year, $300$ in 2 years, and $150$ in 3 years, with a discount rate of 4% per year. $PV = \frac{200}{1.04}+\frac{300}{1.04^2}+\frac{150}{1.04^3} \approx 192.31+277.37+133.35 \approx 603.02$.
 
 *Why this matters on a desk:* real cash flow streams (an M&A earnout, a royalty stream, a project's forecasted cash flows) are rarely equal-sized like a textbook annuity — this term-by-term approach handles any arbitrary pattern of cash flows, which is why understanding the sum-of-discounted-terms logic (not just the annuity shortcut) matters.
 
@@ -84,9 +84,9 @@ A structured settlement pays $5,000$ per year for 10 years, with a discount rate
 
 **Example 3: pricing a bond trading at a discount.**
 
-A bond has face value $1,000$, pays a 3% annual coupon ($30$/year) for 4 years, and the market's required rate for bonds like it is 5%. Cash flows: $30, 30, 30, 1030$ at years 1–4. $PV = \frac{30}{1.05}+\frac{30}{1.05^2}+\frac{30}{1.05^3}+\frac{1030}{1.05^4} \approx 28.57+27.21+25.92+847.46 \approx 929.16$.
+A bond has face value $1,000$, pays a 3% annual coupon ($30$/year) for 4 years, and the market's required rate for bonds like it is 5%. Cash flows: $30, 30, 30, 1030$ at years 1–4. $PV = \frac{30}{1.05}+\frac{30}{1.05^2}+\frac{30}{1.05^3}+\frac{1030}{1.05^4} \approx 28.57+27.21+25.92+847.38 \approx 929.08$.
 
-*Why this matters on a desk:* this bond's coupon (3%) is lower than the market's required rate (5%), so it prices below face value ($929.16$ vs. $1,000$) — trading "at a discount." A bond trader seeing this bond quoted significantly above or below $929.16$ would immediately suspect either a pricing error or a difference in assumed credit risk, since the raw discounted-cash-flow math is unambiguous once the rate and coupon are known.
+*Why this matters on a desk:* this bond's coupon (3%) is lower than the market's required rate (5%), so it prices below face value ($929.08$ vs. $1,000$) — trading "at a discount." A bond trader seeing this bond quoted significantly above or below $929.08$ would immediately suspect either a pricing error or a difference in assumed credit risk, since the raw discounted-cash-flow math is unambiguous once the rate and coupon are known.
 
 ## Problems
 
@@ -108,10 +108,10 @@ A bond has face value $1,000$, pays a 3% annual coupon ($30$/year) for 4 years, 
 
 **Solution 2.** $PV = 1000 \times \left[\frac{1-(1.07)^{-5}}{0.07}\right] = 1000\times\left[\frac{1-0.712986}{0.07}\right] = 1000\times\left[\frac{0.287014}{0.07}\right] = 1000\times4.10020 \approx 4{,}100.20$.
 
-**Solution 3.** Coupon payment: $0.04\times1000=40$ per year. Cash flows: $40$ at year 1, and $40+1000=1040$ at year 2. $PV = \frac{40}{1.06}+\frac{1040}{1.06^2} = 37.74+925.65 \approx 963.39$.
+**Solution 3.** Coupon payment: $0.04\times1000=40$ per year. Cash flows: $40$ at year 1, and $40+1000=1040$ at year 2. $PV = \frac{40}{1.06}+\frac{1040}{1.06^2} = 37.74+925.60 \approx 963.33$.
 
 **Solution 4.** The annuity formula is a purely algebraic shortcut for summing $n$ equal terms of the form $\frac{C}{(1+r)^t}$ for $t=1$ to $n$ — it is derived directly from that sum (using the formula for summing a geometric series) and is not an independently justified method. The reason they must agree is the same principle from Step 1: the present value of a stream of cash flows is defined as the sum of the present values of the individual payments (this itself follows from the Law of One Price — a portfolio of separate deposits, one per payment date, replicates the whole stream, and no-arbitrage says the whole must cost the same as the sum of the parts). Since the annuity formula is just an algebraically compressed version of that same sum for the special case of equal payments, it cannot give a different answer — if it did, that would indicate an arithmetic error, not a genuine alternative method.
 
-**Solution 5.** Coupon payment: $0.07\times1000=70$ per year. Cash flows: $70$ at year 1, $70$ at year 2, $70+1000=1070$ at year 3. $PV = \frac{70}{1.05}+\frac{70}{1.05^2}+\frac{1070}{1.05^3} = 66.67+63.49+924.42 \approx 1{,}054.58$. Since $1,054.58 > 1,000$ (face value), the bond trades at a premium. This makes sense because the bond's coupon rate (7%) is higher than the market's required rate (5%) — investors are willing to pay more than face value today to lock in above-market coupon payments for the next three years.
+**Solution 5.** Coupon payment: $0.07\times1000=70$ per year. Cash flows: $70$ at year 1, $70$ at year 2, $70+1000=1070$ at year 3. $PV = \frac{70}{1.05}+\frac{70}{1.05^2}+\frac{1070}{1.05^3} = 66.67+63.49+924.31 \approx 1{,}054.46$. Since $1,054.46 > 1,000$ (face value), the bond trades at a premium. This makes sense because the bond's coupon rate (7%) is higher than the market's required rate (5%) — investors are willing to pay more than face value today to lock in above-market coupon payments for the next three years.
 
 **Solution 6.** **(a)** $PV = 2500\times\left[\frac{1-(1.08)^{-4}}{0.08}\right] = 2500\times\left[\frac{1-0.735030}{0.08}\right]=2500\times\left[\frac{0.264970}{0.08}\right]=2500\times3.31213\approx8{,}280.32$. **(b)** The present value of the future cash flows ($8,280.32$) exceeds the upfront cost ($8,000$) by about $280.32$, so on a discounted-cash-flow basis, this is a good investment — the company is effectively paying $8,000$ today for something worth more than $8,000$ in today's-money terms, which is analogous to buying an underpriced replicating portfolio in Lesson 3. **(c)** Comparing raw totals ($10,000$ received vs. $8,000$ spent) ignores the time value of money from Lesson 6 — a dollar received in year 4 is worth less today than a dollar spent today, because the $8,000$ spent today could instead have been invested at the risk-free/discount rate and grown over those same 4 years. Discounting each future cash flow back to today (Lesson 6, Step 4) puts every cash flow — the upfront cost and the future receipts — on the same "today's dollars" footing, which is the only fair basis for comparison; naively summing raw dollar amounts from different points in time compares numbers that aren't actually equivalent in value.

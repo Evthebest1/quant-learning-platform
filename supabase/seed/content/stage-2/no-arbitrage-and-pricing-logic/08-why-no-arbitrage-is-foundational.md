@@ -28,7 +28,7 @@ You might think: fine, that's a nice unifying observation, but why does it matte
 
 **Step 4: a worked "cold" example — applying the pattern to something new.**
 
-Let's prove Step 3's claim by pricing something this module never explicitly covered: a contract that pays exactly the value of a share of stock at year-end, plus a fixed cash bonus of $15, minus a fixed $5 "fee" — so a net fixed component of $+10$ — with no dividends on the stock, stock currently at $S_0=70$, and a risk-free rate with $(1+r)=1.04$.
+Let's prove Step 3's claim by pricing something this module never explicitly covered: a contract that pays exactly the value of a share of stock at year-end, plus a fixed cash bonus of \$15, minus a fixed 5 "fee" — so a net fixed component of $+10$ — with no dividends on the stock, stock currently at $S_0=70$, and a risk-free rate with $(1+r)=1.04$.
 
 **Step 4a — describe the target payoff.** At year-end, the contract pays $S_T + 10$.
 

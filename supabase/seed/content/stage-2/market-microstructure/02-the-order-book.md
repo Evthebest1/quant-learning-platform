@@ -62,7 +62,7 @@ $24.48   800             $24.58   600
 $24.45  1200             $24.60   900
 ```
 
-The best bid is \$24.50 (500 shares available for a seller to hit), and the best ask is 24.58... wait — actually the best ask is the *lowest* ask, which is 24.55, not 24.58. A trader wanting to buy immediately would pay 24.55 for up to 300 shares before the price for them would rise to \$24.58.
+The best bid is \$24.50 (500 shares available for a seller to hit), and the best ask is 24.55 — the *lowest* ask, not a higher level like 24.58. A trader wanting to buy immediately would pay 24.55 for up to 300 shares before the price for them would rise to \$24.58.
 
 *Why this matters on a desk:* This "always take the lowest ask, highest bid" rule is exactly what the matching engine automates — but a human trader glancing at a screen needs the same instinct instantly, especially when deciding whether a quoted price looks stale or unusual.
 
