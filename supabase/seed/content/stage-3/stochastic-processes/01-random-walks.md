@@ -64,7 +64,7 @@ Two adjustments turn this toy into a price model.
 
 **Scale the step size.** Real price moves aren't $\pm 1$. If each step lasts $\Delta t$ years and you want an annual volatility of $\sigma$, make each step $\pm \sigma\sqrt{\Delta t}$. After one year ($n = 1/\Delta t$ steps) the variance is $n \cdot \sigma^2 \Delta t = \sigma^2$ — exactly as intended. This scaling is the bridge to Brownian motion in Lesson 3: shrink $\Delta t$ toward zero and the walk becomes a continuous path.
 
-**Walk in log-price, not price.** An additive walk on the price itself can go negative, and a \$1 move means something very different for a 5 stock than for a 500 one. The standard fix is to let the *log* price do the random walk, so each step is a percentage move. Then $S_n = S_0 e^{(\text{sum of steps})}$ stays positive forever. This is the idea behind Geometric Brownian Motion in Lesson 4.
+**Walk in log-price, not price.** An additive walk on the price itself can go negative, and a one-dollar move means something very different for a five-dollar stock than for a 500-dollar one. The standard fix is to let the *log* price do the random walk, so each step is a percentage move. Then $S_n = S_0 e^{(\text{sum of steps})}$ stays positive forever. This is the idea behind Geometric Brownian Motion in Lesson 4.
 
 ### Step 8: Why quants care
 

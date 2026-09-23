@@ -114,7 +114,7 @@ The sensitivity to a 1 bp spread change is **CS01** $\approx \text{RPV01} \times
 
 ### Step 7: Standard coupons and upfront payments
 
-Since 2009, CDS contracts trade with **fixed standard coupons**: 100 bp for investment-grade names and 500 bp for high-yield, in both the US and Europe. The market quote is still a spread, but it gets converted into an **upfront payment** that makes up the difference:
+Since 2009, CDS contracts trade with **fixed standard coupons**: in practice 100 bp for investment-grade names and 500 bp for high-yield (European contracts also use 25 bp and 1,000 bp for the tightest and most distressed names). The market quote is still a spread, but it gets converted into an **upfront payment** that makes up the difference:
 
 $$
 \text{Upfront (paid by buyer)} \approx (s - c) \times \text{RPV01} \times N

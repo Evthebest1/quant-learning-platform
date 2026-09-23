@@ -12,16 +12,38 @@ import path from "path";
 
 const CONTENT_ROOT = path.resolve(__dirname, "..", "supabase", "seed", "content");
 
-// Matches: $<content without $>\$<content without $>$  — i.e. a single-$
-// math span that contains an escaped dollar partway through it.
-const INNER_CURRENCY_PATTERN = /\$([^$\n]*?)\\\$([^$\n]*?)\$/g;
-
-function fixInlineSegment(text: string): { result: string; fixCount: number } {
+// Scans each line tracking real (unescaped) $ delimiters, and only drops a
+// "\$" when it sits inside an open span AND a real closing $ follows on the
+// line. (A regex version used to start matching at a prose "\$", deleting
+// every other currency sign on lines like "\$60 ... \$63 ... $x$".)
+function fixLine(line: string, startInMath: boolean): { result: string; fixCount: number } {
+  let inMath = startInMath;
   let fixCount = 0;
-  const result = text.replace(INNER_CURRENCY_PATTERN, (_match, before: string, after: string) => {
-    fixCount++;
-    return `$${before}${after}$`;
-  });
+  let out = "";
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] === "\\" && line[i + 1] === "$") {
+      const closesLater = startInMath || /(^|[^\\])\$/.test(line.slice(i + 2));
+      if (inMath && closesLater) fixCount++;
+      else out += "\\$";
+      i++;
+      continue;
+    }
+    if (line[i] === "$") inMath = !inMath;
+    out += line[i];
+  }
+  return { result: out, fixCount };
+}
+
+function fixInlineSegment(text: string, inDisplay = false): { result: string; fixCount: number } {
+  let fixCount = 0;
+  const result = text
+    .split("\n")
+    .map((line) => {
+      const r = fixLine(line, inDisplay);
+      fixCount += r.fixCount;
+      return r.result;
+    })
+    .join("\n");
   return { result, fixCount };
 }
 
@@ -31,7 +53,7 @@ function fixTextSegment(text: string): { result: string; fixCount: number } {
     // Display blocks can contain the same pattern; fix it there too, just
     // scoped to inside this block's own content.
     const inner = match.slice(2, -2);
-    const { result: fixedInner } = fixInlineSegment(inner);
+    const { result: fixedInner } = fixInlineSegment(inner, true);
     displayBlocks.push(`$$${fixedInner}$$`);
     return `\u0000DISPLAY_MATH_${displayBlocks.length - 1}\u0000`;
   });

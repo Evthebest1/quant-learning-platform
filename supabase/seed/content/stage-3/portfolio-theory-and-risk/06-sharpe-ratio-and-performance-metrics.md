@@ -87,7 +87,7 @@ Five monthly returns: 2%, −1%, 3%, 1%, −0.5%. Monthly risk-free rate 0.2%. E
 Sortino is much higher than Sharpe here because most of the volatility came from *upside* months. And with five data points, neither number deserves much trust (Step 7).
 
 **Example 2: Maximum drawdown from a NAV series.**
-A fund's net asset value (NAV) at month-ends: 100, 110, 105, 120, 90, 95, 125, 118. Running peak: 100, 110, 110, 120, 120, 120, 125, 125. Drawdowns ($V/\text{peak} - 1$): 0, 0, −4.5%, 0, −25%, −20.8%, 0, −5.6%. Maximum drawdown: 25% (from 120 down to 90). The fund's final value is 18% above its start, but an investor who bought at the peak of 120 was down a quarter of their money four months later.
+A fund's net asset value (NAV) at month-ends: 100, 110, 105, 120, 90, 95, 125, 118. Running peak: 100, 110, 110, 120, 120, 120, 125, 125. Drawdowns ($V/\text{peak} - 1$): 0, 0, −4.5%, 0, −25%, −20.8%, 0, −5.6%. Maximum drawdown: 25% (from 120 down to 90). The fund's final value is 18% above its start, but an investor who bought at the peak of 120 was down a quarter of their money one month later.
 
 *Why this matters on a desk:* risk managers at multi-manager funds track each trader's drawdown from peak in real time; hitting a limit (often 5–10%) typically means the trader's capital is cut in half, or the book is closed.
 

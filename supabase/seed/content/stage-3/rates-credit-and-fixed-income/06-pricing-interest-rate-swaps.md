@@ -132,7 +132,7 @@ for n in range(1, 6):
 Each par swap rate sits slightly below the zero rate of the same maturity: the swap pays throughout its life, so the lower short rates pull its average down. *Why this matters on a desk:* this table, updated in real time, is the swap desk's price screen.
 
 **Example 2: Marking an existing swap to market.**
-A year ago you entered a swap to receive 4.20% fixed on 10 million. It now has 3 years left, and today's 3-year par rate is 3.9738% with $A_3 = 2.793381$. Value $= 10{,}000{,}000 \times (0.042 - 0.039738) \times 2.793381 \approx 63{,}184$. The swap is worth about 63,184 to you. *Why this matters on a desk:* every swap on the book is marked like this every day, and the change in these values is the desk's P&L.
+A year ago you entered a swap to receive 4.20% fixed on 10 million. It now has 3 years left, and today's 3-year par rate is 3.9738% with $A_3 = 2.793381$. Value $= 10{,}000{,}000 \times (0.042 - 0.039738) \times 2.793381 \approx 63{,}186$. The swap is worth about 63,186 to you. *Why this matters on a desk:* every swap on the book is marked like this every day, and the change in these values is the desk's P&L.
 
 **Example 3: Sizing a swap hedge.**
 A portfolio manager has a bond portfolio with DV01 of 22,000 and wants to cut it to about 0. She pays fixed on a 5-year swap (paying fixed has negative DV01, the opposite of holding bonds). Required notional $\approx 22{,}000/(4.442466 \times 0.0001) \approx 49.5$ million. *Why this matters on a desk:* this is the standard way to shed interest-rate risk fast while keeping the bonds (and their credit exposure) in place.

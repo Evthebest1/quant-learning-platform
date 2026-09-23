@@ -29,7 +29,7 @@ In words: VaR is the *door* to the tail; ES is the *average room size* behind th
 
 ### Step 3: ES from data — historical Expected Shortfall
 
-The historical recipe is a one-line extension of historical VaR: sort the hypothetical losses, take the worst $(1-\alpha)N$ of them, and average. With 500 days at 97.5%, $(1 - 0.975) \times 500 = 12.5$, so average roughly the worst 12 or 13 losses (again, conventions differ; state yours). Because it uses *all* the tail observations rather than just one, historical ES is usually more stable than historical VaR at the same confidence — though still noisy, since the tail is by definition a small sample.
+The historical recipe is a one-line extension of historical VaR: sort the hypothetical losses, take the worst $(1-\alpha)N$ of them, and average. With 500 days at 97.5%, $(1 - 0.975) \times 500 = 12.5$, so average roughly the worst 12 or 13 losses (again, conventions differ; state yours). Because it uses *all* the tail observations rather than just one, historical ES reflects how large the extreme losses are — but that also makes it sensitive to the one or two largest days in the window, and it is noisy, since the tail is by definition a small sample.
 
 ### Step 4: ES for a normal distribution
 

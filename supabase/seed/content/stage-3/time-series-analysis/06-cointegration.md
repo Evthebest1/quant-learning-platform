@@ -161,7 +161,7 @@ An analyst screens a pair and gets a DF t-statistic of $-3.05$ on the Engle–Gr
 
 **Problem 3.** Give an example (can be hypothetical) of two assets whose daily returns are highly correlated but which are not cointegrated, and explain why a pairs trade on them would be dangerous.
 
-**Problem 4.** For a cointegrated pair with $\hat{\beta} = 1.25$ in log prices, you want to go long the spread using 400,000 of Y. What position do you take in X? Explain why the position has little exposure to a broad market move that lifts both stocks by 2%, assuming Y and X each move roughly in proportion to the market (with Y's sensitivity about 1.25 times X's).
+**Problem 4.** For a cointegrated pair with $\hat{\beta} = 1.25$ in log prices, you want to go long the spread using 400,000 of Y. What position do you take in X? Explain why the position has little exposure to a broad market move that lifts X by 2%, assuming Y and X each move roughly in proportion to the market (with Y's sensitivity about 1.25 times X's, so Y rises about 2.5%).
 
 **Problem 5.** A backtest estimates $\hat{\beta}$, $\hat{\mu}$ and $\hat{\sigma}_s$ using 2015–2024 data and then simulates trading the z-score rule over the same 2015–2024 period. Explain why the reported profit is likely overstated.
 

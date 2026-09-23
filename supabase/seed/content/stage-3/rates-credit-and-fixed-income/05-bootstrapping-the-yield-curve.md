@@ -127,7 +127,7 @@ With par yields of 3%, 3.5% and 4%, this gives $DF_1 = 0.970874$, $DF_2 = 0.9333
 ## Examples
 
 **Example 1: Bootstrapping by hand to the third rung.**
-Continue the table from Step 2. The 3-year bond pays 4, 4, 104 and costs 100.90. Known coupons are worth $4 \times (0.972549 + 0.938664) = 7.644853$. So $DF_3 = (100.90 - 7.644853)/104 = 0.896684$ and $z_3 = 0.896684^{-1/3} - 1 = 3.7019\%$. *Why this matters on a desk:* when a curve looks odd, a strategist often redoes a rung by hand like this to find which input price is off.
+Continue the table from Step 2. The 3-year bond pays 4, 4, 104 and costs 100.90. Known coupons are worth $4 \times (0.972549 + 0.938664) = 7.644851$. So $DF_3 = (100.90 - 7.644851)/104 = 0.896684$ and $z_3 = 0.896684^{-1/3} - 1 = 3.7019\%$. *Why this matters on a desk:* when a curve looks odd, a strategist often redoes a rung by hand like this to find which input price is off.
 
 **Example 2: Using the curve to price an off-the-run bond.**
 A less liquid 3-year, 5% annual bond trades at 103.30. On the bootstrapped curve its fair value is $5(0.972549) + 5(0.938664) + 105(0.896684) = 4.8627 + 4.6933 + 94.1518 = 103.7079$. It trades about 0.41 below fair value, which is *cheap* relative to the curve. *Why this matters on a desk:* the gap might be a real opportunity, or it might be fair compensation for illiquidity. The curve doesn't tell you which, but it tells you where to look.

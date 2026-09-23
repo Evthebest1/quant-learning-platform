@@ -10,7 +10,7 @@ Brownian motion (Lesson 3) is the raw ingredient, but on its own it's a poor mod
 
 ### Step 1: Think in returns, not dollar moves
 
-A \$1 move in a 10 stock is a 10\% event; in a 1,000 stock it's noise. Traders and risk systems think in **returns** — percentage changes — for exactly this reason. So instead of modelling the change $dS$ directly, model the return $dS/S$ over a tiny time step $dt$:
+A one-dollar move in a ten-dollar stock is a 10% event; in a thousand-dollar stock it's noise. Traders and risk systems think in **returns** — percentage changes — for exactly this reason. So instead of modelling the change $dS$ directly, model the return $dS/S$ over a tiny time step $dt$:
 
 $$\frac{dS_t}{S_t} = \mu\, dt + \sigma\, dW_t.$$
 

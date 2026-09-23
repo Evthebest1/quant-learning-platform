@@ -123,10 +123,10 @@ price=92.2054  D_mac=8.2556  D_mod=8.0542  DV01=0.074264
 Note that $D_{\text{mod}} = 8.2556/1.025$, which divides by $1 + y/2$. *Why this matters on a desk:* every risk system does this calculation for every bond, every night. Knowing what's inside lets you spot when the system is using the wrong convention.
 
 **Example 2: Estimating a P&L move.**
-You hold 20 million face of the bond from Example 1. Yields jump 15 bp after a strong jobs report. The DV01 per 100 face is 0.074264, so the position DV01 is $0.074264/100 \times 20{,}000{,}000 = 14{,}853$. Estimated loss $\approx 15 \times 14{,}853 = 222{,}793$. *Why this matters on a desk:* this "DV01 times the move" arithmetic is how traders explain their daily P&L in seconds, before the official risk report arrives.
+You hold 20 million face of the bond from Example 1. Yields jump 15 bp after a strong jobs report. The DV01 per 100 face is 0.074264, so the position DV01 is $0.074264/100 \times 20{,}000{,}000 = 14{,}853$. Estimated loss $\approx 15 \times 14{,}853 = 222{,}795$. *Why this matters on a desk:* this "DV01 times the move" arithmetic is how traders explain their daily P&L in seconds, before the official risk report arrives.
 
 **Example 3: A DV01-neutral hedge.**
-You're long 10 million face of the 10-year bond above (DV01 0.074264 per 100). You hedge with a 5-year, 3% semi-annual bond yielding 4%, which has price 95.5087, $D_{\text{mod}} = 4.5795$ and DV01 0.043738 per 100. Hedge face $= 10{,}000{,}000 \times 0.074264/0.043738 \approx 16{,}979{,}379$. You sell about 17 million face of the 5-year: more face than the bond you hold, because each unit of it carries less rate risk. *Why this matters on a desk:* this is exactly how a market maker who just bought a 10-year from a client hedges it before finding a buyer. They sell a more liquid bond in a DV01-matched amount.
+You're long 10 million face of the 10-year bond above (DV01 0.074264 per 100). You hedge with a 5-year, 3% semi-annual bond yielding 4%, which has price 95.5087, $D_{\text{mod}} = 4.5795$ and DV01 0.043738 per 100. Hedge face $= 10{,}000{,}000 \times 0.074264/0.043738 \approx 16{,}979{,}286$. You sell about 17 million face of the 5-year: more face than the bond you hold, because each unit of it carries less rate risk. *Why this matters on a desk:* this is exactly how a market maker who just bought a 10-year from a client hedges it before finding a buyer. They sell a more liquid bond in a DV01-matched amount.
 
 ## Problems
 

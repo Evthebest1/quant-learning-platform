@@ -12,7 +12,7 @@ Every model in this module can produce a forecast. The hard question is whether 
 
 **In-sample** means evaluating a model on the same data used to estimate it. **Out-of-sample** means evaluating it on data that played no role in building it.
 
-In-sample fit is always too optimistic. Lesson 4 showed why: estimation chooses coefficients to fit this sample as closely as possible, including its random noise. The noise won't repeat, so the part of the fit that came from noise vanishes on new data. The more parameters, and the more models you tried, the bigger the gap. Concretely, fit an AR(10) to 1000 points of pure noise — a series with nothing to predict — and it will still report a positive in-sample $R^2$. (Example 2 does exactly this.)
+In-sample fit is always too optimistic. Lesson 4 showed why: estimation chooses coefficients to fit this sample as closely as possible, including its random noise. The noise won't repeat, so the part of the fit that came from noise vanishes on new data. The more parameters, and the more models you tried, the bigger the gap. Concretely, fit an AR(10) to 500 points of pure noise — a series with nothing to predict — and it will still report a positive in-sample $R^2$. (Example 2 does exactly this.)
 
 The only reliable measure of predictive power is performance on data the model hasn't seen.
 

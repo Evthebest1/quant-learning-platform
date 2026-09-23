@@ -70,7 +70,7 @@ $$S_{\text{new}} = 100 + 100(0.08)\tfrac{1}{252} + 100(0.20)\sqrt{\tfrac{1}{252}
 Euler–Maruyama is only exact in the limit $\Delta t \to 0$. With a finite step it makes an error, because it freezes $a$ and $b$ at their start-of-step values for the whole step. Two practical lessons:
 
 1. **The path error shrinks slowly.** For Euler–Maruyama, the typical pathwise error is proportional to $\sqrt{\Delta t}$ (called **strong order 1/2**). Cutting the step size by 4 only halves the error.
-2. **Large steps can produce nonsense.** Euler on GBM can produce a negative price if $\sigma\sqrt{\Delta t}\,Z$ is below $-1$, something the true GBM can never do. Either take smaller steps or, better, simulate a transformed variable: for GBM, apply Euler to $\ln S$, which is an arithmetic BM and therefore simulated *exactly*.
+2. **Large steps can produce nonsense.** Euler on GBM can produce a negative price if the step return $\mu\Delta t + \sigma\sqrt{\Delta t}\,Z$ is below $-1$, something the true GBM can never do. Either take smaller steps or, better, simulate a transformed variable: for GBM, apply Euler to $\ln S$, which is an arithmetic BM and therefore simulated *exactly*.
 
 The rule of thumb: **if a model has an exact solution, simulate from it; use Euler only when you must.** Lesson 9 uses the exact GBM scheme for this reason.
 
@@ -80,7 +80,7 @@ When a new model lands on your desk, ask three questions of the equation:
 
 1. **Where does the drift push?** Towards a level (mean reversion), steadily in one direction (trend), or nowhere (martingale)?
 2. **How does the noise scale with the level?** Constant ($\sigma$ — dollar moves), proportional ($\sigma S$ — percentage moves), or square-root ($\sigma\sqrt{r}$ — somewhere in between)?
-3. **Can it go negative, and should it be allowed to?** Stock prices shouldn't; spreads and (as 2014–2021 in Europe showed) interest rates can.
+3. **Can it go negative, and should it be allowed to?** Stock prices shouldn't; spreads and (as 2014–2022 in the euro area showed) interest rates can.
 
 Those three answers tell you most of what matters about a model before you run a single simulation.
 
