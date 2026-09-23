@@ -28,6 +28,9 @@ function countStopwordHits(content: string): number {
 function looksLikeRealMath(content: string): boolean {
   const trimmed = content.trim();
   if (trimmed.length === 0) return false;
+  // LaTeX commands/scripts/braces never appear in prose between two currency
+  // signs; without this, `\to a` or `\text{not a loss}` read as stopwords.
+  if (/\\[a-zA-Z]|[\^_{}]/.test(trimmed)) return true;
   if (countStopwordHits(trimmed) >= 2) return false;
   return true;
 }
