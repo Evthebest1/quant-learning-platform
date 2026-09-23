@@ -1,34 +1,15 @@
-# Setup — pick up here
+# It's live
 
-Phase 1 is built: the app scaffold, auth gate, DB schema, roadmap, lesson
-template, and all 44 Stage 1 lessons (Calculus, Probability, Linear Algebra,
-Python, Statistics) are written, checked, and pushed to GitHub
-(`Evthebest1/quant-learning-platform`, private). Nothing could be deployed or
-seeded into a real database overnight because that needs your Supabase
-project and its keys, which only you can create.
+Phase 1 is done: built, seeded, and deployed.
 
-## What you need to do (about 5 minutes)
+**https://quant-learning-platform-flax.vercel.app** — password below.
 
-1. **Create a Supabase project** at supabase.com (free tier) if you haven't
-   already — any region, any name.
-2. **Run the schema**: open the Supabase dashboard → SQL Editor → paste the
-   contents of `supabase/migrations/0001_init_schema.sql` → run it.
-3. **Get your keys**: Project Settings → API → copy the Project URL and the
-   `service_role` key (not the `anon` key).
-4. **Fill in `.env.local`** in the project root (already gitignored):
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=<your project URL>
-   SUPABASE_SERVICE_ROLE_KEY=<your service_role key>
-   ```
-5. **Seed Stage 1 content**: `npm run seed` (from the project folder). This
-   loads all 29 modules' metadata plus the 44 written Stage 1 lessons into
-   your database.
-6. **Run it locally**: `npm run dev`, open http://localhost:3000, log in with
-   the password below.
-7. **Deploy**: push is already done (GitHub is up to date). Connect the repo
-   to Vercel (vercel.com → New Project → import from GitHub), add the same
-   two env vars plus `SITE_PASSWORD` and `SESSION_SECRET` (copy both from
-   `.env.local`) in Vercel's project settings, deploy.
+GitHub (`Evthebest1/quant-learning-platform`), Supabase
+(`zzfmwholqtxgufncfazo`), and Vercel (`budeva/quant-learning-platform`) are
+all connected. Vercel is connected to the GitHub repo, so every future
+`git push` to `master` auto-deploys — nothing left for you to click through.
+Nothing left for you to do here unless you want to change the password or
+review content (below).
 
 ## Your site password
 
@@ -81,7 +62,5 @@ something well or in the right depth for you.
 - Stages 2–7 (189 more lessons), 104 articles, 150–200 practice problems, the
   10 project-vault briefs, and the Pyodide notebook — all deferred until you
   approve Stage 1.
-- Vercel deployment itself — needs your Supabase keys first, and I don't have
-  a connected Vercel account in this session to do it for you.
 - Custom domain — you chose the free `*.vercel.app` subdomain, so nothing
   else needed there.

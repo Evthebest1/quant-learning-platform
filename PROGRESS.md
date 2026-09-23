@@ -4,7 +4,21 @@ Read `quant-platform-spec.md` (full spec — schema, curriculum, pages) and
 `how-to-build-websites-CLAUDE (1).md` (process standards) as source of truth
 before making changes.
 
-## Phase 1: built, verified, pushed — blocked only on Evan's Supabase/Vercel setup
+## Phase 1: complete — live in production
+
+**Live URL**: https://quant-learning-platform-flax.vercel.app (password:
+see bottom of this file). Deployed via Vercel CLI, connected to the GitHub
+repo (`vercel git connect` ran automatically during `vercel link`), so
+**every future `git push` to `master` auto-deploys**. Vercel CLI is
+authenticated on this machine (`vercel whoami` → `evanbudd08-4506`), project
+is `budeva/quant-learning-platform`, already linked (`.vercel/` dir exists,
+gitignored) — no need to re-link or re-auth in a fresh session.
+
+Supabase project is live: `https://zzfmwholqtxgufncfazo.supabase.co`. Schema
+migration has been run, all 29 modules + 44 Stage 1 lessons are seeded.
+Verified end-to-end in a real browser against production: login, roadmap
+(real progress numbers), a lesson page (real KaTeX-rendered content), and
+the mark-complete action (progress bar updates live) all work correctly.
 
 - Full Next.js 16 app (App Router, TypeScript, Tailwind v4) scaffolded,
   building cleanly (`npm run build`, `npx tsc --noEmit`, `npm run lint` all
@@ -12,8 +26,8 @@ before making changes.
 - Password gate via signed session cookie (`src/proxy.ts` — Next 16 renamed
   `middleware.ts` to `proxy.ts`), no Supabase Auth, no client-side Supabase
   session at all.
-- DB schema written (`supabase/migrations/0001_init_schema.sql`) — **not yet
-  run against a real database** (see "Blocked on" below).
+- DB schema (`supabase/migrations/0001_init_schema.sql`) run and seeded
+  against the real Supabase project.
 - Roadmap (map/list toggle), lesson template (KaTeX + Shiki), nav, and
   empty-state shells for articles/practice/vault/progress all built.
 - All 44 Stage 1 lessons written (Calculus, Probability, Linear Algebra,
@@ -29,18 +43,15 @@ before making changes.
 - Content-QA scripts (all via `npm run <name>`): `check-content`,
   `check-math-render`, `check-problems`, `preview-lesson -- <path>`.
 
-## Blocked on (needs Evan — see SETUP.md for his exact steps)
+## Nothing blocked
 
-- **Supabase**: no project connected yet. `.env.local` has
-  `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` blank. Can't run
-  the migration, can't seed, can't test any DB-backed page until Evan
-  provides these (or fills them in himself).
-- **Vercel**: not deployed. Needs the Supabase keys first, plus either Evan
-  connects Vercel's GitHub integration himself (simplest — no access needed
-  from Claude), or authorizes the `vercel` CLI locally so Claude can deploy
-  directly in a future session.
-- **GitHub**: nothing blocked — private repo `Evthebest1/quant-learning-platform`
-  is set up, pushed, and `gh` CLI is authenticated on this machine.
+GitHub, Supabase, and Vercel are all set up and authenticated on this
+machine — a fresh session can push, query the live DB, and deploy without
+asking Evan for anything else. If Evan wants to change the site password or
+rotate a key, that's the only kind of thing that needs his input now.
+
+To deploy a change manually instead of waiting on git-push auto-deploy:
+`vercel --prod --yes` from the project root.
 
 ## Explicit content gate — do not skip
 
