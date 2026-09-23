@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { parseLessonFile } from "./parse-lesson";
 
 const ROOT = path.resolve(__dirname, "..");
-const CONTENT_ROOT = path.join(ROOT, "supabase", "seed", "content", "stage-1");
+const CONTENT_ROOT = path.join(ROOT, "supabase", "seed", "content");
 const MODULES_JSON = path.join(ROOT, "supabase", "seed", "modules.json");
 
 interface ModuleSeed {
@@ -46,8 +46,8 @@ async function main() {
   let totalLessonsSeeded = 0;
 
   for (const mod of modules) {
-    const moduleContentDir = path.join(CONTENT_ROOT, mod.slug);
-    if (!existsSync(moduleContentDir)) continue; // not seeded yet (Stages 2-7)
+    const moduleContentDir = path.join(CONTENT_ROOT, `stage-${mod.stage}`, mod.slug);
+    if (!existsSync(moduleContentDir)) continue; // not seeded yet
 
     const moduleId = moduleIdBySlug.get(mod.slug);
     if (!moduleId) throw new Error(`Module ${mod.slug} was not upserted correctly.`);

@@ -5,10 +5,11 @@ import path from "path";
 import { parseLessonFile } from "./parse-lesson";
 
 const ROOT = path.resolve(__dirname, "..");
-const CONTENT_ROOT = path.join(ROOT, "supabase", "seed", "content", "stage-1");
+const CONTENT_ROOT = path.join(ROOT, "supabase", "seed", "content");
 const MODULES_JSON = path.join(ROOT, "supabase", "seed", "modules.json");
 
 interface ModuleSeed {
+  stage: number;
   slug: string;
   lesson_count: number;
 }
@@ -19,7 +20,7 @@ function main() {
   let totalChecked = 0;
 
   for (const mod of modules) {
-    const dir = path.join(CONTENT_ROOT, mod.slug);
+    const dir = path.join(CONTENT_ROOT, `stage-${mod.stage}`, mod.slug);
     if (!existsSync(dir)) {
       console.log(`  (skip) ${mod.slug}: no content directory yet`);
       continue;
