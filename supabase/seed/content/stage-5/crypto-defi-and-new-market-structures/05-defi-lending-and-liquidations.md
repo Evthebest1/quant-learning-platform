@@ -14,7 +14,7 @@ A lending protocol is a smart contract holding pools of tokens. **Suppliers** de
 
 Why would anyone borrow dollars against ETH they already own? The same reasons people take a margin loan in Stage 2: to get leverage (borrow dollars, buy more ETH), to raise cash without selling (avoiding a taxable sale or keeping exposure), or to short (deposit stablecoins, borrow ETH, sell it).
 
-### Step 2: Overcollateralization and loan-to-value
+### Step 2: Over-collateralization and loan-to-value
 
 Because the borrower can walk away at no personal cost, every loan must be worth *less* than its collateral. Two parameters control this, set per collateral asset:
 

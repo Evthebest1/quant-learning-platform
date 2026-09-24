@@ -155,7 +155,7 @@ A stock's target weight jumps from 0 to 1% and then stays there. With $\lambda =
 
 **Solution 3.** Break-even $c^* = 6/0.30 = 20$ basis points. At 12 basis points, cost is $0.30 \times 12 = 3.6$ basis points a day, so net alpha is $6 - 3.6 = 2.4$ basis points a day.
 
-**Solution 4.** Annual cost $= 25 \times c$. At 10 basis points ($0.001$): $25 \times 0.001 = 0.025$, i.e. 2.5% a year, so net is $15\% - 2.5\% = 12.5\%$. At 40 basis points: $25 \times 0.004 = 0.10$, i.e. 10% a year, so net is 5%. Quadrupling costs removes two-thirds of the net return.
+**Solution 4.** Annual cost $= 25 \times c$. At 10 basis points ($0.001$): $25 \times 0.001 = 0.025$, i.e. 2.5% a year, so net is $15\% - 2.5\% = 12.5\%$. At 40 basis points: $25 \times 0.004 = 0.10$, i.e. 10% a year, so net is 5%. Quadrupling costs cuts the net return by 60% (from 12.5% to 5%).
 
 **Solution 5.** $1 - (1 - 0.2)^5 = 1 - 0.8^5 = 1 - 0.32768 \approx 0.672$, so about 67% of the distance.
 

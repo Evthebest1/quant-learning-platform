@@ -86,7 +86,7 @@ One beautiful feature: at the TWAP end of the frontier, the curve is flat. Movin
 
 Broker "implementation shortfall" or "arrival price" algorithms are Almgren-Chriss descendants. The client picks an **urgency** (low / medium / high), which is really a choice of $\lambda$; the algorithm computes a front-loaded schedule, and a lower-level engine executes each slice (Lesson 6).
 
-Limitations to keep in mind: impact is assumed linear (Lesson 5 shows real impact is concave), volatility constant, no view on price direction, and impact that doesn't decay. Extensions add all of these — for example, if you expect the price to fall because of your own alpha signal, you should sell even faster than the risk-only solution says.
+Limitations to keep in mind: impact is assumed linear (Lesson 5 shows real impact is concave), volatility constant, no view on price direction, and impact that is either instantaneous (temporary) or permanent, with no gradual decay in between (Lesson 5, Step 7). Extensions add all of these — for example, if you expect the price to fall because of your own alpha signal, you should sell even faster than the risk-only solution says.
 
 ## Examples
 

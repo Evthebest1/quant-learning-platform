@@ -16,7 +16,7 @@ While you hold $q$ shares, every move in the price hits your PnL. If the mid mov
 
 $$\text{inventory PnL} = q \, \Delta S$$
 
-With $q = 2{,}000$ and a 5-cent drop, that is $-100$, a \$100 loss — the spread income from 10,000 shares at a half-cent each.
+With $q = 2{,}000$ and a 5-cent drop, that is $-100$, a \$100 loss — the spread income from 20,000 shares at a half-cent each.
 
 ### Step 2: How big is the risk? Variance of holding a position
 

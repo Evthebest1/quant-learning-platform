@@ -165,7 +165,7 @@ An options desk's report: edge +18,000, delta PnL −500, gamma −42,000, theta
 
 **Solution 2.** Hedging cost was 0.013 per share, so shares hedged $= 308.10/0.013 = 23{,}700$. At 0.015 per share: $23{,}700 \times 0.015 = 355.50$, a cost of \$355.50. The fee does not change any fill or price, so every other line is unchanged, and the total falls by $355.50 - 308.10 = 47.40$ to $5{,}825.18 - 47.40 = 5{,}777.78$.
 
-**Solution 3.** Total: $120{,}000 - 95{,}000 - 10{,}000 - 8{,}000 + 15{,}000 = 22{,}000$. Adverse selection is eating about 79% of spread capture, which is high: the desk should review which venues or clients produce the worst markouts. The rebates are larger than the net of spread and adverse selection (25,000), so profitability depends heavily on the current fee schedule.
+**Solution 3.** Total: $120{,}000 - 95{,}000 - 10{,}000 - 8{,}000 + 15{,}000 = 22{,}000$. Adverse selection is eating about 79% of spread capture, which is high: the desk should review which venues or clients produce the worst markouts. The rebates (15,000) supply about two-thirds of the 22,000 total, so profitability depends heavily on the current fee schedule.
 
 **Solution 4.** Both lines are pieces of the same sum $\sum_t q_t\,\Delta S_t$. Changing $h$ only changes which mid moves are labelled "after a fill, within $h$" (adverse selection) and which are labelled "other" (inventory noise). The total of the two, and spread capture, fees and hedging, are fixed by the actual trades and prices, so total PnL is unaffected.
 

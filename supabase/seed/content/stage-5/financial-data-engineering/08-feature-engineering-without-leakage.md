@@ -31,7 +31,7 @@ A classic refinement: many momentum signals **skip the most recent period** (for
 
 A **rolling feature** summarises a trailing window: 20-day volatility, 60-day average volume, 250-day beta. Rules:
 
-- Use **trailing** windows only. `rolling(20)` in pandas is trailing by default and includes the current row, which is fine if the current row is known at decision time. `rolling(20, center=True)` uses 10 future rows — useful for cleaning (Lesson 5), never for features.
+- Use **trailing** windows only. `rolling(20)` in pandas is trailing by default and includes the current row, which is fine if the current row is known at decision time. `rolling(20, center=True)` uses 9 future rows — useful for cleaning (Lesson 5), never for features.
 - **Normalisation** must also be trailing. A z-score $(x_t - \mu)/\sigma$ using the mean and standard deviation of the *whole sample* leaks the future: the 2015 value is scaled by statistics that include 2024. Use a rolling or expanding mean and standard deviation instead.
 - The same applies to anything **fitted**: PCA loadings, regression betas, clustering, thresholds, winsorisation cut-offs. If it is estimated from data, it must be estimated only from data before the decision time. Fitting a scaler on the full dataset before splitting into train and test is one of the most common leaks in machine-learning code.
 - **Warm-up periods** produce NaN (a 20-day window needs 20 observations). Drop those rows; do not back-fill them, which would copy future values into the past.

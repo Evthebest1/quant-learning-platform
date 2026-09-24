@@ -35,7 +35,7 @@ Small drawdowns are easy to recover from. Large ones are almost unrecoverable in
 
 ### Step 3: Good strategies have big drawdowns too
 
-It is tempting to think a large drawdown means the strategy is broken. Often it doesn't. Even with a genuine edge, randomness alone produces deep, long drawdowns. Take a strategy with a 10% expected return and 20% volatility — a Sharpe ratio of 0.5, which is respectable — and simulate 10 years (Example 2). A typical run shows a maximum drawdown around 25–30% and spends years below its previous peak, even though it ends up far ahead.
+It is tempting to think a large drawdown means the strategy is broken. Often it doesn't. Even with a genuine edge, randomness alone produces deep, long drawdowns. Take a strategy with a 10% expected return and 20% volatility — a Sharpe ratio of 0.5, which is respectable — and simulate 10 years (Example 2). Across many simulated runs the median maximum drawdown is roughly 35% (a quarter of runs exceed 40%), and a typical run spends years below its previous peak, even though it ends up far ahead.
 
 The practical lesson: before you run a strategy, simulate its drawdowns so you know what "normal bad" looks like. Otherwise you will abandon a good strategy at its low point, or keep running a broken one because "drawdowns happen."
 

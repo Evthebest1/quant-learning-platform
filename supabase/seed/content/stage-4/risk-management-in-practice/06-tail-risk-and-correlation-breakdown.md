@@ -46,7 +46,7 @@ The folk version, "correlations go to one in a crisis," exaggerates, but the dir
 
 Suppose 95% of days are calm with correlation 0.2 and daily vol 1%, and 5% of days are crisis days with correlation 0.8 and daily vol 3%. The full-sample correlation is a blend, dominated by the calm days in number but boosted by the large crisis moves — Example 2 gets about 0.38. That number describes neither regime. A risk model using it overstates correlation on calm days and badly understates it on the days that matter.
 
-Plug the regimes into a 50/50 two-asset portfolio. Calm: volatility $0.01\sqrt{0.5(1 + 0.2)} \approx 0.77\%$ a day. Crisis: $0.03\sqrt{0.5(1 + 0.8)} \approx 2.85\%$ a day — 3.7 times higher. The volatility tripled, and the loss of diversification added another 20%.
+Plug the regimes into a 50/50 two-asset portfolio. Calm: volatility $0.01\sqrt{0.5(1 + 0.2)} \approx 0.77\%$ a day. Crisis: $0.03\sqrt{0.5(1 + 0.8)} \approx 2.85\%$ a day — 3.7 times higher. The volatility tripled, and the loss of diversification added roughly another 22% on top.
 
 ### Step 6: Historical stress episodes, described generically
 

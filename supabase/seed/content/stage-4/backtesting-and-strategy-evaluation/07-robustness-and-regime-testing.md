@@ -113,7 +113,7 @@ lookback  80: Sharpe +0.88
 lookback 120: Sharpe +0.89
 ```
 
-The pattern is smooth and makes sense: short lookbacks react to daily noise more than to the slow drift, and performance rises and then flattens from about 40 days onward. No single value is special. A sensible choice is something in the middle of the plateau, like 60, or an ensemble of 40, 60, 80 and 120, rather than the top value 120.
+The pattern is smooth and makes sense: short lookbacks react to daily noise more than to the slow drift, and performance rises and then stays in a broad 0.6 to 0.9 band from about 40 days onward. No single value is special. A sensible choice is something in the middle of the plateau, like 60, or an ensemble of 40, 60, 80 and 120, rather than the top value 120.
 
 ### Example 2: Subperiods and a block bootstrap
 

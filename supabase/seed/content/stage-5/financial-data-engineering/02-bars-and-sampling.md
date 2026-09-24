@@ -115,7 +115,7 @@ dollar: bars= 79  std=0.00308  kurtosis=-0.16
 trades per 5-min bar: first 957  middle 104  last 911
 ```
 
-(`kurt()` in pandas reports excess kurtosis, so 0 means normal-like tails.) The time bars have excess kurtosis of about 3.9, while the activity-based bars are near zero. Nothing about the price process changed; only the sampling. The first 5-minute bar holds 957 trades and a midday bar holds 104, a ratio above 9 — exactly the variance mixing from Step 2. Some counts show 79 because the final, partial bar is kept. With a single day of 78 returns these kurtosis estimates are noisy, but the gap between time bars and the rest is typical.
+(`kurt()` in pandas reports excess kurtosis, so 0 means normal-like tails.) The time bars have excess kurtosis of about 3.9, while the activity-based bars are much closer to zero (between about $-0.2$ and $0.8$). Nothing about the price process changed; only the sampling. The first 5-minute bar holds 957 trades and a midday bar holds 104, a ratio above 9 — exactly the variance mixing from Step 2. Some counts show 79 because the final, partial bar is kept. With a single day of 78 returns these kurtosis estimates are noisy, but the gap between time bars and the rest is typical.
 
 ### Example 2: Dollar bar thresholds by hand
 

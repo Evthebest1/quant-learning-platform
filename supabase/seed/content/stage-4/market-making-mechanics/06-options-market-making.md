@@ -53,7 +53,7 @@ A real options book has thousands of positions across strikes and expiries. The 
 
 The key tool for gamma and vega is the same as Lesson 4's: **skew the quotes**. If the book is short vega in 3-month options, the desk raises its vol bid and ask in that expiry: customers who want to sell vol now find a better price, and those who want to buy find a worse one. Flow gradually rebalances the book. It is Avellaneda–Stoikov in vol space: reservation vol instead of reservation price.
 
-When skewing is not enough, the desk trades other options to offset (buying vega in a liquid expiry to cover a short in an illiquid one) and accepts the residual term-structure or skew risk. Two books with zero net vega can still lose badly if short-dated vol rises while long-dated vol falls.
+When skewing is not enough, the desk trades other options to offset (buying vega in a liquid expiry to cover a short in an illiquid one) and accepts the residual term-structure or skew risk. A book with zero net vega — say short 1-month vega and long 3-month vega — can still lose badly if short-dated vol rises while long-dated vol falls.
 
 ### Step 6: What's different from stock market making
 

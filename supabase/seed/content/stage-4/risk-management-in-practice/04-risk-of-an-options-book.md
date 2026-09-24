@@ -158,7 +158,7 @@ Either way it holds 25,000 shares of unintended exposure, in an unknown directio
 
 ## Solutions
 
-**Solution 1.** The gamma P&L is $\tfrac{1}{2}\Gamma(\Delta S)^2$. A 5% move is \$2.50: $\tfrac{1}{2}(-2000)(6.25) = -6{,}250$, i.e. a loss of \$6,250. A 10% move is \$5: $\tfrac{1}{2}(-2000)(25) = -25{,}000$, i.e. \$25,000. Doubling the move quadruples the loss — the defining feature of short gamma, and the reason a linear VaR model (which would double it) understates the risk of a short-options book in big moves.
+**Solution 1.** The gamma P&L is $\tfrac{1}{2}\Gamma(\Delta S)^2$. A 5% move is \$2.50: $\tfrac{1}{2}(-2000)(6.25) = -6{,}250$, i.e. a loss of \$6,250. A 10% move is \$5: $\tfrac{1}{2}(-2000)(25) = -25{,}000$, i.e. \$25,000. Doubling the move quadruples the loss — the defining feature of short gamma, and the reason a linear (delta-only) VaR model, which sees almost no risk in a delta-hedged book, understates the risk of a short-options book in big moves.
 
 **Solution 2.** Net vega is $10{,}000 - 10{,}000 = 0$. P&L: $10{,}000 \times 5 - 10{,}000 \times 2 = 50{,}000 - 20{,}000 = 30{,}000$, a gain of \$30,000. Zero net vega hid a bet on the term structure: the book gains when short-dated vol rises more than long-dated vol (common in sell-offs) and loses in the reverse. This is why vega is limited by expiry bucket.
 
