@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { getSupabaseClient } from "@/lib/supabase/server";
+import Link from "next/link";
 import { renderLessonMarkdown } from "@/lib/markdown";
+import { TOPIC_LABELS } from "@/lib/articles";
 
 export const dynamic = "force-dynamic";
 
@@ -23,9 +25,12 @@ export default async function ArticlePage({
 
   return (
     <article>
-      <p className="font-mono text-xs uppercase tracking-widest text-muted">
-        {article.topic_tag}
-      </p>
+      <Link
+        href={`/articles?tag=${article.topic_tag}`}
+        className="font-mono text-xs uppercase tracking-widest text-accent hover:underline"
+      >
+        {TOPIC_LABELS[article.topic_tag] ?? article.topic_tag}
+      </Link>
       <h1 className="mt-1 text-xl font-semibold text-foreground">
         {article.title}
       </h1>
@@ -36,6 +41,12 @@ export default async function ArticlePage({
         className="prose-lesson prose prose-invert mt-8 max-w-none"
         dangerouslySetInnerHTML={{ __html: html }}
       />
+      <Link
+        href="/articles"
+        className="mt-10 inline-block font-mono text-xs text-muted hover:text-accent"
+      >
+        ← All articles
+      </Link>
     </article>
   );
 }

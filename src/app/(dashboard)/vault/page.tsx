@@ -14,7 +14,8 @@ export default async function VaultPage() {
   const supabase = getSupabaseClient();
   const { data: projects, error } = await supabase
     .from("projects")
-    .select("id, slug, title, description_md, status, tools_tags");
+    .select("id, slug, title, description_md, status, tools_tags, milestones")
+    .order("id");
   if (error) throw error;
 
   return (
@@ -24,7 +25,7 @@ export default async function VaultPage() {
         <div className="mt-6">
           <EmptyState
             title="No projects yet"
-            description="The 10 seed projects (options pricer, backtesting engine, portfolio optimizer, and more) plus the Pyodide notebook land in a later build phase."
+            description="Run the seed script to load the 10 project briefs."
           />
         </div>
       ) : (
@@ -35,13 +36,26 @@ export default async function VaultPage() {
               href={`/vault/${p.slug}`}
               className="block border border-border bg-surface p-4 transition hover:border-accent"
             >
-              <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                {STATUS_LABEL[p.status] ?? p.status}
-              </p>
+              <div className="flex items-center justify-between font-mono text-xs">
+                <span className="uppercase tracking-widest text-accent">
+                  {STATUS_LABEL[p.status] ?? p.status}
+                </span>
+                <span className="text-muted">
+                  {(p.milestones as { done: boolean }[]).filter((m) => m.done).length}/
+                  {p.milestones.length} milestones
+                </span>
+              </div>
               <p className="mt-1 text-sm font-medium text-foreground">
                 {p.title}
               </p>
               <p className="mt-1 text-xs text-muted">{p.description_md}</p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {(p.tools_tags as string[]).map((t) => (
+                  <span key={t} className="border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted">
+                    {t}
+                  </span>
+                ))}
+              </div>
             </Link>
           ))}
         </div>

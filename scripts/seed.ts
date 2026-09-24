@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from "fs";
 import path from "path";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import matter from "gray-matter";
 import { parseLessonFile } from "./parse-lesson";
 
 const ROOT = path.resolve(__dirname, "..");
@@ -83,9 +84,113 @@ async function main() {
   console.log(
     `Done. Seeded ${modules.length} modules and ${totalLessonsSeeded} lessons.`
   );
+
+  await seedArticles(supabase);
+  await seedPractice(supabase);
+  await seedProjects(supabase);
 }
 
-main().catch((err) => {
+type Client = SupabaseClient;
+
+const mdFiles = (dir: string) =>
+  existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")).sort() : [];
+
+// Articles are written in 8 themed batches of 13 (001-013 markets, 014-026
+// trading, ...). Interleave the batches across the weekly calendar so
+// consecutive weeks rotate topics: batch g, item i -> week i*8 + g.
+const FIRST_ARTICLE_MONDAY = Date.UTC(2024, 8, 30);
+
+async function seedArticles(supabase: Client) {
+  const dir = path.join(CONTENT_ROOT, "articles");
+  const rows = mdFiles(dir).map((file) => {
+    const n = Number(file.slice(0, 3));
+    const { data, content } = matter(readFileSync(path.join(dir, file), "utf-8"));
+    const week = ((n - 1) % 13) * 8 + Math.floor((n - 1) / 13);
+    return {
+      slug: file.slice(4, -3),
+      title: data.title,
+      topic_tag: data.topic_tag,
+      published_date: new Date(FIRST_ARTICLE_MONDAY + week * 7 * 86400000)
+        .toISOString()
+        .slice(0, 10),
+      body_md: content.trim(),
+    };
+  });
+  if (!rows.length) return;
+  const { error } = await supabase.from("articles").upsert(rows, { onConflict: "slug" });
+  if (error) throw error;
+  console.log(`Seeded ${rows.length} articles.`);
+}
+
+// practice/<category>.md: "### <category>-NNN [difficulty]" blocks, each with
+// a "#### Solution" divider. The table has no natural key, so it's replaced
+// wholesale; the daily rotation only depends on order within a category.
+export function parsePracticeFile(category: string, md: string) {
+  const blocks = md.split(/^### /m).slice(1);
+  return blocks.map((block) => {
+    const header = block.match(/^(\S+) \[(easy|medium|hard)\]\s*\n/);
+    if (!header) throw new Error(`Bad practice header in ${category}: ${block.slice(0, 60)}`);
+    const [prompt, solution, extra] = block.slice(header[0].length).split(/^#### Solution\s*$/m);
+    if (solution === undefined || extra !== undefined) {
+      throw new Error(`${header[1]}: expected exactly one "#### Solution"`);
+    }
+    return {
+      category,
+      difficulty: header[2],
+      prompt_md: prompt.trim(),
+      solution_md: solution.trim(),
+    };
+  });
+}
+
+async function seedPractice(supabase: Client) {
+  const dir = path.join(CONTENT_ROOT, "practice");
+  const rows = mdFiles(dir).flatMap((file) =>
+    parsePracticeFile(file.slice(0, -3), readFileSync(path.join(dir, file), "utf-8"))
+  );
+  if (!rows.length) return;
+  const { error: delError } = await supabase.from("practice_problems").delete().gte("id", 0);
+  if (delError) throw delError;
+  const { error } = await supabase.from("practice_problems").insert(rows);
+  if (error) throw error;
+  console.log(`Seeded ${rows.length} practice problems.`);
+}
+
+// Projects carry user state (status, notes, milestone ticks): only content
+// fields are overwritten, and milestone "done" flags survive by label.
+async function seedProjects(supabase: Client) {
+  const dir = path.join(CONTENT_ROOT, "projects");
+  const files = mdFiles(dir);
+  if (!files.length) return;
+  const { data: existing, error: readError } = await supabase
+    .from("projects")
+    .select("slug, milestones");
+  if (readError) throw readError;
+  const doneBySlug = new Map(
+    (existing ?? []).map((p) => [
+      p.slug as string,
+      new Set((p.milestones as { label: string; done: boolean }[]).filter((m) => m.done).map((m) => m.label)),
+    ])
+  );
+
+  const rows = files.map((file) => {
+    const { data, content } = matter(readFileSync(path.join(dir, file), "utf-8"));
+    const done = doneBySlug.get(data.slug) ?? new Set<string>();
+    return {
+      slug: data.slug,
+      title: data.title,
+      description_md: data.description,
+      brief_md: content.trim(),
+      tools_tags: data.tools_tags ?? [],
+      milestones: (data.milestones as string[]).map((label) => ({ label, done: done.has(label) })),
+    };
+  });
+  const { error } = await supabase.from("projects").upsert(rows, { onConflict: "slug" });
+  if (error) throw error;
+  console.log(`Seeded ${rows.length} projects.`);
+}
+
+if (require.main === module) main().catch((err) => {
   console.error(err);
   process.exit(1);
 });

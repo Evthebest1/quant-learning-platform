@@ -53,53 +53,67 @@ rotate a key, that's the only kind of thing that needs his input now.
 To deploy a change manually instead of waiting on git-push auto-deploy:
 `vercel --prod --yes` from the project root.
 
-## CURRENT STATE / NEXT STEPS (read this first)
+## CURRENT STATE / NEXT STEPS (read this first) — paused 2026-09-24
 
-Evan reviewed Stage 1 live: tone/writing approved ("really good"), with one
-change request — Theory sections should be **more progressive and
-beginner-friendly** (explicit "Step 1, Step 2…" scaffolding, one idea at a
-time, define terms before use, intuition/simple number before formula,
-~900–1600 words). He then said to apply that to all of Stage 1 and build
-Stage 2. **The old "content gate" is lifted for Stage 2**; Stages 3–7,
-articles, practice bank, and vault are still not written (build order in
-`quant-platform-spec.md` §6; same phased approach — but Evan has approved the
-style now, so continue stage by stage).
+**Lessons: DONE.** All 238 lessons (Stages 1-7) written, correctness-reviewed,
+committed, and seeded to live Supabase (Evan's "site not updated" was just an
+un-run seed — always `npm run seed` after content changes).
 
-Done this session (all committed, NOT yet seeded to Supabase):
-- All 44 Stage 1 Theory sections rewritten in the new style (Examples/
-  Problems/Solutions untouched).
-- All 42 Stage 2 lessons written in `supabase/seed/content/stage-2/`
-  (the-instrument-map 8, market-microstructure 9,
-  no-arbitrage-and-pricing-logic 8, options-greeks-and-volatility 9,
-  exotic-and-structured-products 8).
-- `scripts/seed.ts` and `check-content.ts` now walk `stage-N/` dirs
-  (previously hardcoded stage-1). All 86 lessons pass `check-content`,
-  `check-math-render`, `check-problems`.
+**In progress: spec build phases 6-9 (articles, practice, vault, progress).**
+Committed locally as WIP (NOT pushed — pages untested in a browser):
 
-**Do these next, in order:**
-1. **Correctness review of Stage 2 (NOT DONE).** Five review agents were
-   dispatched (one per module, plus one spot-check of new numeric claims in
-   the revised Stage 1 Theory sections) but all died with an API rate-limit
-   error (session limit, reset 3:10pm Europe/Paris) before doing anything —
-   no edits were made by them. Re-dispatch them: for each Stage 2 module,
-   have an agent re-derive every worked example/solution and check
-   financial facts/signs (Greeks signs/ranges, barrier logic, put-call
-   parity, cost-of-carry, etc.), fixing in place; plus one agent verifying
-   new numeric mini-examples in Stage 1 Theory. This pass found 32 real
-   errors in Stage 1 last time, so don't skip it.
-2. Re-run `npm run check-math-render` and `check-content`/`check-problems`
-   after any agent edits (agents re-introduce LaTeX bugs — see below).
-3. `npm run seed` (upsert; uses `.env.local`, already has real Supabase
-   creds) to push Stage 1 revisions + Stage 2 to the live DB. Verify in the
-   browser (roadmap should show Stage 2 modules clickable; a lesson renders).
-   Site auto-deploys on push but content is in the DB, so seeding is what
-   updates it.
-4. Tell Evan to read Stage 2; then continue Stage 3 (Quantitative Core:
-   stochastic processes, time series, portfolio theory & risk, rates/credit/
-   fixed income, optimization) using the same pipeline: define lesson lists
-   per module (spec gives only counts, see `supabase/seed/modules.json`),
-   dispatch one writing agent per module in parallel, then fix-scripts →
-   check scripts → correctness-review agents → seed.
+Code written (typechecks, not yet run in a browser):
+- `scripts/seed.ts` now also seeds `content/articles/NNN-slug.md` (dates
+  interleaved weekly from 2024-09-30), `content/practice/<category>.md`
+  (table replaced wholesale), `content/projects/NN-slug.md` (upsert that
+  preserves status/notes/milestone ticks).
+- /articles: topic-tag filter chips (`src/lib/articles.ts` has the 8 tags).
+- /practice: 1 problem per category per day (Paris date, fixed-seed
+  permutation), Got it/Missed it -> `practice_log`, streak + hit rate
+  (`src/lib/practice.ts`, `src/lib/actions/practice.ts`,
+  `src/components/practice/PracticeCard.tsx`).
+- /vault + /vault/[slug]: status, milestone checklist, notes, Pyodide 0.29.5
+  notebook (CDN, shared kernel, matplotlib figures saved as data-URL lines,
+  first cell pre-filled from the brief's "## Starter code")
+  (`src/lib/actions/projects.ts`, `src/components/vault/*`).
+- recharts installed; **/progress charts NOT written yet** (plan: cumulative
+  lessons-completed area chart from progress_lessons.completed_at, practice
+  per-day bars last 30 days, per-stage completion CSS bars; single series,
+  accent color, hover tooltip, no legend).
+
+Content status (agents were stopped mid-run; every file present is complete
+but NOT yet through the check scripts or a review pass):
+- Articles: 73/104. Missing numbers: 011-013 (markets), 023-026 (trading),
+  036-039 (math-stats), 052 (career), 062-065 (trader-thinking), 073-078
+  (derivatives), 087-091 (research), 100-104 (ai-ml). Batches of 13, one tag
+  each (001 markets, 014 trading, 027 math-stats, 040 career, 053
+  trader-thinking, 066 derivatives, 079 research, 092 ai-ml). Format:
+  frontmatter `title`, `topic_tag`; body markdown;
+  900-1400 words; ## subheads; ends with "Takeaways" bullets. Look at the
+  existing files in each batch to avoid topic overlap.
+- Practice: mental_math.md (60) and probability.md (60) done + verified.
+  Missing: brainteaser.md, coding.md, case_study.md (60 each, same format:
+  `### <category>-NNN [easy|medium|hard]` then prompt, `#### Solution`,
+  solution; answer first in bold; verify with Python).
+- Projects: 01-06 present (06 unverified; 01-05 written, starter code not
+  yet run). Missing 07 stat-arb-signal-generator, 08 yield-curve-builder,
+  09 trading-journal-analyzer, 10 volatility-surface-builder (format: see
+  01-options-pricer.md frontmatter: title, slug, order, description,
+  tools_tags, milestones; sections Goal/Requirements/Suggested approach/
+  Stretch goals/Tools & libraries/Resources & data/Starter code).
+
+**Resume in this order:**
+1. Dispatch agents for the missing articles / practice files / projects
+   (one per batch), plus a review agent over the existing 73 articles +
+   6 projects (verify numbers, run starter code).
+2. Fixers + `npm run check-math-render` (covers articles/practice/projects),
+   `check-content`, `check-problems`, `npx tsc --noEmit`, `npm run lint`,
+   `npm run build`.
+3. Write /progress charts.
+4. `npm run seed`, `npm run dev`, click through /articles, /practice (grade a
+   problem, check streak), /vault/<slug> (run a notebook cell incl. a plot,
+   tick milestone, save notes), /progress. Then push (auto-deploys) and
+   verify on production.
 
 ## Content authoring pipeline lessons (important)
 
