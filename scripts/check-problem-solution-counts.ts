@@ -27,7 +27,10 @@ function extractNumbers(text: string, label: "Problem" | "Solution"): number[] {
 }
 
 function main() {
-  const files = walk(CONTENT_ROOT).sort();
+  const files = readdirSync(CONTENT_ROOT)
+    .filter((d) => d.startsWith("stage-"))
+    .flatMap((d) => walk(path.join(CONTENT_ROOT, d)))
+    .sort();
   let failures = 0;
 
   for (const file of files) {

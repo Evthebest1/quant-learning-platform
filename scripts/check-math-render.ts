@@ -5,6 +5,7 @@
 // is valid).
 import { readdirSync, readFileSync, statSync } from "fs";
 import path from "path";
+import matter from "gray-matter";
 import { parseLessonFile } from "./parse-lesson";
 import { renderLessonMarkdown } from "../src/lib/markdown";
 
@@ -39,6 +40,8 @@ function extractErrors(html: string): string[] {
 function findMashedRuns(html: string): string[] {
   const plainText = html
     .replace(/<annotation[\s\S]*?<\/annotation>/g, "") // raw TeX source, not rendered text
+    .replace(/<pre[\s\S]*?<\/pre>/g, "") // code blocks: long identifiers like RandomForestClassifier are fine
+    .replace(/<code[\s\S]*?<\/code>/g, "") // inline code
     .replace(/<[^>]+>/g, "");
   const matches = plainText.match(/[A-Za-z]{20,}/g) ?? [];
   return matches;
@@ -75,13 +78,19 @@ async function main() {
       for (const l of unbalanced) console.error(`  ${l}`);
     }
 
-    const lesson = parseLessonFile(file);
-    const sections: [string, string][] = [
-      ["Theory", lesson.theory_md],
-      ["Examples", lesson.examples_md],
-      ["Problems", lesson.problems_md],
-      ["Solutions", lesson.solutions_md],
-    ];
+    // Lessons render per section; articles/practice/projects render whole.
+    let sections: [string, string][];
+    if (path.relative(CONTENT_ROOT, file).startsWith("stage-")) {
+      const lesson = parseLessonFile(file);
+      sections = [
+        ["Theory", lesson.theory_md],
+        ["Examples", lesson.examples_md],
+        ["Problems", lesson.problems_md],
+        ["Solutions", lesson.solutions_md],
+      ];
+    } else {
+      sections = [["Body", matter(readFileSync(file, "utf-8")).content]];
+    }
 
     for (const [name, md] of sections) {
       const html = await renderLessonMarkdown(md);
@@ -96,7 +105,7 @@ async function main() {
     }
   }
 
-  console.log(`\nRendered ${files.length} lesson files. ${totalErrors} KaTeX parse errors found.`);
+  console.log(`\nRendered ${files.length} content files. ${totalErrors} KaTeX parse errors found.`);
   if (totalErrors > 0) process.exit(1);
 }
 
