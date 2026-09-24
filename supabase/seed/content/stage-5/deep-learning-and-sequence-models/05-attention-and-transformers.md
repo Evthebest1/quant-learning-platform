@@ -65,7 +65,7 @@ Each pair of components is a clock ticking at a different speed: the first pair 
 
 ### Step 7: The transformer block, and its cost
 
-A **transformer block** is: multi-head self-attention, then a small MLP applied to each step separately, with a residual connection (Lesson 4) and a normalisation layer around each. Stack a few (or, for LLMs, around a hundred) such blocks and you have a transformer.
+A **transformer block** is: multi-head self-attention, then a small MLP applied to each step separately, with a residual connection (Lesson 4) and a normalisation layer around each. Stack a few (or, for LLMs, dozens, up to around a hundred in the largest) such blocks and you have a transformer.
 
 The cost is the attention matrix: $n$ steps give an $n \times n$ matrix per head. A day of one-minute bars ($n = 390$) is $152{,}100$ entries per head, fine. A day of tick data with $100{,}000$ events would be $10^{10}$, which is why tick-level models downsample, use local windows, or use cheaper attention variants.
 
@@ -163,7 +163,7 @@ Suppose a cross-sectional transformer treats each of five bank stocks as a token
 
 **Problem 4.** Two input sequences of five daily returns end with the same return on day 5, but days 1 to 4 appear in a different order (say, a steady rise versus a steady fall into day 5). Explain why a transformer layer with no positional information and no mask gives exactly the same output at day 5 for both. Why is this a problem for markets?
 
-**Problem 5.** A single-head attention layer over one-minute bars covers a full trading day of 390 bars, and the model has 8 heads. How many attention weights does one forward pass compute? What happens if you switch to 100,000 tick events per day?
+**Problem 5.** An attention layer over one-minute bars covers a full trading day of 390 bars and has 8 heads. How many attention weights does one forward pass compute? What happens if you switch to 100,000 tick events per day?
 
 ## Solutions
 

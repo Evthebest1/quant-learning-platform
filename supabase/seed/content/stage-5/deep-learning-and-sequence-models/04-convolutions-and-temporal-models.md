@@ -14,7 +14,7 @@ A 3-day weighted moving average of returns with weights $0.5, 0.3, 0.2$ on today
 
 $$y_t = 0.5\,x_t + 0.3\,x_{t-1} + 0.2\,x_{t-2}$$
 
-With returns (in %) $x = (1, -2, 0.5, 3, -1)$, on day 4 this gives $0.5(3) + 0.3(0.5) + 0.2(-2) = 1.25$. The same three weights slide along the whole series, producing one output per day. That sliding weighted sum is a **1D convolution**, and the weight vector $w = (0.5, 0.3, 0.2)$ is called the **kernel** or **filter**. Its length $k$ is the **kernel size**.
+With returns (in %) $x = (1, -2, 0.5, 3, -1)$, on the fourth day (day 3, counting from day 0 as in Example 1) this gives $0.5(3) + 0.3(0.5) + 0.2(-2) = 1.25$. The same three weights slide along the whole series, producing one output per day. That sliding weighted sum is a **1D convolution**, and the weight vector $w = (0.5, 0.3, 0.2)$ is called the **kernel** or **filter**. Its length $k$ is the **kernel size**.
 
 A moving average uses weights *you* chose. A convolutional layer *learns* the kernel from data, so it can discover whichever local pattern is predictive: a smoothing, a difference (momentum), a "spike then reversal" shape, and so on.
 
@@ -57,7 +57,7 @@ With $k = 2$ and dilations $1, 2, 4, 8$: $\text{RF} = 1 + (1 + 2 + 4 + 8) = 16$.
 
 ### Step 6: Temporal convolutional networks in practice
 
-A **temporal convolutional network** (TCN) is a stack of causal, dilated convolutional layers, usually with **residual connections**: each block outputs its input plus a learned correction, $y = x + F(x)$. Residual connections give gradients a direct path through the stack, which avoids the vanishing-gradient problem of Lesson 3 by construction.
+A **temporal convolutional network** (TCN) is a stack of causal, dilated convolutional layers, usually with **residual connections**: each block outputs its input plus a learned correction, $y = x + F(x)$. Residual connections give gradients a direct path through the stack, which largely avoids the vanishing-gradient problem of Lesson 3.
 
 Compared with an LSTM, a TCN processes all time steps in parallel (fast on GPUs), has a fixed and known receptive field, and trains more stably. Its limitation is that it can't see beyond its receptive field at all, whereas an RNN's memory is in principle unbounded.
 
