@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useSyncExternalStore, useTransition } from "react";
 import { recordPracticeResult } from "@/lib/actions/practice";
 
 const proseClass =
@@ -21,21 +21,26 @@ export function PracticeCard({
   promptHtml: string;
   solutionHtml: string;
 }) {
-  const [result, setResult] = useState<"correct" | "missed" | null>(null);
+  const saved = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return localStorage.getItem(storageKey);
+      } catch {
+        return null;
+      }
+    },
+    () => null
+  );
+  const [graded, setGraded] = useState<"correct" | "missed" | null>(null);
+  const result = graded ?? (saved === "correct" || saved === "missed" ? saved : null);
   const [isPending, startTransition] = useTransition();
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved === "correct" || saved === "missed") setResult(saved);
-    } catch {}
-  }, [storageKey]);
 
   const grade = (correct: boolean) =>
     startTransition(async () => {
       await recordPracticeResult(correct);
       const value = correct ? "correct" : "missed";
-      setResult(value);
+      setGraded(value);
       try {
         localStorage.setItem(storageKey, value);
       } catch {}

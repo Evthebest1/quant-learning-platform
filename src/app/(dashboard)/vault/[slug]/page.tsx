@@ -30,13 +30,14 @@ export default async function ProjectPage({
   if (!data) notFound();
   const project = data as ProjectRow;
 
-  let { data: cells, error: cellsError } = await supabase
+  const cellsRes = await supabase
     .from("project_notebook_cells")
     .select("id, code, last_output")
     .eq("project_id", project.id)
     .order("order_in_project")
     .order("id");
-  if (cellsError) throw cellsError;
+  if (cellsRes.error) throw cellsRes.error;
+  let cells = cellsRes.data;
   if (!cells?.length) {
     const { data: created, error: insertError } = await supabase
       .from("project_notebook_cells")
