@@ -34,7 +34,7 @@ Notation follows the Pairs Trading lesson: the spread is $s_t = Y_t - \beta X_t 
    - Compare against the 5% Engle-Granger critical value of about -3.34, not the standard Dickey-Fuller -2.86.
    - Check: the seed-42 cointegrated pair gives a t-statistic of about -7.6 (strong rejection of "no cointegration").
 4. **False-positive test.** Over 1,000 pairs of independent random walks (1,000 days each), the share with a t-statistic below -3.34 is close to 5% (roughly 3% to 7%). Using -2.86 instead should give roughly 16%. Report both numbers: this is why the special critical values exist.
-5. `half_life(spread)` returns $h = -\ln 2 / \ln(1 + \hat{b})$.
+5. `half_life(b)` takes the Dickey-Fuller slope $\hat{b}$ from requirement 3 and returns $h = -\ln 2 / \ln(1 + \hat{b})$.
    - Check: for $\phi = 0.9$ the true half-life is $\ln 0.5 / \ln 0.9 \approx 6.6$ days; your estimate on 1,000 days should land roughly between 5 and 8.5 (seed 42 gives about 5.9).
 6. `zscore_positions(spread, window, entry, exit)` computes a rolling z-score using only past and current data, goes short the spread when $z$ is above the entry threshold, long when $z$ is below minus the entry threshold, and flattens when $|z|$ falls below the exit threshold. Defaults: window 60, entry 2.0, exit 0.5.
 7. **Out-of-sample discipline.** $\alpha$ and $\beta$ are estimated on a training window (e.g. the first 60% of the data) and frozen for the test window. The reported Sharpe ratio comes from the test window only.

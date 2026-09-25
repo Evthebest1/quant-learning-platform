@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { saveNotes, setProjectStatus, toggleMilestone } from "@/lib/actions/projects";
 import type { ProjectStatus } from "@/types/db";
 
@@ -24,7 +24,12 @@ export function ProjectControls({
   const [isPending, startTransition] = useTransition();
   const [draft, setDraft] = useState(notes);
   const [saved, setSaved] = useState(notes);
-  const doneCount = milestones.filter((m) => m.done).length;
+  // Server round-trips take a few seconds; show the change immediately.
+  const [shownStatus, setShownStatus] = useOptimistic(status);
+  const [shown, toggleShown] = useOptimistic(milestones, (ms, i: number) =>
+    ms.map((m, j) => (j === i ? { ...m, done: !m.done } : m))
+  );
+  const doneCount = shown.filter((m) => m.done).length;
 
   return (
     <div className="space-y-8">
@@ -34,11 +39,14 @@ export function ProjectControls({
         </label>
         <select
           id="status"
-          value={status}
-          disabled={isPending}
-          onChange={(e) =>
-            startTransition(() => setProjectStatus(slug, e.target.value as ProjectStatus))
-          }
+          value={shownStatus}
+          onChange={(e) => {
+            const next = e.target.value as ProjectStatus;
+            startTransition(async () => {
+              setShownStatus(next);
+              await setProjectStatus(slug, next);
+            });
+          }}
           className="mt-2 block w-full border border-border bg-surface px-3 py-2 text-sm text-foreground"
         >
           {STATUS_OPTIONS.map((o) => (
@@ -54,14 +62,19 @@ export function ProjectControls({
           Milestones · {doneCount}/{milestones.length}
         </h2>
         <ul className="mt-2 space-y-2">
-          {milestones.map((m, i) => (
+          {shown.map((m, i) => (
             <li key={m.label}>
               <label className="flex cursor-pointer items-start gap-2 text-sm">
                 <input
                   type="checkbox"
                   checked={m.done}
-                  disabled={isPending}
-                  onChange={() => startTransition(() => toggleMilestone(slug, i))}
+                  disabled={isPending} // toggles are read-modify-write server-side; serialize them
+                  onChange={() =>
+                    startTransition(async () => {
+                      toggleShown(i);
+                      await toggleMilestone(slug, i);
+                    })
+                  }
                   className="mt-1 accent-[var(--accent)]"
                 />
                 <span className={m.done ? "text-muted line-through" : "text-foreground"}>{m.label}</span>
