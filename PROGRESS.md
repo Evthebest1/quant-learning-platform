@@ -62,7 +62,7 @@ notes, Pyodide 0.29.5 notebook, verified running starter code); /progress
 (stat tiles, per-stage bars, recharts charts).
 
 All content complete and correctness-reviewed: 104 articles, 300 practice
-problems (60/category), 10 projects, 238 lessons. Nothing left in the spec.
+problems (60/category), 10 projects, 238 lessons (ML 1-3 + DL 1-5 reviewed 2026-09-25, clean). Nothing left in the spec.
 Browser-tested on production 2026-09-25: practice grading/streak, notebook
 (numpy/scipy + matplotlib plot), milestones/status/notes, progress charts,
 no horizontal overflow at 390px on all main pages.
