@@ -53,67 +53,32 @@ rotate a key, that's the only kind of thing that needs his input now.
 To deploy a change manually instead of waiting on git-push auto-deploy:
 `vercel --prod --yes` from the project root.
 
-## CURRENT STATE / NEXT STEPS (read this first) — paused 2026-09-24
+## CURRENT STATE / NEXT STEPS (read this first) — 2026-09-25
 
-**Lessons: DONE.** All 238 lessons (Stages 1-7) written, correctness-reviewed,
-committed, and seeded to live Supabase (Evan's "site not updated" was just an
-un-run seed — always `npm run seed` after content changes).
+**All spec phases built and LIVE** (pushed, seeded, verified in a browser):
+238 lessons; /articles (99 articles, tag filters); /practice (daily set of 5,
+one per category, streak/hit rate); /vault (6 projects, status/milestones/
+notes, Pyodide 0.29.5 notebook, verified running starter code); /progress
+(stat tiles, per-stage bars, recharts charts).
 
-**In progress: spec build phases 6-9 (articles, practice, vault, progress).**
-Committed locally as WIP (NOT pushed — pages untested in a browser):
+Content gaps (agents died on the weekly rate limit; everything present
+passes all check scripts):
+- Articles missing: 039 (math-stats), 062-065 (trader-thinking). Format:
+  frontmatter `title`, `topic_tag`; 900-1400 words; ## subheads; ends with
+  "Takeaways" bullets. Seed interleaves dates by number (see seed.ts).
+- Practice: mental_math + probability have 60 each (verified); brainteaser,
+  coding, case_study have 15 each (001-015) — extend each to 060 in the same
+  file/format (`### <cat>-NNN [difficulty]`, `#### Solution`).
+- Projects missing: 07 stat-arb-signal-generator, 08 yield-curve-builder,
+  09 trading-journal-analyzer, 10 volatility-surface-builder (copy
+  01-options-pricer.md structure; starter code must run in Pyodide, no sklearn).
+- Unreviewed for correctness: articles 011-013, 023-026, 036-038, 052,
+  066-078, 079-104 (001-061 reviewed); projects 01-06 briefs (01 starter
+  code verified in browser); practice brainteaser/coding/case_study 001-015.
+- Not browser-tested: matplotlib figure output in the notebook.
 
-Code written (typechecks, not yet run in a browser):
-- `scripts/seed.ts` now also seeds `content/articles/NNN-slug.md` (dates
-  interleaved weekly from 2024-09-30), `content/practice/<category>.md`
-  (table replaced wholesale), `content/projects/NN-slug.md` (upsert that
-  preserves status/notes/milestone ticks).
-- /articles: topic-tag filter chips (`src/lib/articles.ts` has the 8 tags).
-- /practice: 1 problem per category per day (Paris date, fixed-seed
-  permutation), Got it/Missed it -> `practice_log`, streak + hit rate
-  (`src/lib/practice.ts`, `src/lib/actions/practice.ts`,
-  `src/components/practice/PracticeCard.tsx`).
-- /vault + /vault/[slug]: status, milestone checklist, notes, Pyodide 0.29.5
-  notebook (CDN, shared kernel, matplotlib figures saved as data-URL lines,
-  first cell pre-filled from the brief's "## Starter code")
-  (`src/lib/actions/projects.ts`, `src/components/vault/*`).
-- recharts installed; **/progress charts NOT written yet** (plan: cumulative
-  lessons-completed area chart from progress_lessons.completed_at, practice
-  per-day bars last 30 days, per-stage completion CSS bars; single series,
-  accent color, hover tooltip, no legend).
-
-Content status (agents were stopped mid-run; every file present is complete
-but NOT yet through the check scripts or a review pass):
-- Articles: 73/104. Missing numbers: 011-013 (markets), 023-026 (trading),
-  036-039 (math-stats), 052 (career), 062-065 (trader-thinking), 073-078
-  (derivatives), 087-091 (research), 100-104 (ai-ml). Batches of 13, one tag
-  each (001 markets, 014 trading, 027 math-stats, 040 career, 053
-  trader-thinking, 066 derivatives, 079 research, 092 ai-ml). Format:
-  frontmatter `title`, `topic_tag`; body markdown;
-  900-1400 words; ## subheads; ends with "Takeaways" bullets. Look at the
-  existing files in each batch to avoid topic overlap.
-- Practice: mental_math.md (60) and probability.md (60) done + verified.
-  Missing: brainteaser.md, coding.md, case_study.md (60 each, same format:
-  `### <category>-NNN [easy|medium|hard]` then prompt, `#### Solution`,
-  solution; answer first in bold; verify with Python).
-- Projects: 01-06 present (06 unverified; 01-05 written, starter code not
-  yet run). Missing 07 stat-arb-signal-generator, 08 yield-curve-builder,
-  09 trading-journal-analyzer, 10 volatility-surface-builder (format: see
-  01-options-pricer.md frontmatter: title, slug, order, description,
-  tools_tags, milestones; sections Goal/Requirements/Suggested approach/
-  Stretch goals/Tools & libraries/Resources & data/Starter code).
-
-**Resume in this order:**
-1. Dispatch agents for the missing articles / practice files / projects
-   (one per batch), plus a review agent over the existing 73 articles +
-   6 projects (verify numbers, run starter code).
-2. Fixers + `npm run check-math-render` (covers articles/practice/projects),
-   `check-content`, `check-problems`, `npx tsc --noEmit`, `npm run lint`,
-   `npm run build`.
-3. Write /progress charts.
-4. `npm run seed`, `npm run dev`, click through /articles, /practice (grade a
-   problem, check streak), /vault/<slug> (run a notebook cell incl. a plot,
-   tick milestone, save notes), /progress. Then push (auto-deploys) and
-   verify on production.
+Always after content changes: fixers -> `npm run check-math-render`,
+`check-content`, `check-problems` -> `npm run seed` -> commit/push.
 
 ## Content authoring pipeline lessons (important)
 
