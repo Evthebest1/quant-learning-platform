@@ -30,11 +30,11 @@ with $A$ in millions of dollars. Here's what that looks like:
 
 | AUM | Net return | Dollar profit per year |
 |---|---|---|
-| \$1M | about 9.0% | about \$90,000 |
-| \$10M | about 6.8% | about \$684,000 |
-| \$25M | 5.0% | \$1,250,000 |
-| \$44M | about 3.3% | about \$1,480,000 |
-| \$100M | 0% | \$0 |
+| \$1M | about 9.0\% | about \$90,000 |
+| \$10M | about 6.8\% | about \$684,000 |
+| \$25M | 5.0\% | \$1,250,000 |
+| \$44M | about 3.3\% | about \$1,480,000 |
+| \$100M | 0\% | \$0 |
 
 Two things stand out.
 

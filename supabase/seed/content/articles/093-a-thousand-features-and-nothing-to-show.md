@@ -9,9 +9,9 @@ A common first project goes like this. You download price and volume data, then 
 
 Start with a thought experiment you can actually run. Generate 1,000 strategies whose daily returns are pure random noise with zero true mean. Simulate five years of daily data for each. Then compute each strategy's annualized Sharpe ratio and pick the best one.
 
-When you do this, the best of the 1,000 typically shows a Sharpe ratio around 1.4. Across repeated simulations it lands roughly between 1.2 and 1.7. None of these strategies has any edge. The winner is simply the luckiest draw from a large pool.
+When you do this, the best of the 1,000 typically shows a Sharpe ratio around 1.4. Across repeated simulations it usually lands roughly between 1.3 and 1.8. None of these strategies has any edge. The winner is simply the luckiest draw from a large pool.
 
-The same logic applies to features. If you test 1,000 useless features for a statistically significant relationship with returns at the usual 5% threshold, you should expect about 50 of them to pass. In the simulation above, 48 of the random strategies had a t-statistic beyond 1.96. They are false discoveries, and they look exactly like real ones.
+The same logic applies to features. If you test 1,000 useless features for a statistically significant relationship with returns at the usual 5% threshold, you should expect about 50 of them to pass. In one run of the simulation above, 48 of the random strategies had a t-statistic beyond 1.96. They are false discoveries, and they look exactly like real ones.
 
 The number of things you tried is part of the result. A Sharpe of 1.4 from the first idea you tested means something very different from a Sharpe of 1.4 that was the best of 1,000.
 

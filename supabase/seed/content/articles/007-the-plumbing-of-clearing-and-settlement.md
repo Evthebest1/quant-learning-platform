@@ -43,8 +43,8 @@ If a CCP guarantees everyone's trades, it needs protection against members defau
 
 1. **Initial margin**: collateral each member posts upfront, sized to cover losses from closing out its positions in a stressed market over a few days.
 2. **Variation margin**: daily (sometimes intraday) payments that settle gains and losses. If your futures position lost \$5,000 today, you pay \$5,000 of variation margin; the counterparty who gained receives it. Losses cannot accumulate unpaid.
-3. **Default fund**: a pool contributed by all members, used if a defaulting member's margin is not enough.
-4. **CCP's own capital**, and beyond that, further assessments on surviving members.
+3. **Default fund**: a pool contributed by all members, used if a defaulting member's margin is not enough. The defaulter's own contribution is used first.
+4. **CCP's own capital** (its "skin in the game"), typically committed after the defaulter's resources but before the surviving members' default fund contributions are touched; beyond all of that, further assessments on surviving members.
 
 When a member defaults, the CCP uses its margin to close out or auction off its positions, ideally before losses exceed the collateral. The surviving members barely notice. That is the system working.
 

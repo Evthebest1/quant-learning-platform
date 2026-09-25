@@ -57,7 +57,7 @@ So before the meeting, the PM checks the book's exposure to interest rates as a 
 
 ## Step 6: After the decision
 
-The bank holds at 4.00% but signals that cuts are likely later in the year. Short-dated rates barely move (a 60% expected outcome delivered), but the dovish message pulls longer rates down a little. Event vol collapses. Market makers return. The stat-arb book, having hedged its rate factor, barely notices.
+The bank holds at 4.00% but signals that cuts are likely later in the year. Short-dated rates move only modestly (a 60%-likely outcome was delivered, so the meeting contract reprices from 3.90% to about 4.00%, roughly 10 basis points), but the dovish message pulls longer rates down a little. Event vol collapses. Market makers return. The stat-arb book, having hedged its rate factor, barely notices.
 
 The trader who took a big view on a cut lost money. The ones who traded the guidance, the curve shape, or nothing at all mostly did fine.
 

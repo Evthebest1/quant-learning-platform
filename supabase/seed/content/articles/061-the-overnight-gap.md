@@ -7,7 +7,7 @@ A stock closes at \$60. Overnight, the company announces that a major product is
 
 ## Step 1: Why gaps break stop-losses
 
-Consider a trader with a \$1 million account who follows a common rule: never risk more than 1% of the account, \$10,000, on one idea. They buy the stock at \$60 and put a stop-loss at \$57, 5% below. The position size that risks \$10,000 on a 5% drop is
+Consider a trader with a \$1 million account who follows a common rule: never risk more than 1\% of the account, \$10,000, on one idea. They buy the stock at \$60 and put a stop-loss at \$57, 5% below. The position size that risks \$10,000 on a 5% drop is
 
 $$
 \frac{10{,}000}{0.05} = 200{,}000
@@ -15,7 +15,7 @@ $$
 
 so they buy \$200,000 of stock. The plan: if the stock falls to \$57, sell and lose \$10,000.
 
-Then the stock opens at \$54. The stop order triggers at the open, but it becomes a market order and fills around \$54, not \$57. The loss is 10% of \$200,000, or \$20,000: **double the planned risk.** Nothing went wrong with the order; the stop simply cannot protect against a move that skips over it.
+Then the stock opens at \$54. The stop order triggers at the open, but it becomes a market order and fills around \$54, not \$57. The loss is 10\% of \$200,000, or \$20,000: **double the planned risk.** Nothing went wrong with the order; the stop simply cannot protect against a move that skips over it.
 
 The lesson is uncomfortable but important: a stop-loss controls risk only while the market is open and moving continuously. Overnight, over weekends, and around scheduled events, a stop is a guess, not a guarantee.
 

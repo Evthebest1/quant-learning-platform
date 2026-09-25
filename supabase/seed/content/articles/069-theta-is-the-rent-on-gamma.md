@@ -19,17 +19,17 @@ Why must this hold? Because otherwise there would be a free lunch. A delta-hedge
 
 Use a position of three-month at-the-money calls on 1,000 shares of a \$100 stock, priced at 20\% implied volatility. Its gamma is about 40 (the position's delta changes by 40 shares per \$1 move). Converting the theta formula to a per-trading-day figure by dividing the annual number by 252:
 
-$$\Theta_{\text{day}} = -\tfrac{1}{2} \times 40 \times 100^2 \times 0.20^2 / 252 \approx -31.6$$
+$$\Theta_{\text{day}} = -\tfrac{1}{2} \times 40 \times 100^2 \times 0.20^2 / 252 \approx -31.7$$
 
-So you pay about \$31.60 per trading day to hold the position.
+So you pay about \$31.70 per trading day to hold the position.
 
 What do you earn? The gamma P&L for a day in which the stock moves by $\Delta S$ is roughly $\tfrac{1}{2}\Gamma(\Delta S)^2$. Three possible days:
 
 | Daily move | Gamma gain | Minus rent | Net |
 |---|---|---|---|
-| \$0.50 | \$5 | \$31.60 | about -\$27 |
-| \$1.26 | \$31.60 | \$31.60 | about \$0 |
-| \$2.50 | \$125 | \$31.60 | about +\$93 |
+| \$0.50 | \$5 | \$31.70 | about -\$27 |
+| \$1.26 | \$31.70 | \$31.70 | about \$0 |
+| \$2.50 | \$125 | \$31.70 | about +\$93 |
 
 The breakeven move is \$1.26, and it is no coincidence: $100 \times 0.20 / \sqrt{252} \approx 1.26$. That is the one-day standard deviation implied by 20% annual volatility. The option is priced so that, if the stock moves exactly as much as implied volatility says, the rent and the gains cancel.
 

@@ -3,7 +3,7 @@ title: "Splits and Dividends: Mechanical Events, Real Money"
 topic_tag: "trader-thinking"
 ---
 
-Two announcements from two different companies land on the same week. One company declares a 4-for-1 stock split. The other declares a special dividend of \$1.00 per share. Neither changes what the business is worth. A split just cuts the pie into more slices; a dividend moves cash from the company's pocket to shareholders' pockets. And yet both create real work, real risk and sometimes real money for trading desks. The reason is that markets are full of contracts, positions and systems that depend on the exact number of shares and the exact cash flows.
+Two announcements from two different companies land on the same week. One company declares a 4-for-1 stock split. The other declares a regular quarterly dividend of \$1.00 per share. Neither changes what the business is worth. A split just cuts the pie into more slices; a dividend moves cash from the company's pocket to shareholders' pockets. And yet both create real work, real risk and sometimes real money for trading desks. The reason is that markets are full of contracts, positions and systems that depend on the exact number of shares and the exact cash flows.
 
 ## Step 1: The split, in theory
 
@@ -23,7 +23,7 @@ A stat-arb PM treats this with caution. Any split effect is small, varies across
 
 ## Step 3: The dividend, in theory
 
-The second company trades at \$50 and will pay a \$1.00 special dividend. Shareholders who own the stock before the **ex-dividend date** receive the dividend. On the ex-date, the stock opens roughly \$1.00 lower, around \$49, because new buyers no longer get the cash.
+The second company trades at \$50 and will pay a \$1.00 regular dividend. Shareholders who own the stock before the **ex-dividend date** receive the dividend. On the ex-date, the stock opens roughly \$1.00 lower, around \$49, because new buyers no longer get the cash.
 
 So a naive "buy the day before, collect the dividend" trade earns \$1.00 of dividend and loses about \$1.00 of price. After taxes (dividends are often taxed differently from capital gains) and trading costs, it is usually a loss. This is the first lesson: **a predictable cash flow is already in the price.**
 
@@ -36,7 +36,7 @@ Consider an American-style call with a \$40 strike, deep in the money with the s
 - **Keep the call.** Tomorrow the stock drops about \$1.00, so the call loses roughly \$1.00 of intrinsic value.
 - **Exercise now.** Pay \$40, receive a share worth \$50, and own it in time to collect the \$1.00 dividend. The holder gives up the \$0.15 of time value.
 
-Giving up \$0.15 to capture \$1.00 is clearly better. The rule of thumb: **exercise an in-the-money call early just before the ex-date when the dividend is larger than the call's remaining time value.** (The precise condition also involves interest rates and the value of the matching put, which the No-Arbitrage and Pricing Logic module derives. The rule of thumb gets you most of the way.)
+Giving up \$0.15 to capture \$1.00 is clearly better. The rule of thumb: **exercise an in-the-money call early just before the ex-date when the dividend is larger than the call's remaining time value.** (The precise condition also involves interest rates and the value of the matching put, which the No-Arbitrage and Pricing Logic module derives. The rule of thumb gets you most of the way. It applies to ordinary dividends: for large special dividends, exchanges typically adjust listed options by cutting the strike, so holders are protected and the early-exercise decision largely disappears.)
 
 Now the market maker's angle. Some option holders, especially less-attentive ones, fail to exercise when they should. A market maker who is short those calls and is not assigned keeps the benefit: their short call drops \$1.00 while they collect the dividend on their hedge shares. Across many accounts, a predictable fraction of holders forget. Desks that trade around dividend dates model this assignment behavior carefully. It is a small, mechanical, repeatable edge that comes from knowing contract mechanics better than the counterparty.
 

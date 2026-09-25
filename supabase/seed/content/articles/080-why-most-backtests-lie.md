@@ -55,7 +55,7 @@ Defences, which the Backtesting & Strategy Evaluation module develops in more de
 
 Three more deserve a mention:
 
-- **Unrealistic costs.** Assuming zero spread, zero market impact, or trading at the mid-price. A strategy with 200% annual turnover and 10 basis points of cost per trade loses 2% a year to costs alone.
+- **Unrealistic costs.** Assuming zero spread, zero market impact, or trading at the mid-price. A strategy with 2,000% annual turnover (the whole book traded about every two and a half weeks) and 10 basis points of cost per unit traded loses 2% a year to costs alone.
 - **Ignoring constraints.** Shorting stocks that could not be borrowed, or trading size that exceeded the daily volume.
 - **Wrong timestamps across sources.** Mixing data from different time zones or vendors so that a "9:30" price in one source is really the 9:35 price.
 

@@ -61,7 +61,7 @@ For backtests and live strategies:
 
 - Shorting means borrowing shares, selling them, posting collateral, and later buying them back to return.
 - Borrow fees are tiny for most liquid stocks but can be very large for crowded shorts, eating much of the profit.
-- A short at \$40 falling to \$34 over three months earns \$6,000 gross on 1,000 shares; a 30% borrow fee would cost \$3,000 of it.
+- A short at \$40 falling to \$34 over three months earns \$6,000 gross on 1,000 shares; a 30\% borrow fee would cost \$3,000 of it.
 - Short losses are theoretically unlimited, and losing shorts grow as a share of the portfolio.
 - Loans can be recalled; high short interest, days to cover, and utilization signal squeeze risk.
 - Always model borrow availability, fees, and dividends in any backtest that shorts.

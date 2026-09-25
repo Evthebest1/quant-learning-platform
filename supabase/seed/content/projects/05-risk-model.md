@@ -30,11 +30,11 @@ Notation follows the VaR and ES lessons: $V$ is today's portfolio value, the los
 Reference portfolio for the parametric checks: \$1,000,000 with a daily return volatility of 1.5% and zero mean.
 
 1. `parametric_var_es(V, sigma, alpha)` implements the normal model: $\text{VaR}_\alpha = z_\alpha\, \sigma V$ and $\text{ES}_\alpha = \sigma V\, \varphi(z_\alpha) / (1 - \alpha)$.
-   - Check: 99% one-day VaR is about \$34,895 and 99% ES is about \$39,978.
+   - Check: 99% one-day VaR is about \$34,895 and 99\% ES is about \$39,978.
    - Check: 97.5% ES is about \$35,067, very close to the 99% VaR. This is why regulators could swap 99% VaR for 97.5% ES without a large jump in the headline number.
    - Check: square-root-of-time scaling gives a 10-day 99% VaR of about \$110,348. State in a comment which assumptions this scaling relies on.
 2. `historical_var_es(losses, alpha)` uses the empirical quantile of the loss sample and the mean of losses at or beyond it.
-3. **Fat-tail check.** Simulate 200,000 daily returns from a Student-t distribution with 4 degrees of freedom, rescaled to the same 1.5% daily volatility. Exact values for that distribution are 99% VaR about \$39,700 and 99% ES about \$55,400; your historical estimates must land within a few percent of these. Report how much the normal model understates each (roughly 12% for VaR but about 28% for ES): tails hurt ES far more than VaR.
+3. **Fat-tail check.** Simulate 200,000 daily returns from a Student-t distribution with 4 degrees of freedom, rescaled to the same 1.5% daily volatility. Exact values for that distribution are 99% VaR about \$39,700 and 99\% ES about \$55,400; your historical estimates must land within a few percent of these. Report how much the normal model understates each (roughly 12% for VaR but about 28% for ES): tails hurt ES far more than VaR.
 4. `monte_carlo_var_es(...)` fits a distribution (normal and Student-t) to a return history, simulates at least 100,000 outcomes, and returns VaR and ES. The Student-t fit should land much closer to the historical ES than the normal fit on the fat-tailed data.
 5. `kupiec_test(breaches, n, alpha)` returns the likelihood-ratio statistic and p-value (chi-squared with 1 degree of freedom) for the observed breach count.
    - Check: over 250 days at 99%, the expected number of breaches is 2.5. The probability of 6 or more breaches under a correct model is about 4.1%, so 6 breaches is borderline evidence the model is too optimistic.
