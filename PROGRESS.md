@@ -64,8 +64,10 @@ notes, Pyodide 0.29.5 notebook, verified running starter code); /progress
 All content complete: 104 articles, 300 practice problems (60/category),
 10 projects. Optional follow-ups: correctness review of articles 011-013,
 023-026, 036-039, 052, 062-104, project briefs, and practice brainteaser/
-coding/case_study 016-060 (authors self-verified with Python); browser-test
-matplotlib output in the notebook.
+coding/case_study 016-060 (authors self-verified with Python).
+Browser-tested on production 2026-09-25: practice grading/streak, notebook
+(numpy/scipy + matplotlib plot), milestones/status/notes, progress charts,
+no horizontal overflow at 390px on all main pages.
 
 Always after content changes: fixers -> `npm run check-math-render`,
 `check-content`, `check-problems` -> `npm run seed` -> commit/push.
