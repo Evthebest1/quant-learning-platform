@@ -56,26 +56,16 @@ To deploy a change manually instead of waiting on git-push auto-deploy:
 ## CURRENT STATE / NEXT STEPS (read this first) — 2026-09-25
 
 **All spec phases built and LIVE** (pushed, seeded, verified in a browser):
-238 lessons; /articles (99 articles, tag filters); /practice (daily set of 5,
-one per category, streak/hit rate); /vault (6 projects, status/milestones/
+238 lessons; /articles (104 articles, tag filters); /practice (daily set of 5,
+one per category, streak/hit rate); /vault (10 projects, status/milestones/
 notes, Pyodide 0.29.5 notebook, verified running starter code); /progress
 (stat tiles, per-stage bars, recharts charts).
 
-Content gaps (agents died on the weekly rate limit; everything present
-passes all check scripts):
-- Articles missing: 039 (math-stats), 062-065 (trader-thinking). Format:
-  frontmatter `title`, `topic_tag`; 900-1400 words; ## subheads; ends with
-  "Takeaways" bullets. Seed interleaves dates by number (see seed.ts).
-- Practice: mental_math + probability have 60 each (verified); brainteaser,
-  coding, case_study have 15 each (001-015) — extend each to 060 in the same
-  file/format (`### <cat>-NNN [difficulty]`, `#### Solution`).
-- Projects missing: 07 stat-arb-signal-generator, 08 yield-curve-builder,
-  09 trading-journal-analyzer, 10 volatility-surface-builder (copy
-  01-options-pricer.md structure; starter code must run in Pyodide, no sklearn).
-- Unreviewed for correctness: articles 011-013, 023-026, 036-038, 052,
-  066-078, 079-104 (001-061 reviewed); projects 01-06 briefs (01 starter
-  code verified in browser); practice brainteaser/coding/case_study 001-015.
-- Not browser-tested: matplotlib figure output in the notebook.
+All content complete: 104 articles, 300 practice problems (60/category),
+10 projects. Optional follow-ups: correctness review of articles 011-013,
+023-026, 036-039, 052, 062-104, project briefs, and practice brainteaser/
+coding/case_study 016-060 (authors self-verified with Python); browser-test
+matplotlib output in the notebook.
 
 Always after content changes: fixers -> `npm run check-math-render`,
 `check-content`, `check-problems` -> `npm run seed` -> commit/push.
