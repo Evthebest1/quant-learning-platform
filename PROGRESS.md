@@ -61,10 +61,8 @@ one per category, streak/hit rate); /vault (10 projects, status/milestones/
 notes, Pyodide 0.29.5 notebook, verified running starter code); /progress
 (stat tiles, per-stage bars, recharts charts).
 
-All content complete: 104 articles, 300 practice problems (60/category),
-10 projects. Optional follow-ups: correctness review of articles 011-013,
-023-026, 036-039, 052, 062-104, project briefs, and practice brainteaser/
-coding/case_study 016-060 (authors self-verified with Python).
+All content complete and correctness-reviewed: 104 articles, 300 practice
+problems (60/category), 10 projects, 238 lessons. Nothing left in the spec.
 Browser-tested on production 2026-09-25: practice grading/streak, notebook
 (numpy/scipy + matplotlib plot), milestones/status/notes, progress charts,
 no horizontal overflow at 390px on all main pages.

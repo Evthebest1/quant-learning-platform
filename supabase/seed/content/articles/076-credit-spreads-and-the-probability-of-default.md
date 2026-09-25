@@ -66,7 +66,7 @@ A lower recovery means each default hurts more, so fewer defaults are needed to 
 
 Here is where it gets interesting. Take a highly rated company whose bonds trade at 150 basis points. The triangle with 40% recovery implies a default intensity of about 2.5% per year. But historically, companies with that kind of rating have defaulted at a rate closer to a tenth of a percent per year in normal times.
 
-The market is pricing something like 20 times more default than actually happens. Is everyone in the credit market irrational? No. The implied probability is a **risk-neutral** probability. It is the probability that makes the price fair *if investors did not care about risk*. Real investors do care, so the spread contains extra compensation for:
+The market is pricing something like 25 times more default than actually happens. Is everyone in the credit market irrational? No. The implied probability is a **risk-neutral** probability. It is the probability that makes the price fair *if investors did not care about risk*. Real investors do care, so the spread contains extra compensation for:
 
 - **Default risk premium.** Defaults cluster in recessions, exactly when investors are also losing money elsewhere. A loss that arrives in the worst possible state of the world is worth more than its expected value to avoid.
 - **Liquidity premium.** Corporate bonds trade much less than government bonds. Selling a large position quickly, especially in a crisis, can mean a steep discount. Investors want paying for that.
