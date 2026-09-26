@@ -19,6 +19,8 @@ Think of a pipeline as four stages, each with one job:
 
 The separation matters because each stage fails differently. Ingestion fails when a vendor is late or an API changes. Validation catches bad content. Storage fails on disk or schema problems. Serving fails when users ask for something that does not exist. When stages are separate, a failure in one is visible and fixable without guessing where it came from.
 
+![Pipeline stages ingest, validate, store, serve, with hard failures quarantined and soft failures alerting a human](/diagrams/stage-5/financial-data-engineering/07-pipeline-stages.svg)
+
 ### Step 2: Idempotency — rerunning must be safe
 
 A process is **idempotent** if running it twice has the same effect as running it once. For a data pipeline, this means: if the job for 2024-03-01 runs again (because it crashed halfway, or the vendor re-sent corrected data), the store ends up with exactly one correct copy of 2024-03-01, not two copies and not a half-written mess.

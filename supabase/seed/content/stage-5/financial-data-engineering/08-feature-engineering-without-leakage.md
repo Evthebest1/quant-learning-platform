@@ -19,6 +19,8 @@ A feature is legal only if every input's availability time is at or before the d
 
 Most leakage bugs are violations of this rule that nobody wrote down. Writing the two timestamps for each column is the cheapest defence there is.
 
+![Timeline: a 5-day momentum feature ending at the close of t, a valid target r(t+1) after it, and a leaky target r(t)](/diagrams/stage-5/financial-data-engineering/08-feature-target-timeline.svg)
+
 ### Step 2: Returns — the basic building block
 
 The **simple return** from day $t-1$ to day $t$ is $r_t = P_t/P_{t-1} - 1$, and the **log return** is $\ln(P_t/P_{t-1})$. Log returns add over time; simple returns aggregate across assets in a portfolio. Always compute them from adjusted prices or total returns (Lesson 3), and always **per security** — in a long-format table, a plain `pct_change()` without grouping would compute a "return" between the last row of one stock and the first row of the next.
@@ -56,6 +58,8 @@ Two alignment mistakes cover most leakage cases:
 2. **Using features that are not yet available**: for example, using the close of day $t$ to trade at the open of day $t$, or an earnings number on its period-end date. The fix is to shift the *feature* forward — `shift(1)` within each stock — until its availability time is at or before the decision time.
 
 A second concern for multi-day targets: if each row's target is the next 5-day return, consecutive rows' targets overlap by 4 days. The overlap makes observations dependent, so naive standard errors are too small, and a random train/test split puts almost-identical targets on both sides. Use time-ordered splits with a **gap** (sometimes called purging or an embargo) of at least the target horizon between training and test periods.
+
+![Random 80/20 split interleaves test days among training days; a time-ordered split with a 10-day gap does not](/diagrams/stage-5/financial-data-engineering/08-train-test-gap.svg)
 
 ### Step 6: A leakage checklist
 

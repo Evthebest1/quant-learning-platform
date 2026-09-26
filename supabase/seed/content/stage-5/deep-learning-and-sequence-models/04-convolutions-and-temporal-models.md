@@ -39,6 +39,8 @@ A kernel can look at past and future values ($x_{t+1}$ is just another position)
 
 This is a common real-world leak. Many libraries' default "same" padding centres the kernel, so a size-3 filter at time $t$ reads $x_{t-1}, x_t, x_{t+1}$. The backtest looks spectacular and the live model doesn't work. Always pad on the left by $(k - 1)$ times the dilation (Step 5), and test causality directly: change a future input and confirm no past output moves.
 
+![Causal convolution reads days 1 to 3 for the day-3 output; centred same padding also reads day 4, tomorrow](/diagrams/stage-5/deep-learning-and-sequence-models/04-causal-vs-same-padding.svg)
+
 ### Step 4: Stacking layers and the receptive field
 
 The **receptive field** of an output is the set of input time steps that can affect it. One layer of kernel size $k$ has receptive field $k$. Stack a second layer on top: each of its outputs reads $k$ outputs of the first layer, each of which reads $k$ inputs, overlapping, so the receptive field grows to $2k - 1$. With $L$ stacked layers:
@@ -54,6 +56,8 @@ A **dilated** convolution skips inputs: with dilation $d$, the kernel reads $x_t
 $$\text{RF} = 1 + (k - 1)\sum_{\ell=1}^{L} d_\ell$$
 
 With $k = 2$ and dilations $1, 2, 4, 8$: $\text{RF} = 1 + (1 + 2 + 4 + 8) = 16$. With dilations up to 128 (8 layers), $\text{RF} = 1 + 255 = 256$, a full trading year, using only 8 layers with a handful of parameters each. Every input day is still covered exactly once along some path, so nothing is skipped.
+
+![Four stacked kernel-2 layers: without dilation the output sees 5 days, with dilations 1, 2, 4, 8 it sees 16](/diagrams/stage-5/deep-learning-and-sequence-models/04-dilated-receptive-field.svg)
 
 ### Step 6: Temporal convolutional networks in practice
 

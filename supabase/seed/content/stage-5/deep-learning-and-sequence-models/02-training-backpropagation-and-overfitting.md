@@ -49,6 +49,8 @@ A gradient step with $\eta = 0.05$ gives $w_1 = 0.32$, $b_1 = -0.09$, $w_2 = 1.4
 
 The general pattern: each weight's gradient is (error signal arriving at its layer) $\times$ (the input that weight multiplied). In matrix form for a layer $Z = XW$, it's $\partial L/\partial W = X^\top (\partial L/\partial Z)$. A backward pass costs roughly twice a forward pass, whatever the number of weights, which is why networks with billions of parameters are trainable at all.
 
+![Chain of computations from z to the loss: values flow forward, gradients flow backward through each step](/diagrams/stage-5/deep-learning-and-sequence-models/02-backprop-chain.svg)
+
 ### Step 4: Stochastic gradient descent and Adam
 
 Computing the gradient on the full dataset every step is slow. **Stochastic gradient descent** (SGD) estimates it from a random **mini-batch** (say 64 observations) each step. The estimate is noisy but cheap, and one pass through all the data is called an **epoch**.
@@ -176,6 +178,8 @@ predict-zero test MSE 0.995
 ```
 
 Read it top to bottom. Training error goes to essentially zero: with 64 hidden neurons (769 parameters) and 200 rows, the network memorises every noise draw. Test error is best early (around step 25, at 1.128) and then more than doubles. Even at its best, the network loses to ordinary linear regression (1.023), and both lose to the "model" that always predicts zero (0.995), because with so little data the estimated signal is swamped by estimation noise. This is the everyday reality of return prediction: the naive baseline is hard to beat, and training loss tells you nothing.
+
+![Training error falling to zero while test error bottoms out at step 9 and then climbs above the predict-zero baseline](/diagrams/stage-5/deep-learning-and-sequence-models/02-overfitting-train-vs-test.svg)
 
 ### Example 3: Dropout on one hidden vector
 

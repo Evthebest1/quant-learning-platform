@@ -55,6 +55,8 @@ Columnar storage wins for analytics for two reasons:
 
 **Parquet** is the standard open columnar file format. It stores the schema with the data, so types — datetimes, integers, floats, strings — survive a round trip exactly. Files are split into chunks called row groups, each with per-column min/max statistics, so a reader can skip whole chunks whose date range cannot match a filter. In pandas the calls are `df.to_parquet("prices.parquet")` and `pd.read_parquet("prices.parquet", columns=["date", "close"])`, which require an engine such as `pyarrow` to be installed. Other formats you will meet: HDF5, Feather/Arrow, and specialised time-series databases, which many banks and funds use for tick data.
 
+![Reading one column: a row-oriented CSV scans all 15 cells, columnar Parquet reads only the 3 close cells](/diagrams/stage-5/financial-data-engineering/06-row-vs-columnar.svg)
+
 ### Step 4: Partitioning
 
 Even Parquet slows down if everything lives in one giant file. **Partitioning** splits a dataset into directories by a key, typically date:

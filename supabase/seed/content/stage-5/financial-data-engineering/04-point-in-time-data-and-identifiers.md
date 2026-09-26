@@ -18,6 +18,8 @@ A **ticker** is the short symbol a stock trades under on an exchange. It feels l
 
 If you build a universe from "today's tickers" and look them up in history, you also get **survivorship bias**: you only see companies that exist today, and all the ones that went bankrupt or were acquired vanish from your backtest. Returns look better than they really were.
 
+![Timeline of ticker FBX: first on permanent ID 1001 until it becomes MTX, later reassigned to a new company 1002](/diagrams/stage-5/financial-data-engineering/04-ticker-reuse.svg)
+
 ### Step 2: Identifier systems
 
 Because tickers are unstable, the industry uses several layers of identifiers:
@@ -50,6 +52,8 @@ A strategy on 15 April cannot know Q1 earnings if they are released on 2 May. Bu
 **Revisions** add a third date. Companies restate figures; economic data such as GDP is revised repeatedly. A PIT database keeps every **vintage**: the value as first reported, and each revision with its own knowledge date. A non-PIT database overwrites old values with the latest ones, so the backtest sees corrected numbers that were not available at the time.
 
 When the exact report date is unknown, a conservative fallback is a fixed **reporting lag**: assume quarterly numbers are usable only, say, 90 days after period end. Crude, but it errs on the safe side.
+
+![Price dates between the Q1 period end on 31 March and the report on 2 May: joining on period end leaks EPS before it was known](/diagrams/stage-5/financial-data-engineering/04-period-end-vs-report-date.svg)
 
 ### Step 5: As-of joins
 

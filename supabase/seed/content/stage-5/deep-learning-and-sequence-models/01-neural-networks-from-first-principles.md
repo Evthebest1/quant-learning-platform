@@ -39,6 +39,8 @@ Three activations cover almost everything you will meet:
 
 Why must the activation be nonlinear? Stack two linear layers without one: $W_2(W_1 x + b_1) + b_2 = (W_2 W_1)x + (W_2 b_1 + b_2)$. That is again a single linear function, so depth would buy you nothing. The bend in $g$ is what lets many neurons combine into curved, piecewise shapes. With ReLU, a network is literally a piecewise-linear function whose "kinks" are placed where training decides.
 
+![ReLU, sigmoid and tanh plotted against the pre-activation: ReLU unbounded above, sigmoid between 0 and 1, tanh between âˆ’1 and 1](/diagrams/stage-5/deep-learning-and-sequence-models/01-activation-functions.svg)
+
 ### Step 4: A layer is many neurons side by side
 
 A **layer** is a set of neurons that all read the same input vector. If a layer has $m$ neurons each reading $n$ inputs, stack their weight vectors as the rows of an $m \times n$ matrix $W$ and their biases into a vector $b$ of length $m$. The whole layer is one line:
@@ -66,6 +68,8 @@ Output layer, with weights $w_2 = (0.7, -0.5)$ and bias $b_2 = 0.05$:
 $$z_{\text{out}} = 0.7(0) - 0.5(0.6) + 0.05 = -0.25, \qquad p = \sigma(-0.25) = \frac{1}{1 + e^{0.25}} \approx 0.4378$$
 
 The network says 43.8% chance of an up day. Notice what happened inside: neuron 1 was switched off for this input, so the output depended only on neuron 2. For a different input, neuron 1 might switch on and neuron 2 off. That on/off pattern changing across the input space is exactly how the network produces a nonlinear function.
+
+![Small network: two inputs, two ReLU hidden units (one switched off), and a sigmoid output of 0.438, with every weight labelled](/diagrams/stage-5/deep-learning-and-sequence-models/01-forward-pass-network.svg)
 
 ### Step 6: What the output layer should be
 

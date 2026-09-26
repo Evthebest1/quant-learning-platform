@@ -55,6 +55,8 @@ So the gap must exceed the sum of the two fees. Now the frictions, which are whe
 
 Persistent gaps between venues usually signal that one of these frictions is severe: withdrawals are paused, capital controls block the flow, or the market doubts one venue's solvency.
 
+![Pre-positioned inventory: buy BTC on exchange A and sell it on exchange B at the same moment, rebalance coins later](/diagrams/stage-5/crypto-defi-and-new-market-structures/02-prepositioned-arbitrage.svg)
+
 ### Step 5: Triangular arbitrage inside one venue
 
 A single exchange lists BTC/USDT, ETH/USDT and ETH/BTC. These three prices must be consistent: the ETH/BTC price should equal the ETH/USDT price divided by the BTC/USDT price. If it doesn't, you can cycle through all three pairs and end with more than you started. This is the currency cross-rate logic from Stage 2 No-Arbitrage and Pricing Logic, applied to a crypto venue. With three taker fees the gap must exceed roughly 0.3%, so in practice these gaps are small and competed away by fast market makers within milliseconds.
@@ -92,6 +94,8 @@ Quotes on one venue: BTC/USDT 30,000, ETH/USDT 2,000, ETH/BTC 0.0660. The implie
 - 15.1515 ETH sells for $15.1515 \times 2000 \approx 30303.03$ USDT.
 
 Before fees: +303.03, or about 1.01%. With a 0.1% fee on each of the three legs, final USDT is $30303.03 \times 0.999^3 \approx 30212.21$, a profit of about 212.21. A gap this large would not survive in a liquid market; it is exaggerated to make the arithmetic visible.
+
+![Triangle USDT to BTC to ETH to USDT: 30,000 becomes 30,303, +1.01% before fees and +0.71% after three 0.1% fees](/diagrams/stage-5/crypto-defi-and-new-market-structures/02-triangular-arbitrage.svg)
 
 ### Example 3: Annualizing volatility correctly
 

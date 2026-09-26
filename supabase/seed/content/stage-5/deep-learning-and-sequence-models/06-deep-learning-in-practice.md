@@ -39,6 +39,8 @@ The cure is simple:
 - Always report the persistence forecast's score next to the model's.
 - Measure what a trader would use: correlation of the forecast with the *realised return*, and P&L after costs.
 
+![Forecast vs actual price: RÂ² of 0.993 overall, but zooming in shows the forecast is just yesterday's price shifted one day](/diagrams/stage-5/deep-learning-and-sequence-models/06-persistence-trap.svg)
+
 ### Step 3: Where deep learning really does beat simpler models
 
 Deep models win when three things line up: **lots of data**, **real non-linear structure**, and a **raw input that is hard to summarise by hand**. In finance that is true in a few places:
@@ -64,6 +66,8 @@ Two lessons follow. First, diminishing returns: going from 10 to 100 models only
 
 A side benefit: the spread between seeds is a free diagnostic. If ten seeds give ten very different backtests, the "signal" is mostly training noise.
 
+![Error variance of an average of M models falling toward a floor set by their correlation, 0.3 or 0.1](/diagrams/stage-5/deep-learning-and-sequence-models/06-ensemble-variance.svg)
+
 ### Step 5: The failure-mode checklist
 
 Before believing any deep-learning trading result, run through these. Each one alone can manufacture a great backtest from pure noise.
@@ -78,6 +82,8 @@ Before believing any deep-learning trading result, run through these. Each one a
 ### Step 6: A sensible workflow
 
 Put together, a disciplined deep-learning project looks like this: define the target as a return at the horizon you will trade; build the baseline ladder first; split by time with a gap; start with the smallest network that could work; train several seeds and average them; compare against trees and linear models on identical data; count every configuration you tried; and judge the survivor on P&L after costs over a period you never touched while developing. If the network beats the baselines by a margin that survives all of that, it has earned its complexity.
+
+![Shuffled split puts a test day among overlapping training labels; a chronological split with a gap has no overlap](/diagrams/stage-5/deep-learning-and-sequence-models/06-shuffled-vs-chronological-split.svg)
 
 ## Examples
 

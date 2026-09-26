@@ -19,6 +19,8 @@ Two facts follow:
 
 Compare with Stage 2 Market Microstructure: there, latency (being faster) determined who traded first. Here, bidding determines it, and the order within a block is decided all at once.
 
+![Pipeline from user transaction through the public mempool, searchers, builders and the validator who picks the best block](/diagrams/stage-5/crypto-defi-and-new-market-structures/07-mev-supply-chain.svg)
+
 ### Step 2: The three main kinds of MEV
 
 - **Arbitrage.** A large swap moves an AMM pool's price away from other venues (Lesson 4, Step 5). A searcher places a trade right after it to bring the price back, capturing the gap. This is useful to the market: it keeps prices aligned.
@@ -42,6 +44,8 @@ The attacker inserts three transactions in the order: attacker buys, victim buys
 The attacker's profit is the X they get back minus $a$, minus fees paid twice, minus gas and the tip. The victim's loss is the extra price they paid. The key constraint is the victim's slippage tolerance: if $\text{out}_1$ falls below the victim's minimum, the victim's transaction **reverts** (fails) and the attacker is left with two trades that simply cost fees. So the attacker chooses $a$ as large as possible while keeping $\text{out}_1$ just above the victim's minimum. A **wide slippage tolerance is an invitation**: it tells attackers exactly how much they can take.
 
 Intuition first, before the code: the victim's own trade is what moves the price in the attacker's favour. The attacker is effectively buying just before a known buy order and selling just after it, the classic front-running pattern, made possible and risk-free by seeing the order in advance and controlling the ordering.
+
+![Pool price bars: 2,000 at start, raised by the attacker's buy, raised further by the victim, then lowered by the attacker's sell](/diagrams/stage-5/crypto-defi-and-new-market-structures/07-sandwich-prices.svg)
 
 ### Step 4: Defenses
 
@@ -145,6 +149,8 @@ largest allowed front-run: 25,000 USDC
 ```
 
 The optimum sits right at the constraint (to the resolution of the 1,000 grid): the attacker pushes the victim exactly to their limit. Tightening tolerance from "anything goes" to 1% cut the extractable profit from about 6,400 to about 850, and after gas and a competitive tip, possibly to nothing. On a 100,000 trade, 1% is still up to 1,000 of potential loss, which is why large traders avoid the public mempool entirely.
+
+![Attacker profit vs front-run size: rising without limit, but a 1% slippage tolerance caps it at a 25k front-run earning 859](/diagrams/stage-5/crypto-defi-and-new-market-structures/07-front-run-size.svg)
 
 ### Example 3: Sizing a DEX-CEX arbitrage
 

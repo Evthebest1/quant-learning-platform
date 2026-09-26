@@ -22,6 +22,8 @@ So a time-bar return series is a mixture: some bars have large variance (many tr
 
 That matters for a quant because many tools — the normal VaR from Portfolio Theory and Risk, t-statistics, ordinary least squares — are best behaved when returns are close to normal and identically distributed. Some of the fat tails in time-bar data are real, but part of them is an artefact of sampling on the wrong clock.
 
+![Trades per 5-minute bar across the day: about 9 times more at the open and close than at midday](/diagrams/stage-5/financial-data-engineering/02-trades-per-time-bar.svg)
+
 ### Step 3: Tick bars — sample by number of trades
 
 A **tick bar** closes after a fixed number of trades, say every 240 trades. Now each bar contains the same number of price-moving events, so by the argument in Step 2 each bar's return has about the same variance. Busy periods produce many bars; quiet periods produce few.
@@ -122,6 +124,8 @@ trades per 5-min bar: first 957  middle 104  last 911
 A stock trades 3 million shares a day at an average price of 40. Daily notional is $3{,}000{,}000 \times 40 = 1.2 \times 10^8$. For about 60 dollar bars a day, set the threshold $V = 1.2 \times 10^8 / 60 = 2 \times 10^6$, i.e. 2 million in notional per bar.
 
 Five years later the stock trades at 80 with 1.5 million shares a day. Notional is unchanged at $1.2 \times 10^8$, so the same dollar threshold still gives about 60 bars a day. A volume bar of 50,000 shares (60 bars at the original volume) would now give only 30 bars a day — the sampling rate halved purely because the price doubled.
+
+![Cumulative notional of five trades stacked against multiples of 2 million, each crossing starting a new dollar bar](/diagrams/stage-5/financial-data-engineering/02-dollar-bar-ids.svg)
 
 ### Example 3: Assigning bar ids to a short tape
 

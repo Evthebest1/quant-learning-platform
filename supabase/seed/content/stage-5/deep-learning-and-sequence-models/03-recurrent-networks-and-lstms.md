@@ -30,6 +30,8 @@ Each state blends the new return with a half-weighted echo of the past. A predic
 
 The key design choice: $W_h$, $W_x$, $b$ are the **same at every time step**. This **weight sharing** means a pattern learned on Monday's data applies on Friday's, and the network can read sequences of any length.
 
+![RNN unrolled over three steps with the same weights, hidden state 0.100, âˆ’0.149, 0.222](/diagrams/stage-5/deep-learning-and-sequence-models/03-rnn-unrolled.svg)
+
 ### Step 3: Unrolling and backpropagation through time
 
 To train an RNN, write out the recurrence for a sequence of length $T$ as one long feed-forward network with $T$ copies of the same layer: this is called **unrolling**. Backpropagation (Lesson 2) then works as usual, and because the copies share weights, each weight's gradient is the sum of its gradients from every time step. This is **backpropagation through time** (BPTT).
@@ -48,6 +50,8 @@ If the factors are above 1 (large $w_h$ with an unsaturated state, or a linear r
 
 For finance this matters: the effects you'd hope a sequence model could catch, such as volatility clustering that persists for weeks or a macro regime lasting months, are exactly the long-range ones a plain RNN can't learn.
 
+![Gradient size vs steps back in time on a log scale: decaying geometrically for recurrent weights 0.5, 1.0 and 2.0](/diagrams/stage-5/deep-learning-and-sequence-models/03-vanishing-gradient.svg)
+
 ### Step 5: The LSTM — a memory with gates
 
 The **long short-term memory** network (LSTM) adds a second state, the **cell state** $c_t$, designed to carry information across many steps with minimal decay. Three **gates**, each a sigmoid output between 0 and 1, control it:
@@ -63,6 +67,8 @@ $$c_t = f_t \, c_{t-1} + i_t \, g_t, \qquad h_t = o_t \tanh(c_t)$$
 The crucial feature is that the cell update is *additive*, with the forget gate as a multiplier. The gradient flowing back along the cell is $\partial c_t / \partial c_{t-1} = f_t$ (plus smaller indirect terms). If the network learns to set $f_t \approx 1$ when memory should be kept, the gradient passes through many steps nearly undiminished. The LSTM chooses, from data, when to remember and when to reset.
 
 Intuition in market terms: a volatility-forecasting LSTM might learn to keep a slowly decaying "stress level" in its cell state, write to it on large-move days (input gate open), and wipe it after a regime change (forget gate near zero). That's a learned, nonlinear cousin of the GARCH variance recursion from Time Series Analysis, $\sigma_t^2 = \omega + \alpha r_{t-1}^2 + \beta \sigma_{t-1}^2$, where $\beta$ plays the role of a fixed forget gate.
+
+![LSTM cell: the cell state runs along the top, updated additively through forget and input gates, with an output gate on the hidden state](/diagrams/stage-5/deep-learning-and-sequence-models/03-lstm-cell.svg)
 
 ### Step 6: Variants and how desks use them
 

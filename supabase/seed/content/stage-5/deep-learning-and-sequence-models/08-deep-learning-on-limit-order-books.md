@@ -48,6 +48,8 @@ It sits above the mid of 100.005, closer to the ask, because buying pressure dom
 
 These are the order-flow ideas met in Market Making Mechanics (Toxic Flow and Order-Flow Analysis). A deep model is only worth deploying if it beats a logistic regression on features like these (Lesson 6's baseline rule).
 
+![Order book bars: a thick 500-share bid vs a thin 200-share ask pulls the microprice above the mid](/diagrams/stage-5/deep-learning-and-sequence-models/08-book-imbalance-microprice.svg)
+
 ### Step 4: Feeding the raw book to a network
 
 The deep-learning bet is that the network can find better combinations of the raw 40 numbers, and of how they evolve, than the hand-made features capture. The standard input is the last $T$ snapshots stacked into a $T \times 40$ array, for example $T = 100$: 4,000 numbers per sample, like a small image with time on one axis and book levels on the other.
@@ -64,6 +66,8 @@ A well-known architecture from 2019, **DeepLOB** (Zhang, Zohren and Roberts), sh
 3. **An LSTM** (Lesson 3) on top to carry memory across the window, then a softmax over up, stationary, down.
 
 Attention-based variants (Lesson 5) are used too, but with long event windows the $T^2$ cost of attention is a real constraint.
+
+![DeepLOB pipeline: raw book, convolution across levels, convolution across time, LSTM memory, softmax up/flat/down](/diagrams/stage-5/deep-learning-and-sequence-models/08-deeplob-pipeline.svg)
 
 ### Step 5: Why deep learning works better here
 
@@ -92,6 +96,8 @@ So where do these models create value? Mostly **inside** other activities:
 Evaluation must reflect this. Report accuracy per class, not just overall accuracy (if 70% of labels are stationary, predicting "stationary" every time scores 70% and is useless), and always convert the forecast into the trading decision it will drive, with costs.
 
 ## Examples
+
+![Profit per trade vs hit rate for a 1-tick spread: moves of 2 ticks break even at 75%, moves of 0.5 ticks always lose](/diagrams/stage-5/deep-learning-and-sequence-models/08-profit-vs-hit-rate.svg)
 
 ### Example 1: Book features from a three-level snapshot
 

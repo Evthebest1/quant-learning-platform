@@ -22,6 +22,8 @@ The key signature of a bad tick is a jump that *immediately reverses*. A genuine
 
 What to do with a flagged value: **set it to missing** (NaN) rather than deleting the row or replacing it with a guess, and record the fact in a log. Then deal with it as missing data.
 
+![A bad tick at 10.03 far below the rolling median, and after masking, a stale run of four identical prints](/diagrams/stage-5/financial-data-engineering/05-bad-tick-and-stale-run.svg)
+
 ### Step 2: Missing data — know why it is missing
 
 A value can be missing for very different reasons, and each needs a different treatment:
@@ -63,6 +65,8 @@ Financial data comes from exchanges all over the world, and every timestamp need
 - **Union with NaN**: keep all dates and handle missing values explicitly. Never forward-fill across a holiday into a return calculation without thinking — it is exactly the stale-price problem from Step 3.
 
 Also watch for **asynchronous closes**: Tokyo closes many hours before New York. A "same-day" correlation between daily closes of Japanese and US stocks mixes information from different moments; US news after the Tokyo close shows up in Japanese prices the *next* day. This makes cross-market daily correlations look lower than they are and creates apparent lead-lag effects.
+
+![New York close in London time during 2024: 21:00 normally, 20:00 between the US and UK clock changes](/diagrams/stage-5/financial-data-engineering/05-dst-ny-close-london.svg)
 
 ### Step 6: A cleaning workflow
 

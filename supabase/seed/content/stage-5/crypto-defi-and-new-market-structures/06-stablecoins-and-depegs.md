@@ -12,6 +12,8 @@ Stablecoins are the cash of crypto markets: the quote currency on exchanges, the
 
 A **peg** is a target price, here 1 dollar. Nothing in a token's code can force its market price to 1. What *can* hold the price near 1 is an arbitrage that becomes profitable whenever it drifts away. So the right question for any stablecoin is: *who can create or destroy tokens at 1 dollar, and what backs that?* Every design answers it differently, and the answer determines how the coin behaves under stress.
 
+![No-arbitrage band around 1 dollar: above it mint and sell, below it buy and redeem, pulling the price back](/diagrams/stage-5/crypto-defi-and-new-market-structures/06-peg-band.svg)
+
 ### Step 2: Fiat-backed stablecoins
 
 The simplest design: a company holds reserves (bank deposits, short-term government bills, similar instruments) and issues one token per dollar held. Approved participants can **mint** (send 1 dollar, receive 1 token) and **redeem** (send 1 token, receive 1 dollar) directly with the issuer, usually for a small fee.
@@ -39,6 +41,8 @@ The third design tries to hold the peg with no hard reserves. A common version p
 - Burn 1 dollar's worth of governance token to receive 1 stablecoin.
 
 If the stablecoin trades at 0.97, you buy it, burn it, receive 1.00 of governance token and sell it: arbitrage profit, which lifts the stablecoin price. The mechanism works as long as the governance token can absorb the selling. The weakness is **reflexivity**: the governance token's value depends on confidence in the stablecoin. In a large redemption wave, each redemption mints new governance tokens that are immediately sold, the price falls, so each redemption mints *more* tokens, which falls further. If the stablecoin supply is large relative to the governance token's market value, this loop has no floor: a **death spiral**. The general lesson: a peg backed only by the value of a token whose value depends on the peg can hold in calm conditions and fail completely under stress.
+
+![Death-spiral loop: redemptions mint governance tokens, selling them crushes their price, so the next redemption mints even more](/diagrams/stage-5/crypto-defi-and-new-market-structures/06-death-spiral.svg)
 
 ### Step 5: Pricing a stablecoin under doubt
 

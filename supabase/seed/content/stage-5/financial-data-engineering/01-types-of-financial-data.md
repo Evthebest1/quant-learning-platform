@@ -42,6 +42,8 @@ $$\text{VWAP} = \frac{\sum_i p_i q_i}{\sum_i q_i}$$
 
 where $p_i$ is the price and $q_i$ the size of trade $i$. Execution desks benchmark their fills against VWAP all day long; you will meet it again in Execution Algorithms.
 
+![Bid and ask stepping over 2.5 seconds with trades as dots sized by volume, including 500 shares printed at the bid](/diagrams/stage-5/financial-data-engineering/01-quotes-and-trades.svg)
+
 ### Step 3: Fundamentals — the accounting view
 
 **Fundamental data** comes from company financial statements: revenue, earnings, book value, debt, cash flow. Ratios built from it — price-to-earnings, book-to-market, return on equity — are the raw material for the factor models from Portfolio Theory and Risk.

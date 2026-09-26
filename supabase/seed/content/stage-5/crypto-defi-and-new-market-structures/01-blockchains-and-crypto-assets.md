@@ -21,6 +21,8 @@ Who decides which block comes next? A **consensus mechanism**:
 
 For a trader, the key point is not the mechanism but its output: an ordering of transactions that becomes, after some time, practically irreversible.
 
+![Three blocks, each storing the hash of the previous one, so editing an old block breaks every later link](/diagrams/stage-5/crypto-defi-and-new-market-structures/01-hash-chain.svg)
+
 ### Step 2: Settlement becomes a probability, then a certainty
 
 In traditional markets, settlement is a legal event on a fixed schedule (T+1 or T+2, depending on the market). On a blockchain, a transfer is **settled** once it is in a block that is very unlikely to be reversed. How unlikely? On a proof-of-work chain, an attacker who controls a fraction $q$ of total mining power (honest miners have $p = 1 - q$) and is $z$ blocks behind is in a race that is exactly a biased random walk (Random Walks, Stage 3 Stochastic Processes). The gambler's-ruin result from Markov Property and Martingales says the probability the attacker *ever* catches up is
@@ -95,6 +97,8 @@ z=6: q=0.1->1.88e-06  q=0.2->2.44e-04  q=0.3->6.20e-03  q=0.4->8.78e-02
 At $q = 0.3$, 3 blocks gives about 7.9% (too high) and 6 blocks gives about 0.62% (acceptable). Solving exactly: $z > \ln(0.01)/\ln(0.4286) \approx 5.44$, so 6 confirmations. Notice how fast safety deteriorates as $q$ approaches 0.5: at $q = 0.4$, even 6 blocks leaves an 8.8% chance. This simple model ignores the attacker's head start while the honest chain is being built, so real exchanges add a margin on top.
 
 *Why this matters on a desk:* the confirmation count is dead time during which your deposited coins cannot be traded. It sets how quickly you can move inventory between venues.
+
+![Probability an attacker ever catches up vs confirmations, on a log scale, for attacker shares of 0.1, 0.3 and 0.4](/diagrams/stage-5/crypto-defi-and-new-market-structures/01-confirmations.svg)
 
 ### Example 2: Reading raw token balances
 

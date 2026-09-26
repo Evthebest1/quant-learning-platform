@@ -45,6 +45,8 @@ Where the vectors come from: a model is trained to predict a word from the words
 
 To embed a whole document, the simplest method is to **average its word vectors**. Then any model from this module can sit on top. A logistic regression on the document embedding, which is just the single neuron of Lesson 1 with a sigmoid, is a perfectly good sentiment classifier once you have a few thousand labelled examples.
 
+![Toy 2D word embeddings: beat and exceeded point the same way, missed the opposite way, with cosine similarities shown](/diagrams/stage-5/deep-learning-and-sequence-models/07-word-embeddings.svg)
+
 ### Step 4: Contextual embeddings from transformers
 
 A plain word embedding gives "beat" the same vector in every sentence. A **transformer** (Lesson 5) fixes this: each word's output vector is built by attending to all the other words, so "beat" in "beat estimates" and in "beaten-down shares" get different vectors. Text is first split into **tokens** (words or pieces of words), each token gets an input embedding plus a positional encoding, and several transformer blocks mix them.
@@ -76,6 +78,8 @@ A document score becomes a signal only after careful plumbing:
 5. **Speed versus drift.** Much of the reaction to clear news happens within seconds to minutes, captured by the fastest firms. The part most desks can realistically trade is the slower drift afterwards, plus the information in long documents (filings, transcripts) that markets digest more gradually.
 
 ## Examples
+
+![Headlines per stock by time of day: only those before the 15:45 cutoff enter today's signal, later ones roll to tomorrow](/diagrams/stage-5/deep-learning-and-sequence-models/07-news-timestamp-window.svg)
 
 ### Example 1: Why a finance-specific dictionary matters
 

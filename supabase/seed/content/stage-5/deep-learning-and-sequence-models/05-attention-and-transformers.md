@@ -46,6 +46,8 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\r
 
 with the softmax taken along each row. This is **scaled dot-product attention**. Row $i$ of the softmax matrix says how much step $i$ attends to each step $j$.
 
+![Attention on three keys: scaled scores 0.71, 0.00, 0.71 become weights 0.40, 0.20, 0.40 and a weighted-average output (1.60, 0.80)](/diagrams/stage-5/deep-learning-and-sequence-models/05-attention-weighted-average.svg)
+
 ### Step 5: Where Q, K and V come from, masks, and heads
 
 Queries, keys and values are not given; they are learned linear maps of each step's input vector $x_t$: $q_t = W_Q x_t$, $k_t = W_K x_t$, $v_t = W_V x_t$. Training chooses $W_Q, W_K, W_V$ so that "similar in the ways that matter for the forecast" produces large scores. This is **self-attention**: the sequence attends to itself.
@@ -54,6 +56,8 @@ Two refinements:
 
 - **Causal mask.** For forecasting, step $i$ must not see steps $j > i$. Before the softmax, set those scores to $-\infty$, so their weights become exactly zero. This is the same no-peeking rule as causal convolutions in Lesson 4, and language models use it too (each word sees only the words before it).
 - **Multi-head attention.** Run several attention operations ("heads") in parallel with different $W_Q, W_K, W_V$, and concatenate their outputs. One head might track recent days, another might look for days with similar volatility, another for the same weekday.
+
+![Two 3Ã—3 attention matrices: without a mask, days attend to the future; with a causal mask, future weights are zero](/diagrams/stage-5/deep-learning-and-sequence-models/05-attention-matrix-mask.svg)
 
 ### Step 6: Positional encoding — attention can't see order
 

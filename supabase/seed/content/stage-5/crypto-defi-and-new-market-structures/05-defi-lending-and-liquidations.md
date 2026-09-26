@@ -69,6 +69,8 @@ $$r_{\text{borrow}}(U) = \begin{cases} s_1 \dfrac{U}{U^*} & U \le U^* \\[2mm] s_
 
 with a gentle slope $s_1$ up to an optimal utilization $U^*$ (e.g. 80%) and a very steep slope $s_2$ beyond it. The steep part exists to keep some cash in the pool: if $U$ hit 100%, suppliers could not withdraw. Suppliers earn $r_{\text{supply}} = r_{\text{borrow}} \cdot U \cdot (1 - \text{reserve factor})$, since only the borrowed part earns interest and the protocol keeps a slice.
 
+![Borrow and supply rates vs utilization: gentle slope to the 80% kink, then a steep cliff, 34% at 90%](/diagrams/stage-5/crypto-defi-and-new-market-structures/05-kinked-rate-curve.svg)
+
 ### Step 7: Liquidation cascades
 
 Now combine Steps 3 to 5 with market impact. Liquidators usually sell the seized collateral immediately to lock in their bonus. If many loans share the same collateral and have nearby liquidation prices, a price drop triggers liquidations, whose selling pushes the price down further, which pushes more loans below HF 1. This is the same feedback loop as perp liquidations in Lesson 3, now running across a public, transparent set of positions: anyone can read every loan's liquidation price on-chain, so quants build **liquidation heatmaps** showing how much collateral would be force-sold at each price level. Large clusters are potential accelerants for a sell-off. Example 2 simulates one.
@@ -126,6 +128,8 @@ final price 1315.73, total drop -34.21%
 ```
 
 Before the shock, the most conservative borrower (HF 1.333) could survive a 25% fall on their own. The 8% shock alone liquidates only the first loan, yet the chain reaction drags the price down 34% and wipes out all five. The initial shock was modest; the *structure* of the positions did the damage. The impact parameter is exaggerated so the effect fits five loans, but the mechanism is exactly what happens in real markets with thousands.
+
+![Staircase of ETH price: an 8% shock triggers liquidations that push the price through each next loan's line, ending at 1,316](/diagrams/stage-5/crypto-defi-and-new-market-structures/05-liquidation-cascade.svg)
 
 ### Example 3: Reading the rate curve
 

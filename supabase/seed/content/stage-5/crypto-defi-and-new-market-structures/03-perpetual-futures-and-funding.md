@@ -25,6 +25,8 @@ The fix is a periodic cash transfer between longs and shorts called **funding**:
 
 Think of it as a rent charged to whichever side is more crowded. When the perp is rich, holding a long becomes expensive and holding a short earns income, so traders sell perps and buy spot until the premium shrinks. Funding is the rubber band that pulls the perp back to the index.
 
+![Perp above index: longs pay shorts; perp below index: shorts pay longs](/diagrams/stage-5/crypto-defi-and-new-market-structures/03-funding-direction.svg)
+
 ### Step 3: The funding rate formula
 
 Funding is exchanged at fixed intervals; eight hours is common, and some venues use one hour. At each interval, a position with notional value $N$ (contract size times mark price) pays or receives
@@ -42,6 +44,8 @@ $$F_{\text{rate}} = \text{premium} + \text{clamp}\left(\text{interest} - \text{p
 where "interest" is a small fixed rate reflecting the difference between borrowing costs of the two currencies, and $\text{clamp}(u, -c, c)$ caps $u$ into the band $[-c, c]$. The effect: when the premium is small, the funding rate is just the fixed interest term (a baseline that longs pay); when the premium is large, the funding rate tracks the premium itself. Venues also cap the rate per interval.
 
 A simple number: an 8-hour rate of 0.01% on a 1,000,000 notional long means the long pays 100 to the shorts every eight hours. With three payments a day, the annualized rate is $0.0001 \times 3 \times 365 = 0.1095$, about 11% a year. Small-looking numbers compound into large carry.
+
+![Funding rate vs premium: flat at the 0.01% interest term for small premiums, tracking the premium beyond the clamp](/diagrams/stage-5/crypto-defi-and-new-market-structures/03-funding-vs-premium.svg)
 
 ### Step 4: The basis trade (cash and carry)
 
@@ -75,6 +79,8 @@ For a short, profit is $Q(P_0 - P)$, and the same steps give
 $$P_{\text{liq}}^{\text{short}} = P_0\,\frac{1 + 1/L}{1 + m}$$
 
 Intuition first: with 10x leverage your margin is 10% of notional, so a 10% adverse move wipes it out. The maintenance margin means you are liquidated slightly *before* that, at about a 9.5% move. At 100x, a half-percent wiggle, which is routine intraday noise, is enough.
+
+![Adverse move to liquidation vs leverage: 9.55% at 10x, 4.52% at 20x and 0.50% at 100x, against a 4% typical daily move](/diagrams/stage-5/crypto-defi-and-new-market-structures/03-liquidation-distance.svg)
 
 ### Step 6: Why liquidations cluster
 
