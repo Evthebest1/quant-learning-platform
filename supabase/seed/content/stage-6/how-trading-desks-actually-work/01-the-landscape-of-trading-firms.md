@@ -67,6 +67,8 @@ Quants at asset managers build **factor models** and portfolio construction tool
 
 One subtle point: at a fee-earning firm, the business risk is not just losing money on trades but **losing clients**. An asset manager whose fund lags its benchmark for three years sees money walk out the door, and its revenue falls with it, even if it never had a big trading loss.
 
+![Revenue on 10 billion of assets: 5 million for an index fund, 75 million for an active fund, 200 to 360 million for a 2-and-20 hedge fund](/diagrams/stage-6/how-trading-desks-actually-work/01-revenue-by-fee-model.svg)
+
 ### Step 8: Why this matters for you
 
 The type of firm shapes almost everything about a quant job: the time horizon of the models, the programming languages, how pay is calculated, how much risk you are allowed to take, and what a "good year" means. A 5% return is an excellent year for a long-only fund that beat its index by 2%, and a disaster for a market maker whose business depends on steady daily profits. When you read a job description, first work out which of these five businesses it is.
@@ -84,6 +86,8 @@ A hedge fund starts the year with \$500 million of AUM and earns a 12% gross ret
 - Investors keep: $50 - 10 = 40$, i.e. \$40 million, a net return of $40/500 = 8\%$.
 
 Total fees are \$20 million: one third of the gross profit. This is why investors push fees down, and why a fund must genuinely beat what investors could get cheaply elsewhere.
+
+![Fee waterfall for a 500 million fund earning 12%: 60 million gross, minus 10 million management and 10 million performance fees, 40 million to investors](/diagrams/stage-6/how-trading-desks-actually-work/01-fee-waterfall.svg)
 
 ### Example 2: The market maker's thin edge
 

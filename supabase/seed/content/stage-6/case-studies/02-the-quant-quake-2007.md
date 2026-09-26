@@ -39,6 +39,8 @@ Follow the dominoes (Example 2 simulates them):
 
 Notice that the overall index barely moves in this process. Selling longs and buying shorts in roughly equal dollar amounts has little net effect on the market. What moves violently is the **spread between the popular longs and the popular shorts** — the factor returns themselves.
 
+![Cascade: one fund's forced selling moves spreads against all, pushing the next funds past their drawdown triggers](/diagrams/stage-6/case-studies/02-quake-deleveraging-cascade.svg)
+
 ### Step 5: What it looked like
 
 Losses were concentrated from about Monday, August 6, to Thursday, August 9, 2007. Several large, well-known quant managers reported unusually large losses in a matter of days. One widely reported example: a Goldman Sachs quantitative equity fund (Global Equity Opportunities) lost close to 30% in about two weeks and received a capital injection of roughly \$3 billion from Goldman and outside investors.

@@ -36,6 +36,8 @@ Swaps had two properties that Archegos exploited.
 
 Because the banks' hedges were real share purchases, Archegos's growing positions also pushed up the prices of the stocks it owned, raising the value of its collateral and letting it borrow more — a loop that works in reverse just as powerfully.
 
+![Five banks each see 48 million shares, but together Archegos holds 240 million, 40% of the company](/diagrams/stage-6/case-studies/06-archegos-partial-views.svg)
+
 ### Step 4: The trigger
 
 In March 2021, ViacomCBS, one of Archegos's largest positions, had risen sharply over the preceding months. On March 22, the company announced a roughly \$3 billion offering of new stock and convertible securities, a sensible move for a company whose share price was high. The new supply and the announcement pushed the price down sharply over the following days, and several of Archegos's other holdings fell too.
@@ -49,6 +51,8 @@ Every bank now held a large block of shares (its hedges) with a client that coul
 On March 25, the banks discussed an orderly, coordinated wind-down, in which they would sell gradually so as not to crash the prices. They did not reach an agreement. On Friday, March 26, some banks — notably Goldman Sachs and Morgan Stanley — sold very large blocks of the affected stocks early, and the prices of those stocks fell steeply. Banks that sold later sold into a market already flooded by the earlier sellers.
 
 This is a **first-mover game** (Example 3): each bank is better off selling first, but the race makes the total loss larger than an orderly unwind would have. It is the same fire-sale logic as LTCM and The Quant Quake, now between the lenders instead of the borrowers.
+
+![Price falling as banks sell in turn: the first sells near 56, the last averages 42, below the 48 margin line, losing 180 million](/diagrams/stage-6/case-studies/06-archegos-race-to-sell.svg)
 
 ### Step 6: The aftermath
 

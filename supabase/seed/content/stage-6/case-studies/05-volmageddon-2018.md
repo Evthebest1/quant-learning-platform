@@ -58,6 +58,8 @@ How much of the late spike was *caused* by the products' own rebalancing, versus
 
 The next day, Credit Suisse announced it would use its early-redemption right, and XIV was terminated shortly afterwards, locking in the losses for holders. SVXY also lost most of its value; its sponsor later cut its target from −1x to −0.5x daily. Several other short-volatility funds and strategies suffered large losses. Assets in inverse volatility products shrank dramatically, and regulators and brokers put more emphasis on warning retail investors about daily-reset products.
 
+![Value of a short-volatility investment: 24 months of steady gains to 3.23, then a 90% loss in one day](/diagrams/stage-6/case-studies/05-short-vol-profile.svg)
+
 ### Step 7: The quant lessons
 
 - **Short volatility is selling insurance.** Steady carry income, negative skew, and a loss that arrives all at once (Example 3; see Tail Risk and Correlation Breakdown). A smooth track record is not evidence of low risk.

@@ -39,6 +39,8 @@ This created a vicious loop:
 
 Volume looked high, so liquidity looked plentiful. It wasn't. The **depth** available to absorb selling — the quantity resting on the bid — collapsed to a small fraction of its morning level.
 
+![Hot-potato loop: the algorithm sells a share of volume, HFTs pass shares among themselves, volume bursts, the algorithm sells faster](/diagrams/stage-6/case-studies/03-flash-hot-potato-loop.svg)
+
 ### Step 5: The pause and the spread to individual stocks
 
 At 2:45:28 pm, after the E-mini had fallen roughly 5% in a few minutes, the futures exchange's automatic safeguard paused E-mini trading for five seconds. That short pause let new buyers arrive and quotes rebuild, and futures prices began to recover.
@@ -98,6 +100,8 @@ A stock trades at \$40.00. Someone submits a **market sell order** for 20,000 sh
 - 16,000 shares at \$0.01, worth $160$ dollars.
 
 Total proceeds \$159,780, an average of $159{,}780/20{,}000 \approx 7.99$ dollars per share. Versus the \$40.00 "price", the seller lost about $800{,}000 - 159{,}780 = 640{,}220$ dollars — over 2,000 times the cost in the normal book. The quoted price hadn't changed until the order hit; the depth behind it had.
+
+![Fill price vs shares filled: a normal book fills near 40 dollars throughout, an evaporated book runs out after 4,000 shares and fills at a penny](/diagrams/stage-6/case-studies/03-flash-evaporated-book.svg)
 
 ### Example 3: The arbitrary line of a broken-trade rule
 

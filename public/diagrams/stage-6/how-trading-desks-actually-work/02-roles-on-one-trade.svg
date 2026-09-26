@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="378.72pt" height="254.448pt" viewBox="0 0 378.72 254.448" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 254.448 
+L 378.72 254.448 
+L 378.72 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.51392 55.18665 
+L 105.07968 55.18665 
+Q 107.93664 55.18665 107.93664 52.27605 
+L 107.93664 25.716825 
+Q 107.93664 22.806225 105.07968 22.806225 
+L 16.51392 22.806225 
+Q 13.65696 22.806225 13.65696 25.716825 
+L 13.65696 52.27605 
+Q 13.65696 55.18665 16.51392 55.18665 
+z
+" clip-path="url(#p0d43d3aa42)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 16.51392 100.664775 
+L 105.07968 100.664775 
+Q 107.93664 100.664775 107.93664 97.754175 
+L 107.93664 71.19495 
+Q 107.93664 68.28435 105.07968 68.28435 
+L 16.51392 68.28435 
+Q 13.65696 68.28435 13.65696 71.19495 
+L 13.65696 97.754175 
+Q 13.65696 100.664775 16.51392 100.664775 
+z
+" clip-path="url(#p0d43d3aa42)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 16.51392 146.1429 
+L 105.07968 146.1429 
+Q 107.93664 146.1429 107.93664 143.2323 
+L 107.93664 116.673075 
+Q 107.93664 113.762475 105.07968 113.762475 
+L 16.51392 113.762475 
+Q 13.65696 113.762475 13.65696 116.673075 
+L 13.65696 143.2323 
+Q 13.65696 146.1429 16.51392 146.1429 
+z
+" clip-path="url(#p0d43d3aa42)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 16.51392 191.621025 
+L 105.07968 191.621025 
+Q 107.93664 191.621025 107.93664 188.710425 
+L 107.93664 162.1512 
+Q 107.93664 159.2406 105.07968 159.2406 
+L 16.51392 159.2406 
+Q 13.65696 159.2406 13.65696 162.1512 
+L 13.65696 188.710425 
+Q 13.65696 191.621025 16.51392 191.621025 
+z
+" clip-path="url(#p0d43d3aa42)" style="fill: #f0a03c; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 16.51392 237.09915 
+L 105.07968 237.09915 
+Q 107.93664 237.09915 107.93664 234.18855 
+L 107.93664 207.629325 
+Q 107.93664 204.718725 105.07968 204.718725 
+L 16.51392 204.718725 
+Q 13.65696 204.718725 13.65696 207.629325 
+L 13.65696 234.18855 
+Q 13.65696 237.09915 16.51392 237.09915 
+z
+" clip-path="url(#p0d43d3aa42)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="60.7968" y="41.594484" transform="rotate(-0 60.7968 41.594484)">1  Sales</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #e8e8e6" x="117.936" y="41.594484" transform="rotate(-0 117.936 41.594484)">hears the client wants cheap downside protection</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 60.7968 57.1852 
+Q 60.7968 61.733521 60.7968 64.492988 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 62.7968 60.492988 
+L 60.7968 64.492988 
+L 58.7968 60.492988 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="60.7968" y="87.072219" transform="rotate(-0 60.7968 87.072219)">2  Structurer</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #e8e8e6" x="117.936" y="87.072609" transform="rotate(-0 117.936 87.072609)">proposes a put spread and prices it</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 60.7968 102.663325 
+Q 60.7968 107.211646 60.7968 109.971113 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 62.7968 105.971113 
+L 60.7968 109.971113 
+L 58.7968 105.971113 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="60.7968" y="132.550734" transform="rotate(-0 60.7968 132.550734)">3  Desk quant</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #e8e8e6" x="117.936" y="132.550734" transform="rotate(-0 117.936 132.550734)">model values the options off the vol surface</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 60.7968 148.14145 
+Q 60.7968 152.689771 60.7968 155.449238 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 62.7968 151.449238 
+L 60.7968 155.449238 
+L 58.7968 151.449238 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="60.7968" y="178.028859" transform="rotate(-0 60.7968 178.028859)">4  Trader</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #e8e8e6" x="117.936" y="178.028859" transform="rotate(-0 117.936 178.028859)">sets the final price, executes, hedges</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 60.7968 193.619575 
+Q 60.7968 198.167896 60.7968 200.927363 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 62.7968 196.927363 
+L 60.7968 200.927363 
+L 58.7968 196.927363 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="60.7968" y="223.506984" transform="rotate(-0 60.7968 223.506984)">5  Quant dev</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #e8e8e6" x="117.936" y="223.506984" transform="rotate(-0 117.936 223.506984)">systems book the trade, update risk and P&amp;L</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0d43d3aa42">
+   <rect x="10.8" y="10.8" width="357.12" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>

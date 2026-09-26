@@ -18,6 +18,8 @@ Firms group their people into three "offices." The names are historical (they de
 
 The central principle is **segregation of duties**: the person who takes the risk must not be the person who confirms, values, or settles it. If a trader could book their own trades, set their own prices, and approve their own settlement, nothing would stop them hiding losses. Several of the largest rogue-trading losses in history happened exactly because one person had access to both the front and back office functions.
 
+![Trade lifecycle across front, middle and back office: execute, book, mark and reconcile, confirm, clear, settle at T+1](/diagrams/stage-6/how-trading-desks-actually-work/03-trade-lifecycle.svg)
+
 ### Step 2: Execution — the trade happens
 
 The life of a trade starts in the front office:

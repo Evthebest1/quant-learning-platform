@@ -35,6 +35,8 @@ Intraday, the job shifts to **monitoring**. On a systematic desk, dashboards sho
 
 Around the close, desks finish any trading that must be done at closing prices, check that positions match targets, and prepare the **flash P&L** (Lesson 3). After the close, positions are marked, product control starts the official P&L, and overnight batch jobs (risk, next day's signals, data loads) begin. Researchers often spend the afternoon and evening on longer-term projects, away from the noise of the open.
 
+![The desk's day in five phases: pre-open, morning meeting, the open, intraday monitoring, and close / end of day](/diagrams/stage-6/how-trading-desks-actually-work/06-day-timeline.svg)
+
 ### Step 5: Incidents — when things go wrong
 
 An **incident** is any unexpected event that could cause losses or breach rules: a strategy trading far more than intended, a market data feed freezing, a booking error, an exchange outage, a sudden market crash. The first rule of incidents is simple: **stop the bleeding first, understand later.**
@@ -84,6 +86,8 @@ A strategy malfunctions and starts losing \$12,000 per second. On a desk where a
 $$12{,}000 \times 120 = 1{,}440{,}000$$
 
 a loss of \$1.44 million. With an automated control that detects abnormal losses and halts the strategy within 10 seconds, the loss is $12{,}000 \times 10 = 120{,}000$, i.e. \$120,000 — twelve times smaller. This is why firms invest heavily in automated monitoring: the benefit is concentrated in rare, extreme events.
+
+![Loss vs time to stop at 12,000 dollars per second: 0.12 million with a 10-second automated stop, 1.44 million with a human](/diagrams/stage-6/how-trading-desks-actually-work/06-kill-switch-loss.svg)
 
 ### Example 3: Sizing before a central bank announcement
 

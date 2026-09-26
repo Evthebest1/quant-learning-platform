@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="378.72pt" height="246.250359pt" viewBox="0 0 378.72 246.250359" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 246.250359 
+L 378.72 246.250359 
+L 378.72 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 15.79968 95.782626 
+L 155.79072 95.782626 
+Q 157.93344 95.782626 157.93344 93.441826 
+L 157.93344 49.746893 
+Q 157.93344 47.406093 155.79072 47.406093 
+L 15.79968 47.406093 
+Q 13.65696 47.406093 13.65696 49.746893 
+L 13.65696 93.441826 
+Q 13.65696 95.782626 15.79968 95.782626 
+z
+" clip-path="url(#p9023360f2e)" style="fill: #f0a03c; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 222.92928 95.782626 
+L 362.92032 95.782626 
+Q 365.06304 95.782626 365.06304 93.441826 
+L 365.06304 49.746893 
+Q 365.06304 47.406093 362.92032 47.406093 
+L 222.92928 47.406093 
+Q 220.78656 47.406093 220.78656 49.746893 
+L 220.78656 93.441826 
+Q 220.78656 95.782626 222.92928 95.782626 
+z
+" clip-path="url(#p9023360f2e)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 222.92928 212.822626 
+L 362.92032 212.822626 
+Q 365.06304 212.822626 365.06304 210.481826 
+L 365.06304 166.786893 
+Q 365.06304 164.446093 362.92032 164.446093 
+L 222.92928 164.446093 
+Q 220.78656 164.446093 220.78656 166.786893 
+L 220.78656 210.481826 
+Q 220.78656 212.822626 222.92928 212.822626 
+z
+" clip-path="url(#p9023360f2e)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 15.79968 212.822626 
+L 155.79072 212.822626 
+Q 157.93344 212.822626 157.93344 210.481826 
+L 157.93344 166.786893 
+Q 157.93344 164.446093 155.79072 164.446093 
+L 15.79968 164.446093 
+Q 13.65696 164.446093 13.65696 166.786893 
+L 13.65696 210.481826 
+Q 13.65696 212.822626 15.79968 212.822626 
+z
+" clip-path="url(#p9023360f2e)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #131313" transform="translate(42.295981 68.191039)">1. Algorithm sells</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #131313" transform="translate(33.77645 80.193773)">9% of recent volume</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(249.741988 68.191039)">2. HFTs buy, then</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(244.277925 80.193773)">resell to each other</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(250.8123 185.231039)">3. Volume bursts</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(234.819331 197.233773)">27,000 traded, net 200</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(20.295981 185.231039)">4. Algorithm sees volume,</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(58.620981 197.233773)">sells faster</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 159.21623 71.594359 
+Q 189.356807 71.594359 217.70853 71.594359 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 213.70853 69.594359 
+L 217.70853 71.594359 
+L 213.70853 73.594359 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 292.9248 97.003983 
+Q 292.9248 130.113738 292.9248 161.434639 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 294.9248 157.434639 
+L 292.9248 161.434639 
+L 290.9248 157.434639 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 219.50377 188.634359 
+Q 189.363193 188.634359 161.01147 188.634359 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 165.01147 190.634359 
+L 161.01147 188.634359 
+L 165.01147 186.634359 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 89.3664 163.224735 
+Q 89.3664 130.114981 89.3664 98.79408 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 87.3664 102.79408 
+L 89.3664 98.79408 
+L 91.3664 102.79408 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #d9534f" transform="translate(136.9225 120.709672)">no price or time limit</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #d9534f" transform="translate(141.650625 132.712406)">→ price falls to find</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #d9534f" transform="translate(161.256875 144.715141)">real buyers</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="18.778359" transform="rotate(-0 189.36 18.778359)">Volume rises, real depth doesn't: the hot-potato loop</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9023360f2e">
+   <rect x="10.8" y="24.778359" width="357.12" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

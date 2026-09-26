@@ -40,6 +40,8 @@ Over roughly the next 45 minutes, according to the SEC, SMARS sent millions of o
 
 Knight did not have a kill switch — an automated, one-button way to stop all order sending from the system (see Model Risk and Operational Risk, Step 7). Staff tried to diagnose the problem while it was running. At one point they **rolled back** the new code on the seven correctly updated servers, reasoning that the new release was the problem. But the Retail Liquidity Program orders were still arriving with the reused flag — and now all eight servers had the old code, so all eight started running Power Peg. The rollback spread the fault rather than containing it.
 
+![Eight servers: at 9:30 one still runs old Power Peg code; after the rollback all eight do](/diagrams/stage-6/case-studies/04-knight-servers.svg)
+
 ### Step 6: The aftermath
 
 Knight exited the unwanted positions the same day, reportedly by selling them to Goldman Sachs, and lost over \$460 million — more than it could absorb. Its share price fell by most of its value within two days. About a week later, a group of investors put in roughly \$400 million to keep it alive, taking a large share of the company. In 2013 Knight merged with another trading firm, Getco, and ceased to exist as an independent company.

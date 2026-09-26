@@ -71,6 +71,8 @@ Follow a single client request through a bank desk:
 
 At a systematic fund, the chain is shorter: researcher finds a signal, developer puts it in production, PM decides how much capital it gets and monitors it.
 
+![One client trade passing through sales, structurer, desk quant, trader and quant developer, with each role's job](/diagrams/stage-6/how-trading-desks-actually-work/02-roles-on-one-trade.svg)
+
 ### Step 9: Pay, careers and fit
 
 Pay structures differ by role. Traders and PMs have the most variable pay, heavily tied to P&L. Researchers are paid on the value of what they built, often with some link to the strategies' P&L. Developers typically have more stable pay. Sales are paid on credits and relationships. When choosing a path, the question is less "which pays most" than "which daily work do I want": deciding under uncertainty (trading), discovering things in data (research), building systems (development), or working with people and products (sales and structuring).
@@ -96,6 +98,8 @@ A client invests \$10 million in a one-year capital-protected note: at maturity 
 - call options on the index giving 60% participation on \$10 million notional, costing 3.3\% of that notional: $0.033 \times 10{,}000{,}000 = 330{,}000$, i.e. \$330,000.
 
 Total hedge cost: $9{,}600{,}000 + 330{,}000 = 9{,}930{,}000$. The client paid \$10 million, so the bank's margin is \$70,000, or 0.7% of notional. If rates fall so the bond costs 97%, the components now cost \$10.03 million — more than the client pays — so the structurer must lower the participation rate to make the product work. That is why capital-protected notes offer less upside when interest rates are low.
+
+![Capital-protected note priced at 10 million: 9.60 zero-coupon bond, 0.33 index calls and 0.07 bank margin](/diagrams/stage-6/how-trading-desks-actually-work/02-structurer-margin.svg)
 
 ### Example 3: The sales–trader tension in numbers
 

@@ -22,6 +22,8 @@ Think of research as a funnel with a gate at each stage. Many ideas enter the to
 
 If each gate passes only a fraction of what arrives, the numbers get small quickly. With 200 ideas, a 10% backtest pass rate, 30% surviving review, and 50% surviving incubation, you end with $200 \times 0.1 \times 0.3 \times 0.5 = 3$ strategies. That is normal, not a failure.
 
+![Research funnel: 200 ideas, 20 pass backtest, 6 pass review, 3 survive incubation](/diagrams/stage-6/how-trading-desks-actually-work/05-research-funnel.svg)
+
 ### Step 2: Why start from an economic story
 
 Why insist on a reason (Step 1, gate 1) rather than just searching the data for patterns? Because of **multiple testing** (Overfitting and Multiple Testing): if you test 1,000 random signals, dozens will look significant by pure luck. A hypothesis with a mechanism — someone is forced to trade, someone reacts slowly, someone is paid to take a risk — is much more likely to be real, and it tells you *when it should stop working*. A pattern with no story is a pattern you cannot monitor.
@@ -55,6 +57,8 @@ The best defence is simple: **the same code computes the signal in research and 
 ### Step 6: Capacity — how big can it get?
 
 A signal that makes 10 basis points per trade at small size may make nothing at large size, because your own trading moves the price (market impact, see Execution Algorithms). A strategy's **capacity** is the size beyond which adding capital no longer adds profit. Researchers estimate it by combining the signal's gross edge with an impact model, and the answer is often surprisingly small. Example 3 works one through.
+
+![Daily profit vs trading size: rising to a maximum of 6,250 a day at 12.5 million, then falling to zero at 25 million](/diagrams/stage-6/how-trading-desks-actually-work/05-capacity-curve.svg)
 
 ### Step 7: The tech stack
 
