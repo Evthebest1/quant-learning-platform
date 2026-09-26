@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="378.72pt" height="257.338359pt" viewBox="0 0 378.72 257.338359" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 257.338359 
+L 378.72 257.338359 
+L 378.72 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 132.93504 92.193399 
+L 245.78496 92.193399 
+Q 247.21344 92.193399 247.21344 90.419319 
+L 247.21344 47.841399 
+Q 247.21344 46.067319 245.78496 46.067319 
+L 132.93504 46.067319 
+Q 131.50656 46.067319 131.50656 47.841399 
+L 131.50656 90.419319 
+Q 131.50656 92.193399 132.93504 92.193399 
+z
+" clip-path="url(#p9e37c070d8)" style="fill: #131313; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 22.22784 194.202999 
+L 170.78976 194.202999 
+Q 172.21824 194.202999 172.21824 192.428919 
+L 172.21824 136.545399 
+Q 172.21824 134.771319 170.78976 134.771319 
+L 22.22784 134.771319 
+Q 20.79936 134.771319 20.79936 136.545399 
+L 20.79936 192.428919 
+Q 20.79936 194.202999 22.22784 194.202999 
+z
+" clip-path="url(#p9e37c070d8)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 207.93024 194.202999 
+L 356.49216 194.202999 
+Q 357.92064 194.202999 357.92064 192.428919 
+L 357.92064 136.545399 
+Q 357.92064 134.771319 356.49216 134.771319 
+L 207.93024 134.771319 
+Q 206.50176 134.771319 206.50176 136.545399 
+L 206.50176 192.428919 
+Q 206.50176 194.202999 207.93024 194.202999 
+z
+" clip-path="url(#p9e37c070d8)" style="fill: #131313; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="71.598504" transform="rotate(-0 189.36 71.598504)">Financial instrument</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(57.235206 155.552706)">Cash instrument</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(40.8388 166.955304)">value comes from itself</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(42.202198 178.357902)">stock · bond · currency</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(257.720497 155.552706)">Derivative</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(202.875067 166.955304)">value derived from an underlying</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(208.781395 178.357902)">forward · future · option · swap</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 173.332104 92.290365 
+Q 135.791419 113.482687 99.808513 133.795618 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 104.274999 133.57089 
+L 99.808513 133.795618 
+L 102.308621 130.087592 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 205.387896 92.290365 
+Q 242.928581 113.482687 278.911487 133.795618 
+" style="fill: none; stroke: #4ea1d3; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 276.411379 130.087592 
+L 278.911487 133.795618 
+L 274.445001 133.57089 
+" style="fill: none; stroke: #4ea1d3; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="18.778359" transform="rotate(-0 189.36 18.778359)">Every instrument in this module is one of two families</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9e37c070d8">
+   <rect x="10.8" y="24.778359" width="357.12" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>

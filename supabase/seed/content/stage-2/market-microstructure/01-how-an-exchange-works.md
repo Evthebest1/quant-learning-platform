@@ -35,6 +35,8 @@ This is the part that makes exchanges trustworthy enough for trillions of dollar
 
 Why does this rule exist rather than something else? Because it rewards exactly the two behaviors you'd want a market to reward: offering a better price (which benefits the other side of the trade), and showing up early (which rewards patience and commitment rather than trying to jump the queue at the last second). If exchanges instead matched orders randomly, nobody could reliably plan a trading strategy, and there would be no incentive to ever offer a competitive price.
 
+![Three same-priced sell orders match in arrival order, but a later order at a better price jumps ahead of an earlier one](/diagrams/stage-2/market-microstructure/01-price-time-priority.svg)
+
 **Step 5: All of this happens at extreme speed, and that speed is itself infrastructure.**
 
 Modern exchanges are essentially very fast computers sitting in data centers, matching orders in microseconds (millionths of a second). This matters for you as a learner mainly for one reason: because matching is so fast and mechanical, the *type* of order you submit (which we cover in Lesson 3) and the price you're willing to accept (Lesson 4) are the only real levers you control. You cannot negotiate with the exchange or ask it to "hold on" — you can only submit instructions and let the matching engine's fixed rules take it from there.
@@ -51,13 +53,13 @@ Imagine the exchange currently has no other orders in a fictional stock, "ZATO C
 
 **Example 2: Price-time priority deciding who gets filled**
 
-Now imagine three traders all want to sell ZATO at \$50.10: Trader C submitted first (9:30:01 AM), Trader D second (9:30:02 AM), Trader E third (9:30:03 AM), each offering 100 shares. A buyer, Trader F, shows up wanting only 100 shares at \$50.10. Because all three sell orders are at the identical price, time priority decides: Trader C, who arrived first, gets matched with Trader F. Traders D and E remain unmatched, still waiting in line.
+Now imagine three traders all want to sell ZATO at \$50.10 (the top panel in the diagram above): Trader C submitted first (9:30:01 AM), Trader D second (9:30:02 AM), Trader E third (9:30:03 AM), each offering 100 shares. A buyer, Trader F, shows up wanting only 100 shares at \$50.10. Because all three sell orders are at the identical price, time priority decides: Trader C, who arrived first, gets matched with Trader F. Traders D and E remain unmatched, still waiting in line.
 
 *Why this matters on a desk:* This is why professional trading desks care intensely about being fast and about submitting orders early relative to competitors at the same price — arriving even a few milliseconds sooner can be the difference between getting filled and not. It's also why "queue position" is a real concept traders track, not an abstraction.
 
 **Example 3: Price priority overriding time**
 
-Reuse the setup above, but now suppose Trader D — who arrived second — decides to sell at \$50.05 instead of \$50.10 (a better, lower price for a buyer). Even though Trader C arrived earlier, Trader F (who is buying) will match with Trader D first, because a buyer always prefers the lowest available selling price, and price priority ranks above time priority. Trader C's better time position is worthless once someone offers a better price.
+Reuse the setup above (the bottom panel above), but now suppose Trader D — who arrived second — decides to sell at \$50.05 instead of \$50.10 (a better, lower price for a buyer). Even though Trader C arrived earlier, Trader F (who is buying) will match with Trader D first, because a buyer always prefers the lowest available selling price, and price priority ranks above time priority. Trader C's better time position is worthless once someone offers a better price.
 
 *Why this matters on a desk:* This is the mechanism that keeps markets competitive — an order sitting patiently in line for a long time earns no protection against someone undercutting it on price. If you want guaranteed priority, you have to be willing to offer the best price, not just be early.
 

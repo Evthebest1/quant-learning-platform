@@ -46,6 +46,8 @@ A modern stock doesn't trade in one place — it trades across a fragmented land
 
 At a given instant, stock EFGH shows best bid \$67.20 / best ask 67.24 on Exchange A, but best bid 67.21 / best ask 67.25 on Exchange B (a different, competing lit exchange). A broker routing a market buy order for a retail client is required to seek out the best available price across all lit venues — here, Exchange A's ask of 67.24 is better (lower) than Exchange B's \$67.25, so the order is routed to Exchange A.
 
+![A broker's order routed to whichever of several competing exchanges or a dark pool currently offers the best price](/diagrams/stage-2/market-microstructure/10-venue-routing-map.svg)
+
 *Why this matters on a desk:* This is NBBO protection in action from Step 2 — order routing isn't arbitrary, it's a search across a fragmented set of venues for the best currently available price, happening automatically and near-instantly behind the scenes every time you place an order.
 
 **Example 2: An institutional block trade using a dark pool**

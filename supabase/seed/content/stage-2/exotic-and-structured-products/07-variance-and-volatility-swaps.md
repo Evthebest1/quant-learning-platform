@@ -36,6 +36,8 @@ An options desk has sold a large volume of options to clients over the past mont
 
 **Example 3: Why variance, not volatility, amplifies extreme moves.**
 Compare two hypothetical scenarios for a variance swap versus a volatility swap, both with strike level corresponding to 20% volatility (so $K_{\text{var}}=400$ and $K_{\text{vol}}=20$). Scenario 1: realized volatility comes in at 30% (a 10-point move above strike). Variance swap payoff (per unit notional): $30^2-400=900-400=500$. Volatility swap payoff (per unit notional): $30-20=10$. Scenario 2: realized volatility comes in at 40% (a 20-point move above strike, i.e., double the excess of Scenario 1). Variance swap payoff: $40^2-400=1{,}600-400=1{,}200$ — more than double Scenario 1's payoff of 500. Volatility swap payoff: $40-20=20$ — exactly double Scenario 1's payoff of 10, as you'd expect from a linear instrument.
+
+![Variance swap payoff curving upward while the volatility swap payoff rises as a straight line, both plotted against realized volatility](/diagrams/stage-2/exotic-and-structured-products/11-variance-vs-volatility-convexity.svg)
 *Why this matters on a desk:* the variance swap's payoff accelerates faster than proportionally as volatility spikes higher, while the volatility swap's payoff scales exactly proportionally — this convexity is precisely why variance swaps are considered a purer, more aggressive way to bet on a genuine volatility explosion (like a market crash), and why a variance swap seller faces disproportionately larger losses in extreme scenarios compared to a volatility swap seller facing the same realized volatility outcome.
 
 ## Problems

@@ -62,13 +62,19 @@ $24.48   800             $24.58   600
 $24.45  1200             $24.60   900
 ```
 
+![NUVA order book depth chart: bids extending left from the best bid of \$24.50, asks extending right from the best ask of \$24.55](/diagrams/stage-2/market-microstructure/02-order-book-depth.svg)
+
 The best bid is \$24.50 (500 shares available for a seller to hit), and the best ask is 24.55 — the *lowest* ask, not a higher level like 24.58. A trader wanting to buy immediately would pay 24.55 for up to 300 shares before the price for them would rise to \$24.58.
 
 *Why this matters on a desk:* This "always take the lowest ask, highest bid" rule is exactly what the matching engine automates — but a human trader glancing at a screen needs the same instinct instantly, especially when deciding whether a quoted price looks stale or unusual.
 
 **Example 2: A large order eating through depth**
 
-Using the same NUVA book, suppose a trader wants to buy 1,000 shares *right now* (a market order — see Lesson 3). The order book only has 300 shares at \$24.55. So: the first 300 shares fill at 24.55, exhausting that level. The order still needs 700 more shares, so it moves to the next ask level, 24.58, which has 600 shares — those all fill too, at 24.58. The order now needs just 100 more shares, which fill at the next level, \$24.60. The average price paid across the whole 1,000-share order is:
+Using the same NUVA book, suppose a trader wants to buy 1,000 shares *right now* (a market order — see Lesson 3). The order book only has 300 shares at \$24.55. So: the first 300 shares fill at 24.55, exhausting that level. The order still needs 700 more shares, so it moves to the next ask level, 24.58, which has 600 shares — those all fill too, at 24.58. The order now needs just 100 more shares, which fill at the next level, \$24.60.
+
+![The 1,000-share order fills 300 shares at \$24.55, 600 at \$24.58, and 100 at \$24.60](/diagrams/stage-2/market-microstructure/03-walking-the-book.svg)
+
+The average price paid across the whole 1,000-share order is:
 
 $$\text{Average price} = \frac{300(24.55) + 600(24.58) + 100(24.60)}{1000} = \frac{7365 + 14748 + 2460}{1000} = 24.573$$
 

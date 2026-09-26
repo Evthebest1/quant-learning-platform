@@ -76,6 +76,8 @@ You deposit \$200 today at a 6\% annual risk-free rate. Future value in one year
 
 You invest $1,000$ today at an 8% annual rate for 3 years. Correct (compound) future value: $FV = 1000 \times (1.08)^3 = 1000 \times 1.259712 \approx 1,259.71$. Incorrect (simple-interest) calculation some beginners mistakenly use: $FV = 1000 \times (1 + 3\times0.08) = 1000\times1.24 = 1,240$.
 
+![Compound growth curve pulling away from the simple-interest line, with the year-3 gap of \$19.71 marked](/diagrams/stage-2/no-arbitrage-and-pricing-logic/08-compound-vs-simple-interest.svg)
+
 *Why this matters on a desk:* the difference — about $19.71$ on a $1,000$ position over just 3 years — grows dramatically larger with bigger principal amounts, higher rates, or longer horizons. A trader or analyst who uses simple interest instead of compounding on a multi-year cash flow will misprice it, and that mispricing is exactly the kind of gap a competitor could trade against.
 
 **Example 3: discounting a cash flow several years out.**

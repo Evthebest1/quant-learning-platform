@@ -66,6 +66,8 @@ That's the foundation. Every other lesson in this module is really just the Law 
 
 A company's stock trades on both the New York exchange and, via a depositary receipt, on a European exchange. Suppose the New York price is \$52.00 and, converting the European price into dollars using the current exchange rate, it comes out to \$51.40. These are claims on the *exact same underlying shares* — same company, same dividend rights, same everything.
 
+![Two prices for the same underlying shares converging toward each other as traders buy the cheap listing and sell the expensive one](/diagrams/stage-2/no-arbitrage-and-pricing-logic/01-price-convergence.svg)
+
 *Why this matters on a desk:* a trader would buy the European listing (cheaper) and sell the New York listing (more expensive) for a risk-free 0.60 per share, before costs. This kind of cross-listing arbitrage is a real, actively-traded strategy — it's one of the cleanest real-world examples of the Law of One Price because the payoffs genuinely are identical (same shares, just held via a different instrument).
 
 **Example 2: two bonds, same issuer, same maturity, one has a slightly different price than expected from its cash flows.**

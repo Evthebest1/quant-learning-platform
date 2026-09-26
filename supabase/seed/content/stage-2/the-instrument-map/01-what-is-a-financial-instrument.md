@@ -23,6 +23,8 @@ Almost everything you'll trade falls into one of two families:
 - **Cash instruments** (also called "primary" instruments): their value comes directly from the market for that instrument itself. A share of stock, a bond, a unit of a foreign currency — you can own it outright, today, and its value doesn't depend on some other contract. Think of these as the base layer.
 - **Derivative instruments**: their value is *derived* from — i.e., calculated based on — the price of something else (the "underlying"). A contract that pays you money if the price of oil goes above \$80 a barrel is a derivative on oil; you never have to touch a barrel of oil to trade it. Futures, forwards, options, and swaps (the second half of this module) all live here.
 
+![Financial instrument taxonomy: cash instruments derive value from themselves, derivatives derive value from an underlying](/diagrams/stage-2/the-instrument-map/01-cash-vs-derivative-map.svg)
+
 Cash instruments are the "things themselves" (or close to it); derivatives are "bets/contracts defined on top of things." You need to understand cash instruments first, because every derivative eventually points back down to one.
 
 ### Step 3: An instrument is a bundle of specific, agreed-upon terms

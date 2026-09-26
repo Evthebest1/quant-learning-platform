@@ -47,7 +47,11 @@ Put together: prices move because the population of buyers' and sellers' accepta
 
 **Example 1: Good news raising the price, traced through the book**
 
-Stock QRST trades at a \$40.00 best bid / 40.05 best ask. Before the open, the company announces earnings far above expectations. Overnight and pre-market, resting sell orders that were at 40.05, 40.10, 40.15 get canceled and replaced much higher — say, 44.00, 44.50, 45.00 — because sellers now believe the stock is worth more and won't part with it cheaply. Simultaneously, buyers who see the same news submit new bids around 43.50–44.00, no longer content bidding 40.00. When trading opens, the first trades occur around \$44.00 — not because "more people wanted to buy than sell" in a headcount sense, but because both sides' acceptable price ranges shifted upward together.
+Stock QRST trades at a \$40.00 best bid / 40.05 best ask. Before the open, the company announces earnings far above expectations. Overnight and pre-market, resting sell orders that were at 40.05, 40.10, 40.15 get canceled and replaced much higher — say, 44.00, 44.50, 45.00 — because sellers now believe the stock is worth more and won't part with it cheaply. Simultaneously, buyers who see the same news submit new bids around 43.50–44.00, no longer content bidding 40.00.
+
+![Every resting bid and ask level shifting upward overnight, before a single trade occurs at the open](/diagrams/stage-2/market-microstructure/09-book-repricing-on-news.svg)
+
+When trading opens, the first trades occur around \$44.00 — not because "more people wanted to buy than sell" in a headcount sense, but because both sides' acceptable price ranges shifted upward together.
 
 *Why this matters on a desk:* This is why a stock can "gap" to a dramatically different price at the open after big news, with no trades at all in between the old and new price — the entire order book re-prices before a single share changes hands at the new level.
 

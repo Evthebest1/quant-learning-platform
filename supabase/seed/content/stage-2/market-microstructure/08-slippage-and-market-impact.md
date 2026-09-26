@@ -58,6 +58,8 @@ $$\text{Average price} = \frac{400(90.10) + 800(90.20) + 800(90.30)}{2000} = \fr
 
 Total slippage relative to mid-price: $90.22 - 90.05 = 0.17$ per share. Of that, the spread alone accounts for $90.10 - 90.05 = 0.05$ (half the spread, the standard way to isolate the spread's contribution to a buy order relative to mid), leaving $0.17 - 0.05 = 0.12$ per share attributable to market impact from walking through the deeper, worse-priced levels.
 
+![The \$0.17 total slippage splits into \$0.05 of spread cost and \$0.12 of market impact, stacked in one bar](/diagrams/stage-2/market-microstructure/11-slippage-decomposition.svg)
+
 *Why this matters on a desk:* Separating the \$0.17 total slippage into a 0.05 spread component and a \$0.12 impact component tells the trader exactly where the cost came from — here, impact (from order size vs. depth) is more than twice as large as the spread cost, meaning the fix is to trade smaller and slower, not to worry about which venue has a tighter spread.
 
 **Example 2: Comparing impact cost across two order sizes on the same book**
@@ -68,6 +70,8 @@ For 1,000 shares: fully filled at \$60.00, average price \$60.00, zero impact be
 
 For 4,000 shares: 1,000 at \$60.00, 2,000 at 60.05, 1,000 at \$60.10:
 $$\text{Average price} = \frac{1000(60.00) + 2000(60.05) + 1000(60.10)}{4000} = \frac{60{,}000 + 120{,}100 + 60{,}100}{4000} = \frac{240{,}200}{4000} = 60.05$$
+
+![Average execution price rising from \$60.00 for a 1,000-share order to \$60.05 for a 4,000-share order](/diagrams/stage-2/market-microstructure/12-impact-vs-order-size.svg)
 
 *Why this matters on a desk:* Even though the order is only 4x larger, notice the average price only rose 5 cents (from \$60.00 to 60.05) — but that 5 cents applies to all 4,000 shares, not just the extra ones, so the total impact cost ($4{,}000 \times 0.05 = 200$) is a real, calculable number a desk would compare against the expected profit of the trade idea before deciding whether to proceed, or whether to split the order instead.
 

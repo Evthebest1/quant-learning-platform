@@ -25,7 +25,11 @@ Arbitrage opportunities come in two shapes, and it's worth knowing the differenc
 - **Type 1 (money for nothing, upfront):** you receive positive cash today, and owe nothing — literally zero possibility of a future payment — afterward. Formally, you construct a portfolio with initial value $V_0 < 0$ (meaning you *receive* $-V_0 > 0$ when you set it up) whose value at every future date and in every scenario is $V_T \geq 0$.
 - **Type 2 (free lottery ticket):** you pay nothing to set up the trade ($V_0 = 0$), but there's a real chance of a positive payoff later and zero chance of a negative one. Formally, $V_0 = 0$, and $V_T \geq 0$ in every scenario, with $V_T > 0$ in at least one scenario that could actually happen.
 
-Both types are "free money" — the difference is just *when* you collect it (immediately, versus possibly later with no downside risk). You'll see both types show up when we construct arbitrage trades from mispriced options and forwards later in this module.
+Both types are "free money" — the difference is just *when* you collect it (immediately, versus possibly later with no downside risk).
+
+![Type 1 collects cash today with zero future obligation; Type 2 costs nothing today but has a chance of a positive payoff later](/diagrams/stage-2/no-arbitrage-and-pricing-logic/02-arbitrage-types-timeline.svg)
+
+You'll see both types show up when we construct arbitrage trades from mispriced options and forwards later in this module.
 
 **Step 4: walking through how to actually build an arbitrage trade.**
 
@@ -62,6 +66,8 @@ Don't confuse arbitrage with buying something because you think it will go up. I
 **Example 1: the textbook two-market arbitrage.**
 
 Gold trades for 1,950 per ounce on Market 1 and 1,956 per ounce on Market 2 (same product, same delivery terms, same everything, ignoring the tiny cost of physically or contractually settling the trade). A trader buys 100 ounces on Market 1 for 195,000 and simultaneously sells 100 ounces on Market 2 for 195,600.
+
+![Buying gold at \$1,950 and simultaneously selling it at \$1,956 locks in a \$6 profit per ounce with no future risk](/diagrams/stage-2/no-arbitrage-and-pricing-logic/03-two-market-arbitrage.svg)
 
 *Why this matters on a desk:* net profit is 600, locked in immediately, with the buy and sell offsetting each other completely — the trader is never exposed to gold's price moving up or down afterward, since they're flat (zero net position) the instant both trades execute. This is Type 1 arbitrage: cash in hand today, no future obligation.
 

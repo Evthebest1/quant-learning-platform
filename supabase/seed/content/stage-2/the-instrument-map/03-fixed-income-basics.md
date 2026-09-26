@@ -42,7 +42,9 @@ $$\text{Current Yield} = \frac{\text{Annual Coupon Payment}}{\text{Current Marke
 
 For example, a bond with a 50 annual coupon (face value 1,000, 5 percent coupon rate) trading at a market price of 900 has a current yield of $50 / 900 \approx 0.0556$, or about 5.56 percent — higher than the 5 percent coupon rate, because you're getting the same fixed coupon for a cheaper price.
 
-**Step 4b — why this confirms Step 3b.** Notice the mechanism directly: as price falls (denominator shrinks), yield rises, for the exact same coupon. As price rises, yield falls. This is the price/yield seesaw in formula form, and it's worth sitting with until it feels obvious rather than memorized.
+**Step 4b — why this confirms Step 3b.** Notice the mechanism directly: as price falls (denominator shrinks), yield rises, for the exact same coupon. As price rises, yield falls. This is the price/yield seesaw in formula form.
+
+![Bond price versus current yield for a fixed 50 annual coupon: yield falls as price rises, and rises as price falls](/diagrams/stage-2/the-instrument-map/04-bond-price-yield-inverse.svg)
 
 **Step 4c — a caveat worth knowing, not mastering yet.** Current yield ignores one thing: if you buy a bond below face value and hold it to maturity, you also get a gain when the face value is repaid in full (you paid 900, you get back 1,000 — a 100 gain). A more complete yield measure, called yield to maturity, accounts for this gain (or loss) spread over the remaining life of the bond. You don't need the full formula yet — just know that current yield is a useful quick approximation, while yield to maturity is the more complete, more commonly quoted number on a professional desk.
 

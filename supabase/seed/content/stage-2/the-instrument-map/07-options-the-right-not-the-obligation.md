@@ -54,11 +54,17 @@ $$\text{Put Payoff} = \max(K - S,\ 0)$$
 
 **Step 4d — breakeven, the point where profit turns from negative to zero.** For a call option, breakeven occurs when the payoff exactly equals the premium paid, meaning $S - K = p$, or $S = K + p$. Below this price, the position is a net loss (at most the full premium, if the option isn't exercised); above it, the position turns into a net profit. This single number — strike plus premium — is one of the first things an options trader checks on any new position.
 
+![Call and put payoff and profit lines, each with breakeven marked where the profit line crosses zero](/diagrams/stage-2/the-instrument-map/11-call-put-payoff-breakeven.svg)
+
+The dashed line is payoff; the solid line is profit, sitting exactly one premium below it. Notice where the solid line crosses zero — that's breakeven, and it's always shifted away from the strike by the size of the premium.
+
 ### Step 5: Intrinsic value and time value — why a premium is more than "how far in the money"
 
 **Step 5a — intrinsic value.** The **intrinsic value** of an option is simply how much it would be worth if exercised right now — for a call, $\max(S - K, 0)$ using today's price instead of the expiration price; for a put, $\max(K - S, 0)$. This is the "guaranteed" component of the option's worth today.
 
 **Step 5b — time value.** An option almost always trades for *more* than its intrinsic value, because there's still time left for the price to move further in the buyer's favor before expiration — and that remaining possibility has value too. The gap between the option's actual market premium and its intrinsic value is called **time value**. An option with a lot of time remaining until expiration, or on an asset that moves around a great deal (higher volatility), will have more time value, because there's more opportunity for a favorable price swing before the clock runs out.
+
+![Two bars with identical intrinsic value: the six-month option carries much more time value on top, for a higher total premium](/diagrams/stage-2/the-instrument-map/12-time-value-vs-time-to-expiry.svg)
 
 **Why this matters — what would go wrong if you ignored time value?** A beginner might see an option that's deep "in the money" (meaning it already has a large positive intrinsic value) and think its entire premium reflects a bargain. But part of what you're paying for is time value, which mechanically shrinks every single day as expiration approaches (a process called **time decay**) — even if the underlying price doesn't move at all. This is why options are sometimes described as a "wasting asset" for the buyer: time itself works against you unless the price moves favorably enough, and fast enough, to outrun that decay.
 

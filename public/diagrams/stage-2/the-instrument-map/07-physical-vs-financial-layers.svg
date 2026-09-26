@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="378.72pt" height="224.074359pt" viewBox="0 0 378.72 224.074359" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 224.074359 
+L 378.72 224.074359 
+L 378.72 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 32.94144 112.240503 
+L 345.77856 112.240503 
+Q 347.20704 112.240503 347.20704 110.732535 
+L 347.20704 51.921783 
+Q 347.20704 50.413815 345.77856 50.413815 
+L 32.94144 50.413815 
+Q 31.51296 50.413815 31.51296 51.921783 
+L 31.51296 110.732535 
+Q 31.51296 112.240503 32.94144 112.240503 
+z
+" clip-path="url(#p6c7a35b441)" style="fill: #131313; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 32.94144 198.948663 
+L 345.77856 198.948663 
+Q 347.20704 198.948663 347.20704 197.440695 
+L 347.20704 138.629943 
+Q 347.20704 137.121975 345.77856 137.121975 
+L 32.94144 137.121975 
+Q 31.51296 137.121975 31.51296 138.629943 
+L 31.51296 197.440695 
+Q 31.51296 198.948663 32.94144 198.948663 
+z
+" clip-path="url(#p6c7a35b441)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(57.837695 78.094005)">Financial layer: futures, funds — hedgers &amp; speculators</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(124.673906 89.496603)">(far higher trading volume)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(84.336016 164.802165)">Physical layer: real oil, wheat, storage tanks</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(72.867734 176.204763)">producers &amp; consumers who use the actual good</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 189.36 133.98892 
+Q 189.36 125.621959 189.36 119.043852 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 187.36 123.043852 
+L 189.36 119.043852 
+L 191.36 123.043852 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8a85" x="203.6448" y="125.812215" transform="rotate(-0 203.6448 125.812215)">prices flow up</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="18.778359" transform="rotate(-0 189.36 18.778359)">Two layers stacked on the same underlying good</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6c7a35b441">
+   <rect x="10.8" y="24.778359" width="357.12" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -41,6 +41,8 @@ $$
 
 **Step 3c — recognize this as a replicable payoff.** "$S_T - K$" is precisely the shape we practiced replicating in Lesson 3: one part that scales with the stock, plus one fixed part. Here, the coefficient on the stock is exactly 1, and the fixed part is $-K$ (an amount you owe at time $T$).
 
+![The call payoff and put payoff are each kinked, but call minus put nets to a single straight line, S_T minus K](/diagrams/stage-2/no-arbitrage-and-pricing-logic/06-call-minus-put-equals-forward.svg)
+
 **Step 3d — build the replicating portfolio.** To replicate "$1$ share's worth of stock exposure, minus a fixed $K$ owed at time $T$," you hold: one share of the stock today (cost: $S_0$, the stock's current price), and you borrow money today in an amount that will require repaying exactly $K$ at time $T$. If the risk-free rate lets $1$ grow to $1+r$ over the period (we'll formalize this discounting mechanics fully in Lessons 6–7), the amount you must borrow today to owe exactly $K$ at $T$ is $K/(1+r)$ — call this the **present value of $K$**, written $PV(K)$.
 
 **Step 3e — apply the Law of One Price.** Since "long call, short put" and "long stock, borrow $PV(K)$" produce the exact same payoff at $T$ in every scenario, they must cost the same today:

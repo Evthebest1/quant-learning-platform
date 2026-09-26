@@ -62,11 +62,15 @@ $$\text{Spread profit} = 30{,}000 \times 0.04 = \$1{,}200$$
 $$\text{Inventory loss} = 50{,}000 \times (33.00 - 31.50) = 50{,}000 \times 1.50 = \$75{,}000$$
 $$\text{Net result} = 1{,}200 - 75{,}000 = -\$73{,}800$$
 
+![A \$1,200 spread profit wiped out by a \$75,000 overnight inventory loss, for a net result of -\$73,800](/diagrams/stage-2/market-microstructure/07-inventory-risk-wipeout.svg)
+
 *Why this matters on a desk:* This is inventory risk in action — a single overnight price move wiped out not just the day's spread profit but a huge additional amount, because the market maker was left holding a large, unbalanced position. This is exactly why sophisticated market makers hedge (e.g., using related securities or derivatives) and widen their spreads or reduce size when they sense one-sided flow building up.
 
 **Example 3: Comparing a liquid and illiquid stock's response to the same trade size**
 
 Stock LIQD (heavily market-made) has a deep book: 5,000 shares available within one cent of the best ask. Stock THIN (barely market-made) has only 100 shares available at its best ask, with the next level 20 cents higher. A trader submits a market buy for 2,000 shares of each.
+
+![LIQD has 5,000 shares within a penny of the best ask; THIN has only 100 shares at the best ask before jumping 20 cents](/diagrams/stage-2/market-microstructure/08-liquid-vs-illiquid-depth.svg)
 
 For LIQD, the order fills entirely within that one-cent band — negligible price impact. For THIN, only 100 shares fill at the best ask; the remaining 1,900 shares must walk up through much wider, sparser levels, moving the average price significantly higher (exactly like Lesson 2's Example 2, but more extreme).
 

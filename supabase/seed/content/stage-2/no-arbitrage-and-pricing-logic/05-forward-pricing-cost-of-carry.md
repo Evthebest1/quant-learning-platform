@@ -69,6 +69,8 @@ A non-dividend-paying stock trades at $S_0 = 50$. The 1-year risk-free rate impl
 
 A stock trades at $S_0=100$ and is expected to pay a dividend with present value $PV(D) = 2$ before the 1-year forward's delivery date. The 1-year risk-free rate implies $(1+r)=1.05$. Using the dividend-adjusted formula: $F_0 = (S_0 - PV(D))(1+r) = (100-2)\times 1.05 = 98 \times 1.05 = 102.90$.
 
+![Spot price of $100 reduced to $98 by the dividend, then grown by financing to a forward price of \$102.90](/diagrams/stage-2/no-arbitrage-and-pricing-logic/07-cost-of-carry-buildup.svg)
+
 *Why this matters on a desk:* notice the forward price (102.90) is lower than the simple no-dividend calculation would have given ($100\times1.05=105$). This is because whoever holds the forward (rather than the stock itself) misses out on the dividend, so the forward price must be reduced to compensate — an equity derivatives desk gets this wrong constantly if it forgets to account for an upcoming dividend, and it's one of the first things checked when a stock forward or futures price looks "off."
 
 **Example 3: cash-and-carry arbitrage when the forward is mispriced.**

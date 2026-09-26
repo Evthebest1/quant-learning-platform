@@ -86,6 +86,8 @@ A structured settlement pays $5,000$ per year for 10 years, with a discount rate
 
 A bond has face value $1,000$, pays a 3% annual coupon ($30$/year) for 4 years, and the market's required rate for bonds like it is 5%. Cash flows: $30, 30, 30, 1030$ at years 1–4. $PV = \frac{30}{1.05}+\frac{30}{1.05^2}+\frac{30}{1.05^3}+\frac{1030}{1.05^4} \approx 28.57+27.21+25.92+847.38 \approx 929.08$.
 
+![A dollar due in year 1 is worth 95.2% of its face amount today; by year 4 that's fallen to 82.3%](/diagrams/stage-2/no-arbitrage-and-pricing-logic/09-bond-cashflow-discounting.svg)
+
 *Why this matters on a desk:* this bond's coupon (3%) is lower than the market's required rate (5%), so it prices below face value ($929.08$ vs. $1,000$) — trading "at a discount." A bond trader seeing this bond quoted significantly above or below $929.08$ would immediately suspect either a pricing error or a difference in assumed credit risk, since the raw discounted-cash-flow math is unambiguous once the rate and coupon are known.
 
 ## Problems

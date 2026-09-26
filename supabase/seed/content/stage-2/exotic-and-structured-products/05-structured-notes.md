@@ -27,7 +27,13 @@ Every previous lesson in this module built one exotic feature at a time: a barri
 ## Examples
 
 **Example 1: Fully decomposing a principal-protected note with numbers.**
-An investor puts 100,000 EUR into a 5-year note. The bank determines that 82,000 EUR invested today in a zero-coupon bond grows to exactly 100,000 EUR in 5 years. The remaining 18,000 EUR buys call options on an index, giving the investor 60% participation in any index gain (this participation rate is a given output of the option-pricing step, not something we compute here). If the index rises 40% over the five years, the investor receives their 100,000 EUR principal back, plus $60\% \times 40\% \times 100{,}000 = 24{,}000$ EUR from the participation feature, for a total of 124,000 EUR. If the index falls 40% instead, the call options expire worthless, and the investor still receives exactly 100,000 EUR — the full principal, no loss.
+An investor puts 100,000 EUR into a 5-year note. The bank determines that 82,000 EUR invested today in a zero-coupon bond grows to exactly 100,000 EUR in 5 years.
+
+![100,000 EUR split into an 82,000 EUR zero-coupon bond for the guarantee and 18,000 EUR of call options for the upside](/diagrams/stage-2/exotic-and-structured-products/08-note-capital-split.svg)
+
+The remaining 18,000 EUR buys call options on an index, giving the investor 60% participation in any index gain (this participation rate is a given output of the option-pricing step, not something we compute here). If the index rises 40% over the five years, the investor receives their 100,000 EUR principal back, plus $60\% \times 40\% \times 100{,}000 = 24{,}000$ EUR from the participation feature, for a total of 124,000 EUR. If the index falls 40% instead, the call options expire worthless, and the investor still receives exactly 100,000 EUR — the full principal, no loss.
+
+![The note's value at maturity versus index return: flat at the guaranteed principal on the downside, rising at 60% of the gain on the upside, compared to pure equity and a pure bond](/diagrams/stage-2/exotic-and-structured-products/09-note-payoff-vs-alternatives.svg)
 *Why this matters on a desk:* being able to walk a client through exactly where their 100,000 EUR went (82,000 EUR to the guarantee, 18,000 EUR to the upside) is what separates a structurer who understands the product from someone reciting a brochure — and it immediately shows the client why they don't get 100% participation.
 
 **Example 2: Decomposing a yield-enhancement (reverse convertible-style) note.**

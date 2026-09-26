@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="378.72pt" height="279.134437pt" viewBox="0 0 378.72 279.134437" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 279.134437 
+L 378.72 279.134437 
+L 378.72 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.79904 117.094118 
+L 102.93696 117.094118 
+Q 104.36544 117.094118 104.36544 116.009958 
+L 104.36544 87.279718 
+Q 104.36544 86.195557 102.93696 86.195557 
+L 25.79904 86.195557 
+Q 24.37056 86.195557 24.37056 87.279718 
+L 24.37056 116.009958 
+Q 24.37056 117.094118 25.79904 117.094118 
+z
+" clip-path="url(#p5a93bd8347)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 275.78304 117.094118 
+L 352.92096 117.094118 
+Q 354.34944 117.094118 354.34944 116.009958 
+L 354.34944 87.279718 
+Q 354.34944 86.195557 352.92096 86.195557 
+L 275.78304 86.195557 
+Q 274.35456 86.195557 274.35456 87.279718 
+L 274.35456 116.009958 
+Q 274.35456 117.094118 275.78304 117.094118 
+z
+" clip-path="url(#p5a93bd8347)" style="fill: #131313; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 150.79104 252.614117 
+L 227.92896 252.614117 
+Q 229.35744 252.614117 229.35744 251.529957 
+L 229.35744 222.799717 
+Q 229.35744 221.715557 227.92896 221.715557 
+L 150.79104 221.715557 
+Q 149.36256 221.715557 149.36256 222.799717 
+L 149.36256 251.529957 
+Q 149.36256 252.614117 150.79104 252.614117 
+z
+" clip-path="url(#p5a93bd8347)" style="fill: #131313; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="64.368" y="104.112611" transform="rotate(-0 64.368 104.112611)">EUR</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="314.352" y="104.112611" transform="rotate(-0 314.352 104.112611)">USD</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="239.632611" transform="rotate(-0 189.36 239.632611)">JPY</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 105.652153 101.644837 
+Q 189.361338 101.644837 271.281669 101.644837 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 267.281669 99.644837 
+L 271.281669 101.644837 
+L 267.281669 103.644837 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f0a03c" x="189.36" y="90.803238" transform="rotate(-0 189.36 90.803238)">×1.10 (EUR/USD)</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 291.607179 118.052071 
+Q 246.501025 169.40276 202.575421 219.409463 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 206.717835 217.724112 
+L 202.575421 219.409463 
+L 203.712589 215.084321 
+" style="fill: none; stroke: #f0a03c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #f0a03c" transform="translate(263.395245 171.399977)">×150</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #f0a03c" transform="translate(254.921144 181.601637)">(USD/JPY)</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 166.483417 220.873735 
+Q 112.576381 169.402146 59.963144 119.165903 
+" style="fill: none; stroke: #4ea1d3; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 61.475008 123.374736 
+L 59.963144 119.165903 
+L 64.237328 120.481712 
+" style="fill: none; stroke: #4ea1d3; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #4ea1d3" transform="translate(21.5136 166.618453)">market quote:</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #4ea1d3" transform="translate(21.5136 176.820113)">168 (vs. 165</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #4ea1d3" transform="translate(21.5136 187.022438)">calculated)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="18.398438" transform="rotate(-0 189.36 18.398438)">A quoted rate that beats the calculated chain = arbitrage</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5a93bd8347">
+   <rect x="10.8" y="24.398438" width="357.12" height="243.936"/>
+  </clipPath>
+ </defs>
+</svg>

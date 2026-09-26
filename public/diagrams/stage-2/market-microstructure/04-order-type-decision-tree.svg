@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="378.72pt" height="246.250359pt" viewBox="0 0 378.72 246.250359" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 246.250359 
+L 378.72 246.250359 
+L 378.72 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.65664 101.462967 
+L 124.36416 101.462967 
+Q 125.79264 101.462967 125.79264 99.777591 
+L 125.79264 46.688247 
+Q 125.79264 45.002871 124.36416 45.002871 
+L 18.65664 45.002871 
+Q 17.22816 45.002871 17.22816 46.688247 
+L 17.22816 99.777591 
+Q 17.22816 101.462967 18.65664 101.462967 
+z
+" clip-path="url(#pef22907b04)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 136.50624 101.462967 
+L 242.21376 101.462967 
+Q 243.64224 101.462967 243.64224 99.777591 
+L 243.64224 46.688247 
+Q 243.64224 45.002871 242.21376 45.002871 
+L 136.50624 45.002871 
+Q 135.07776 45.002871 135.07776 46.688247 
+L 135.07776 99.777591 
+Q 135.07776 101.462967 136.50624 101.462967 
+z
+" clip-path="url(#pef22907b04)" style="fill: #131313; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 254.35584 101.462967 
+L 360.06336 101.462967 
+Q 361.49184 101.462967 361.49184 99.777591 
+L 361.49184 46.688247 
+Q 361.49184 45.002871 360.06336 45.002871 
+L 254.35584 45.002871 
+Q 252.92736 45.002871 252.92736 46.688247 
+L 252.92736 99.777591 
+Q 252.92736 101.462967 254.35584 101.462967 
+z
+" clip-path="url(#pef22907b04)" style="fill: #262626; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 118.65024 211.012407 
+L 260.06976 211.012407 
+Q 261.49824 211.012407 261.49824 209.327031 
+L 261.49824 156.237687 
+Q 261.49824 154.552311 260.06976 154.552311 
+L 118.65024 154.552311 
+Q 117.22176 154.552311 117.22176 156.237687 
+L 117.22176 209.327031 
+Q 117.22176 211.012407 118.65024 211.012407 
+z
+" clip-path="url(#pef22907b04)" style="fill: #131313; stroke: #8a8a85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(54.000463 70.237997)">Trigger?</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(16.920837 80.800404)">immediate vs. stop price</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(165.214313 70.237997)">Price limit?</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(139.167687 80.800404)">none (market) vs. limit</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(285.764413 70.237997)">Duration?</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(260.810225 80.800404)">day / GTC / IOC / FOK</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(120.764063 179.549205)">Every order = a combination</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(136.637227 190.951803)">of these three choices</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 72.436331 102.39551 
+Q 85.795019 128.007293 98.326438 152.033004 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 98.24989 147.561523 
+L 98.326438 152.033004 
+L 94.703325 149.411354 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 188.739879 102.522551 
+Q 180.431752 128.008401 172.678057 151.793484 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 175.81932 148.61033 
+L 172.678057 151.793484 
+L 172.016291 147.370582 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 305.685345 101.919106 
+Q 275.067965 128.008351 245.812168 152.937383 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 250.153917 151.865365 
+L 245.812168 152.937383 
+L 247.559603 148.820774 
+" style="fill: none; stroke: #8a8a85; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="18.778359" transform="rotate(-0 189.36 18.778359)">An order type is three independent decisions</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pef22907b04">
+   <rect x="10.8" y="24.778359" width="357.12" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

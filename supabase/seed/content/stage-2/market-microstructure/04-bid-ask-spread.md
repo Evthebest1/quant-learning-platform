@@ -65,6 +65,8 @@ Stock LOWP trades with best bid \$4.90 and best ask 5.00 (spread = 0.10). Stock 
 $$\text{LOWP spread \%} = \frac{0.10}{4.95} \times 100 \approx 2.02\%$$
 $$\text{HIGHP spread \%} = \frac{0.40}{200.00} \times 100 = 0.20\%$$
 
+![Dollar spread bar chart makes HIGHP look pricier, but the percentage-of-price chart shows LOWP is ten times more expensive to trade](/diagrams/stage-2/market-microstructure/06-spread-pct-comparison.svg)
+
 *Why this matters on a desk:* Even though HIGHP has a larger dollar spread (\$0.40 vs. \$0.10), it's actually roughly ten times *cheaper* to trade as a fraction of price. A trader comparing "which stock is more expensive to trade" purely by looking at the raw dollar spread would get the wrong answer — always normalize by price.
 
 **Example 3: A wide spread on an illiquid stock**

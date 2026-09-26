@@ -24,11 +24,15 @@ This is the single most important and most surprising idea in this lesson, so le
 
 *Why this matters / what would go wrong if you got this backwards?* Without novation, every trader would need to personally worry about whether their specific counterparty — a total stranger — will actually follow through and deliver what they promised. With novation, that worry disappears: the clearinghouse is a well-capitalized, highly regulated institution built specifically to always follow through, and it manages the far smaller, more specialized problem of whether any individual trader might default, using tools like required collateral deposits (called **margin**) from all its members. This is precisely why you can trust that your trade will complete even though you have zero personal knowledge of who was on the other side — the clearinghouse has absorbed that risk entirely.
 
+![Without a clearinghouse a buyer and seller are directly exposed to each other; with novation, the clearinghouse becomes the counterparty to both](/diagrams/stage-2/market-microstructure/13-novation.svg)
+
 **Step 4: Settlement is the actual, final exchange — shares for cash — that completes the trade, and it doesn't happen instantly.**
 
 Once clearing has confirmed exactly what's owed, **settlement** is the step where the actual transfer occurs: shares move from the seller's account to the buyer's account, and cash moves from the buyer's account to the seller's account, finalizing the trade. Historically, and even today, this doesn't happen at the exact instant of execution — there's a standard delay, called the **settlement cycle**, or **T+n** (trade date plus n business days). As of the mid-2020s in the U.S. equity market, the standard settlement cycle is **T+1** — one business day after the trade date (this was shortened from the previous T+2 standard in 2024, following a broader multi-decade trend of shortening settlement times as technology improved).
 
 *Why does a delay exist at all, rather than settling instantly?* Historically, physical stock certificates genuinely had to be located and delivered, and payments had to clear through the banking system, both of which took real time — the delay is a holdover from an era of physical, manual processes, progressively shortened as electronic record-keeping made faster settlement possible. Instant, real-time settlement is technically an active area of development, but as of today, a short delay remains standard practice.
+
+![Timeline: Monday's execution and clearing, followed by Tuesday's settlement under T+1](/diagrams/stage-2/market-microstructure/14-settlement-timeline.svg)
 
 **Step 5: What happens if you sell shares you already own versus shares you're buying — walk through both sides of a single trade explicitly.**
 

@@ -54,7 +54,11 @@ Separate from *what* triggers an order and *what price* it accepts, you also nee
 
 **Step 5: Putting the pieces together — every order is a combination of these choices.**
 
-Every order you'll ever place is really answering three independent questions: (1) What triggers it — immediately, or only once a stop price is touched? (2) What price constraint applies once active — none (market) or a specific limit? (3) How long should it remain valid — day, GTC, IOC, FOK? Seeing order types as combinations of these three dimensions, rather than as an unrelated list to memorize, is what lets you reason about brand-new or exotic order types you'll encounter later in your trading career without having to look each one up from scratch.
+Every order you'll ever place is really answering three independent questions: (1) What triggers it — immediately, or only once a stop price is touched? (2) What price constraint applies once active — none (market) or a specific limit? (3) How long should it remain valid — day, GTC, IOC, FOK?
+
+![Every order answers three independent questions: trigger, price limit, and duration](/diagrams/stage-2/market-microstructure/04-order-type-decision-tree.svg)
+
+Seeing order types as combinations of these three dimensions, rather than as an unrelated list to memorize, is what lets you reason about brand-new or exotic order types you'll encounter later in your trading career without having to look each one up from scratch.
 
 ## Examples
 
@@ -80,7 +84,11 @@ A trader places a limit buy order for 200 shares of NUVA at \$24.52 — a price 
 
 **Example 3: A stop-market order triggering during a fast drop**
 
-A trader owns shares of a stock currently trading at \$60.00 and places a stop-market sell order with a stop price of 58.00, intending to limit losses. News breaks, and the price drops rapidly: 59, 58.50, 58.00 (trigger touched — the stop order becomes a live market sell order), but by the time it reaches the book and matches, the best bid has already fallen further to 57.40 because other sellers reacted at the same instant. The trader's shares sell at 57.40, not \$58.00.
+A trader owns shares of a stock currently trading at \$60.00 and places a stop-market sell order with a stop price of 58.00, intending to limit losses. News breaks, and the price drops rapidly: 59, 58.50, 58.00 (trigger touched — the stop order becomes a live market sell order), but by the time it reaches the book and matches, the best bid has already fallen further to 57.40 because other sellers reacted at the same instant.
+
+![Price dropping from \$60 through the \$58 stop trigger to an actual fill of \$57.40](/diagrams/stage-2/market-microstructure/05-stop-order-gap.svg)
+
+The trader's shares sell at 57.40, not \$58.00.
 
 *Why this matters on a desk:* This is the single most important thing to understand about stop-market orders before relying on one to "protect" a position: the stop price is a trigger, not a guarantee. In fast or thin markets, the realized fill can be meaningfully worse than the stop level — a gap traders call "slippage on the stop," which previews the general slippage concept covered fully in Lesson 8.
 

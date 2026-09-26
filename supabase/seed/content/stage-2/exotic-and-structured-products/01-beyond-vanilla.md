@@ -14,6 +14,8 @@ You already know a vanilla call: pay a premium today, and at expiry you get $\ma
 
 **Step 3: understand the three families of departure from vanilla.** Almost every exotic product breaks one of three things:
 
+![Vanilla option branching into three families: path dependence, payoff shape, and combination/wrapper products](/diagrams/stage-2/exotic-and-structured-products/01-three-families-map.svg)
+
 1. **Path dependence.** The payoff depends on the underlying's *entire journey*, not just where it ends up. Did it ever touch a certain level (barriers)? What was its average price over the life of the trade (Asians)? What was the best or worst price it hit along the way (lookbacks)? All three questions require watching the whole path, which is fundamentally more information than "where did it end up."
 
    *Why this matters:* a path-dependent option can be dramatically cheaper or more expensive than a vanilla option with the same strike and expiry, because it's answering a narrower or broader question. Get this backwards — price a path-dependent option as if only the endpoint mattered — and you will misprice it, sometimes by a lot, because you've thrown away real information the payoff actually uses.

@@ -22,6 +22,8 @@ Let's retrace the path so you can see it as a single chain rather than seven sep
 
 Here's the single idea sitting underneath everything above: **every pricing formula in this module is derived by finding two things with identical future payoffs and asserting, via no-arbitrage, that they must cost the same today.** Discounting, put-call parity, and cost-of-carry aren't three unrelated formulas to memorize — they're the *same argument*, run three times, on three different targets (a cash payment, an option, and a forward contract).
 
+![Law of One Price feeding arbitrage as its enforcement mechanism, replication as the technique, branching into put-call parity, forward pricing, and discounting](/diagrams/stage-2/no-arbitrage-and-pricing-logic/10-unification-map.svg)
+
 **Step 3: why this "one-sentence idea" is worth taking seriously, not just admiring.**
 
 You might think: fine, that's a nice unifying observation, but why does it matter practically? Here's the concrete payoff (pun intended): once you internalize the *pattern* — describe the target payoff, find or build a replicating portfolio with an identical payoff, invoke the Law of One Price, derive the price, and identify the specific arbitrage trade if the market price ever disagrees — you can apply that same five-step pattern to derivative contracts you've *never seen before*. You are not memorizing a list of formulas; you're learning a method that generates the correct formula for a new situation, on the spot, from first principles. That's a fundamentally more durable and valuable skill.
