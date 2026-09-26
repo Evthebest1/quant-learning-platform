@@ -18,6 +18,8 @@ Think of execution as three layers stacked on top of each other:
 
 Lessons 2–4 were about layer 2. This lesson is layer 3. A good schedule can be ruined by a bad router, which leaks information or pays needless fees on every slice.
 
+![Three layers: strategy decides what, execution algorithm decides when and how much, smart order router decides where](/diagrams/stage-4/execution-algorithms/06-execution-layers.svg)
+
 ### Step 2: The all-in price
 
 Recall maker-taker pricing: most lit venues charge a fee to orders that **take** liquidity (cross the spread) and pay a rebate to orders that **make** liquidity (rest in the book and get filled). Inverted venues do the reverse. Fees are small — typically a fraction of a cent per share — but they are per share, and they sit on top of prices quoted in whole cents.
@@ -43,6 +45,8 @@ The expected cost of posting is roughly
 $$E[\text{cost}] = p \cdot (\text{cost if filled}) + (1 - p) \cdot (\text{cost of chasing later})$$
 
 and the router posts only when this beats the certain cost of taking.
+
+![Expected cost of posting falls with fill probability and beats the certain cost of taking above about 29%](/diagrams/stage-4/execution-algorithms/06-post-vs-take.svg)
 
 ### Step 4: Sweeping many venues at once
 

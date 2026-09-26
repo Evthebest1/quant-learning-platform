@@ -79,6 +79,8 @@ A number: $\sigma_c = 60$ bps and 200 orders per broker give $\text{SE} = 60 \ti
 
 Put together, TCA is how a quant desk learns. Post-trade data recalibrates the impact model ($Y$ and the exponent in the square-root law), the volume profiles for VWAP, and the venue rankings in the router. Better models improve pre-trade forecasts, which feed back into portfolio construction and strategy capacity. In Backtesting & Strategy Evaluation, the transaction cost model you subtract from every backtest should be exactly the one your TCA has validated.
 
+![TCA feedback loop: pre-trade estimate, execution with intraday monitoring, post-trade measurement, model recalibration](/diagrams/stage-4/execution-algorithms/07-tca-loop.svg)
+
 ## Examples
 
 ### Example 1: A post-trade TCA table
@@ -120,6 +122,8 @@ simple average IS:    14.84 bps
 ```
 
 Against arrival, every order cost money. Against VWAP, orders o1 and o2 *beat* the benchmark (negative cost) while o3 and o4 lost to it. The two benchmarks tell different stories because the market moved against o1 and o2 while they were working (up during the buy, down during the sell), and VWAP moves along with the market. The simple average is pulled up by o3, a small 164,000-dollar order; the notional-weighted figure, dominated by the 9-million-dollar o2 and the 7.8-million-dollar o4, is the one that matches the fund's actual dollar cost.
+
+![Four orders measured against arrival price and interval VWAP: the same fills look costly on one benchmark and cheap on the other](/diagrams/stage-4/execution-algorithms/07-benchmarks-compared.svg)
 
 ### Example 2: Is broker A really better than broker B?
 

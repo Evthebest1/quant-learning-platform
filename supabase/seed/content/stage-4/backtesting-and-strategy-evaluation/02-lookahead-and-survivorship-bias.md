@@ -96,6 +96,8 @@ with shift(1):  Sharpe = 0.05
 
 The data has no predictability at all, and the correctly timed rule finds none (0.05 is just noise). The buggy version finds a Sharpe of 6.25, because today's return makes up one fifth of the 5-day average whose sign decides the position. The position and the return are positively correlated by construction.
 
+![Two equity curves on the same noise: without the shift it compounds to a Sharpe of 6, with shift(1) it stays flat](/diagrams/stage-4/backtesting-and-strategy-evaluation/02-lookahead-equity-curves.svg)
+
 ### Example 2: Survivorship bias in a simulated universe
 
 We simulate 2,000 stocks over 10 years with zero average log return and 35% annual volatility. Any stock whose value falls below 30% of its starting value is "delisted", so it disappears from a survivors-only database.
@@ -131,6 +133,8 @@ median 10y growth, survivors: 1.303
 About 22% of stocks are delisted. Across all stocks the average log return is essentially zero, as designed. The survivors show about +3.6% a year and a median 10-year gain of 30%, purely from the filter. (For simplicity the "all stocks" figures keep simulating delisted stocks' paths; in reality an investor would have been stuck with the loss at delisting, which makes the true picture slightly worse still.)
 
 *Desk takeaway:* an equity backtest on a survivor-only universe can easily gain several percent a year of fake return, larger than the edge of most real strategies.
+
+![Fan of simulated stock paths: those that hit the 0.3 delisting line vanish, leaving only the survivors in the database](/diagrams/stage-4/backtesting-and-strategy-evaluation/02-survivorship-paths.svg)
 
 ### Example 3: The earnings-date trap
 

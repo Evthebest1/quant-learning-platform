@@ -22,6 +22,8 @@ Numbers: 4 years of data gives an annual Sharpe error of about 0.5. 25 years giv
 
 Fat tails and negative skew (common in strategies that sell insurance-like payoffs) make the error larger than this formula says.
 
+![Band of plus or minus two standard errors around an observed Sharpe of 1.0, narrowing as years of data grow](/diagrams/stage-4/backtesting-and-strategy-evaluation/04-sharpe-error-vs-years.svg)
+
 ### Step 2: Drawdown-based ratios
 
 Maximum drawdown (MDD) is a single worst event. Two ratios put it next to return:
@@ -48,6 +50,8 @@ $$E = p\,\bar{W} - (1-p)\,\bar{L}$$
 Numbers: $p = 0.35$, $\bar{W} = 3$, $\bar{L} = 1$ gives $E = 1.05 - 0.65 = 0.40$ per trade: profitable despite losing most of the time. Flip it: $p = 0.7$, $\bar{W} = 1$, $\bar{L} = 3$ gives $E = 0.7 - 0.9 = -0.2$: losing money despite winning most of the time.
 
 The breakeven hit rate for a given payoff ratio $b = \bar{W}/\bar{L}$ solves $pb = 1 - p$, so $p^{*} = 1/(1+b)$. With a payoff ratio of 3, you only need to be right 25% of the time.
+
+![Breakeven curve p = 1/(1+b) splitting hit rate vs payoff ratio into a money-making region above and a losing region below](/diagrams/stage-4/backtesting-and-strategy-evaluation/04-breakeven-hit-rate.svg)
 
 ### Step 5: Profit factor
 

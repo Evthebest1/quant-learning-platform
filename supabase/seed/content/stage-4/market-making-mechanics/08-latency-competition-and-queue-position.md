@@ -109,6 +109,8 @@ ahead= 4000  P(fill in 60s)=0.031  avg size of filling order=   796
 
 Two effects. Fill probability collapses as the queue ahead grows. And the orders that do reach you get larger: at the front, a typical order of about 300 shares; at the back, the filling order averages nearly 800. If larger orders carry more information (Step 3), back-of-queue fills are systematically more toxic. The front row is better in both quantity and quality.
 
+![Fill probability falling and average filling-order size rising as more shares sit ahead in the queue](/diagrams/stage-4/market-making-mechanics/08-queue-position.svg)
+
 ### Example 3: The cost of losing speed races
 
 A market maker quotes 200 shares on each side in a stock where about 500 times a day the fair value jumps by 0.03 in one direction. Each time, if it loses the race to cancel, it is picked off for $200 \times 0.03 = 6$. If it loses 40% of races, the daily cost is $500 \times 0.40 \times 6 = 1{,}200$, or \$1,200 a day. Cutting the loss rate to 10\% saves $500 \times 0.30 \times 6 = 900$ a day, around \$225,000 a year over 250 days — in one stock. Across hundreds of stocks, that is the budget that justifies microwave links and FPGAs.

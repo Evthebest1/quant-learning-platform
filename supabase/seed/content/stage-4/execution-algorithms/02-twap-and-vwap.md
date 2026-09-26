@@ -110,6 +110,8 @@ The VWAP schedule trades 38,000 shares in the last half hour and only 9,000 at l
 
 *Why this matters on a desk:* the cumulative column is what the trader watches. If at 12:30 the algorithm has done 35% instead of 48%, it is behind schedule and must catch up, usually by crossing the spread more often.
 
+![Half-hourly schedule for 200,000 shares: flat TWAP line vs U-shaped VWAP bars heavy at the open and close](/diagrams/stage-4/execution-algorithms/02-twap-vs-vwap-schedule.svg)
+
 ### Example 2: Computing VWAP and slippage against it
 
 The market prints these trades during your order's window: 2,000 shares at 100.00, 3,000 at 100.10, 1,000 at 100.20, and 4,000 at 99.90.

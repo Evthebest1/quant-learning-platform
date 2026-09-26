@@ -33,6 +33,8 @@ There are two ways to slide the training window:
 
 A simple number: with 10 years of data, 2-year training and 1-year test windows, you get 8 test years (years 3 to 10), and 8 separate parameter choices.
 
+![Rolling vs anchored walk-forward: each training window is followed by a test window, stepping forward through time](/diagrams/stage-4/backtesting-and-strategy-evaluation/06-walk-forward-windows.svg)
+
 ### Step 3: What walk-forward reveals
 
 Compare the walk-forward Sharpe with the Sharpe of the best parameter chosen with hindsight over the same period. The gap measures how much of the in-sample result came from selection. Also look at the **parameter path**: if the chosen lookback jumps between 5 and 200 from one year to the next, the optimisation is chasing noise. A real, stable effect tends to produce similar parameter choices window after window.
@@ -163,6 +165,8 @@ test [15, 16, 17, 18, 19] | train [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 ```
 
 Take the second fold (test days 5 to 9). Days 3 and 4 are purged: their 3-day labels (3 to 5 and 4 to 6) reach into the test fold. Day 2's label covers 2 to 4 and is kept. Days 10 and 11 are embargoed, so training resumes at 12. A naive k-fold would have trained on days 0 to 4 and 10 to 19: four extra observations, each of which leaks information about the test fold.
+
+![Four purged folds over 20 days: test block, purged days before it, embargoed days after it, and training elsewhere](/diagrams/stage-4/backtesting-and-strategy-evaluation/06-purged-kfold.svg)
 
 ### Example 3: Counting walk-forward windows
 

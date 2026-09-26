@@ -57,6 +57,8 @@ At 1x, the asset must go to zero to wipe you out. At 4x, a 25% fall is enough. A
 
 Now combine this with the recovery asymmetry from Drawdowns and Stop-Losses. A 15% drawdown in the asset, harmless on its own, becomes a 60% loss of equity at 4x and requires a 150% gain to recover. Most assets have seen 25% drawdowns; most strategies have seen worse drawdowns than their backtests suggested. A leveraged position has to survive *every* path, not just the average one, and Example 3 shows how quickly the probability of ruin rises.
 
+![Equity remaining vs asset fall at 1x, 2x, 4x and 8x leverage: wiped out at âˆ’50%, âˆ’25% and âˆ’12.5%](/diagrams/stage-4/risk-management-in-practice/07-leverage-ruin-threshold.svg)
+
 ### Step 6: The forced-selling spiral
 
 Margin creates feedback. Prices fall, so equity falls, so margin calls go out. Leveraged holders who can't find cash must sell. Their selling pushes prices down further, triggering more margin calls. This is the **margin spiral** (or **leverage spiral**).
@@ -66,6 +68,8 @@ It is made worse by **haircuts**. When you borrow against a bond in the repo mar
 $$L_{\max} = \frac{1}{h}$$
 
 where $h$ is the haircut. In a crisis, lenders raise haircuts because the collateral has become riskier and harder to sell. If the haircut rises from 2% to 10%, maximum leverage falls from 50x to 10x, and a fund at 50x must shrink its assets by 80% *immediately*, whatever the price. Everyone holding the same collateral is forced to do the same. This combination of market and funding liquidity is the core mechanism of most financial crises.
+
+![Leverage spiral loop: prices fall, equity falls, margin calls rise, forced selling pushes prices down further](/diagrams/stage-4/risk-management-in-practice/07-margin-spiral.svg)
 
 ### Step 7: Leverage and volatility drag
 

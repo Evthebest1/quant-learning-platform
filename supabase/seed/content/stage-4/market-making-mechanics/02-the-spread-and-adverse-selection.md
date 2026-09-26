@@ -135,6 +135,8 @@ trade 60: P(V_H)=0.992  bid=100.977  ask=100.990  spread=0.013
 
 The path is noisy — after 10 trades the net count happens to be zero, and between trades 30 and 40 a run of uninformed sells pulls the belief back — but the drift is unmistakable. By trade 60 the quotes are within about 0.02 of the true value 101 and the spread has almost vanished. Every belief on the path is a power of 1.5 in odds form: 0.835 is a net 4 buys, 0.919 is a net 6 ($1.5^6/(1+1.5^6) \approx 0.919$), and 0.992 is a net 12.
 
+![Bid and ask stepping with each trade and closing in on the true value of 101, with the spread shrinking from 0.40 to 0.013](/diagrams/stage-4/market-making-mechanics/02-quotes-converge.svg)
+
 ### Example 3: Who pays whom
 
 With $p = 0.5$ and $\mu = 0.2$, take 100 trades. On average 20 are informed and 80 uninformed. Each uninformed trade pays the market maker 0.2 (half the spread) relative to the expected value, a total of $80 \times 0.2 = 16$. Each informed trade costs the market maker $1 - 0.2 = 0.8$, a total of $20 \times 0.8 = 16$. Net zero. The spread is a transfer from uninformed to informed traders, collected and paid out by the market maker. (This is the first-trade picture; as beliefs update, per-trade amounts shrink, but the transfer logic is the same.)

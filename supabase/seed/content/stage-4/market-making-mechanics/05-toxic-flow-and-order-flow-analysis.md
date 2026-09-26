@@ -31,6 +31,8 @@ Two shapes matter:
 
 The horizon at which the curve flattens out tells you *how fast* the information gets into the price. A curve that drops within a second signals very fast, latency-driven traders; a curve that keeps drifting over minutes signals slower, research-driven information.
 
+![Markout curves after a fill: benign flow stays at +1 cent while toxic flow falls to âˆ’2 cents within minutes](/diagrams/stage-4/market-making-mechanics/05-markout-curves.svg)
+
 ### Step 3: Flow toxicity — segment and price it
 
 **Flow toxicity** is the degree to which a stream of orders adversely selects the liquidity provider. The practical lesson from Lesson 2 is that uninformed flow pays for informed flow. So market makers try to *segment*: split flow by source and price each segment according to its own markouts.
@@ -62,6 +64,8 @@ $$\text{VPIN} = \frac{1}{nV}\sum_{\tau=1}^{n} \left| V^B_\tau - V^S_\tau \right|
 VPIN runs from 0 (perfectly balanced flow) to 1 (entirely one-sided). A worked number: five buckets of 10,000 shares with buy volumes 5,200, 6,100, 7,800, 8,500 and 9,000. Imbalances $|2V^B - V|$ are 400, 2,200, 5,600, 7,000 and 8,000, summing to 23,200. VPIN $= 23{,}200/50{,}000 = 0.464$, and it is clearly rising.
 
 Its authors argued VPIN was elevated in the hours before the May 2010 Flash Crash; other researchers disputed how much predictive power it adds beyond volume and volatility. Treat it as a well-known example of a family of **order-flow imbalance** signals rather than a magic indicator. Desks use many such features — trade imbalance, quote imbalance at the top of the book, sweeps across several levels — as inputs to decide when to widen, skew, or step back.
+
+![Five volume buckets of 10,000 shares turning increasingly buyer-dominated, giving VPIN of 0.464](/diagrams/stage-4/market-making-mechanics/05-vpin-buckets.svg)
 
 ### Step 6: What a desk does with all this
 

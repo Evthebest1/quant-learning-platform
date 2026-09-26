@@ -29,6 +29,8 @@ A number: a buy metaorder pushes the price up 40 bps by the time it finishes. An
 
 The Almgren-Chriss model (Lesson 4) used exactly this split: temporary impact $\eta v$, depending on the trading *rate*, and permanent impact $\gamma$ per share, depending on the total *quantity*.
 
+![Price path during and after a buy: impact peaks at 40 bps when buying ends, then reverts to a permanent 25 bps](/diagrams/stage-4/execution-algorithms/05-temporary-vs-permanent.svg)
+
 ### Step 3: Linear models and why they are only a start
 
 The simplest assumption is linear: impact proportional to size. Kyle's classic model of informed trading (a market maker facing traders who may be informed) produces exactly this, with a coefficient often called **Kyle's lambda**, the price move per share of net order flow. Linear permanent impact also has a nice theoretical property: it rules out "round-trip" arbitrage where you buy and sell in a clever pattern to push the price and profit from your own impact.
@@ -54,6 +56,8 @@ Four things to notice:
 2. **Scale-free.** What matters is $Q/V_d$, the order as a fraction of normal volume, not the raw number of shares. 100,000 shares is huge in one stock and invisible in another.
 3. **Proportional to volatility.** A stock that normally moves 3% a day will move three times more from the same relative order than a stock that moves 1%.
 4. **Weak dependence on speed.** To a first approximation, the peak impact depends on the total size, not much on how fast it was executed (within typical execution horizons). This is surprising, and it is one reason why linear-in-rate models like the basic Almgren-Chriss setup are an approximation.
+
+![Square-root impact vs a linear model: 4 times the order size only doubles impact, from 16 to 32 bps](/diagrams/stage-4/execution-algorithms/05-square-root-law.svg)
 
 ### Step 5: From peak impact to average cost
 

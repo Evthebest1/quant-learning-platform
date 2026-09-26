@@ -63,6 +63,8 @@ The function $g(f)$ is concave with its peak at $f^*$, but it is not symmetric. 
 
 Half Kelly keeps about 75% of the maximum growth. Double Kelly has *zero* (slightly negative) growth: you have an edge on every bet, and yet your wealth goes nowhere, or shrinks. Beyond that, you are almost sure to lose nearly everything. Over-betting is far more costly than under-betting. Example 1 checks this by simulation.
 
+![Growth rate vs fraction bet on a 55% coin: peaks at Kelly 0.10, zero at double Kelly, deeply negative at triple Kelly](/diagrams/stage-4/risk-management-in-practice/02-kelly-growth-curve.svg)
+
 ### Step 6: The continuous version — for a trading strategy
 
 Traders rarely bet on coins. Suppose instead you hold a fraction $f$ of wealth in a strategy with expected return $\mu$ and volatility $\sigma$, and the rest earns the risk-free rate $r$ (if $f > 1$ you borrow at $r$). Using the log-return result from Geometric Brownian Motion (log growth = drift minus half the variance):

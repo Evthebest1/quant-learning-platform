@@ -34,6 +34,8 @@ With 2 years of data: about 1.1 for 10 trials, 1.8 for 100 trials, 2.3 for 1,000
 
 Two things break the "independent" assumption in practice. Variations of one idea (lookback 20 versus 21) are highly correlated, so 1,000 correlated variations behave like fewer independent trials; the effective number of trials is smaller than the raw count. On the other hand, researchers routinely under-count: every idea they looked at and discarded, including in their head, is a trial.
 
+![Expected best Sharpe of N zero-edge strategies rising with N, much higher with 2 years of data than with 10](/diagrams/stage-4/backtesting-and-strategy-evaluation/05-expected-max-sharpe.svg)
+
 ### Step 4: What happens out-of-sample
 
 The best in-sample strategy was selected partly for luck. On fresh data, luck doesn't repeat, so its performance falls back toward its true value, which, for a zero-edge strategy, is zero. This is **regression to the mean**, and it's the reason why so many strategies "stop working" the day they go live. They never worked; they were selected.
@@ -105,6 +107,8 @@ their average out-of-sample Sharpe: 0.06
 ```
 
 The best of 1,000 noise strategies shows a Sharpe of 2.30, matching the Step 3 prediction for $N = 1{,}000$ and $T = 2$. 82 strategies clear a Sharpe of 1, about what theory predicts: $P(Z > \sqrt{2}) \approx 7.9\%$ of 1,000. Out-of-sample, the "winners" average 0.06: essentially zero, their true value.
+
+![Scatter of in-sample vs out-of-sample Sharpe for 1,000 zero-edge strategies: the in-sample winners average about zero afterwards](/diagrams/stage-4/backtesting-and-strategy-evaluation/05-in-vs-out-of-sample.svg)
 
 ### Example 2: The expected-maximum formula in code
 

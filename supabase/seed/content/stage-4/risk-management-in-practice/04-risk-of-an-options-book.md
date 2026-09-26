@@ -64,6 +64,8 @@ $$\Gamma \approx \frac{\phi(0)}{S\sigma\sqrt{T}}$$
 
 where $\phi(0) \approx 0.399$ is the standard normal density at zero. As time to expiry $T$ shrinks, gamma grows like $1/\sqrt{T}$. An option with one day left has $\sqrt{63} \approx 7.9$ times the gamma of the same at-the-money option with three months left. Delta flips from near 0 to near 1 over a tiny range of prices, so the hedge needs constant adjustment, and a short position in these options can lose quickly on a small move.
 
+![At-the-money gamma rising slowly then exploding in the last days before expiry, about 7.9 times larger with one day left](/diagrams/stage-4/risk-management-in-practice/04-gamma-near-expiry.svg)
+
 ### Step 7: Pin risk
 
 At expiry, an option is either exercised (if in the money) or expires worthless. If the stock closes very near the strike, you do not know which will happen — particularly for a short option, where the *buyer* decides. This is **pin risk**.
@@ -134,6 +136,8 @@ vol spot:      85      90      95     100     105     110     115
 ```
 
 Read it row by row. Along the 0.20 row (vol unchanged), losses grow roughly quadratically in the spot move — the short gamma. Down the 100 column (spot unchanged), each 10 vol points costs about 398, matching the vega of −39.8 per point. The worst cell is spot 115 with vol 40%: a loss of 1,315, well over the 797.55 of premium collected. The only profitable cells are those where vol *falls* and spot barely moves. That is the business of selling options: small, steady gains in quiet markets, large losses in the corners.
+
+![Short straddle P&L vs spot: full revaluation, the delta-gamma estimate that overstates big-move losses, and a vol-up scenario](/diagrams/stage-4/risk-management-in-practice/04-short-straddle-full-vs-taylor.svg)
 
 ### Example 3: Pin risk in numbers
 

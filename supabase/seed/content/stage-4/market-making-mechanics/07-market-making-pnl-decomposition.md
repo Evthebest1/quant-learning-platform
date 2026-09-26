@@ -132,6 +132,8 @@ cash + MtM     :    5825.18
 
 The lines sum exactly to the unambiguous total, as Step 2 promised. Reading the report: spread capture (5,925) is the engine; adverse selection takes back about 35% of it; rebates add 20% of spread capture on top; hedging is cheap. The inventory-noise line, +1,116, is luck — its expected value is zero — and a desk head would mentally subtract it when judging whether the strategy is working: the "skill" PnL is closer to $5{,}925 + 1{,}185 - 308 - 2{,}093 \approx 4{,}709$.
 
+![PnL waterfall: spread capture, rebates, hedging, adverse selection and inventory noise summing to 5,825](/diagrams/stage-4/market-making-mechanics/07-pnl-waterfall.svg)
+
 ### Example 2: Fees can flip the sign
 
 A market maker trades 1 million shares passively a day with a half-spread of 0.005 and adverse selection of 0.004, and hedges 200,000 shares aggressively. Venue X pays a 0.0020 rebate and charges a 0.0030 take fee. Daily:

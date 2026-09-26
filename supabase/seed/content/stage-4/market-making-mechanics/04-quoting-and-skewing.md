@@ -72,6 +72,8 @@ With $q = 3$ and $r = 98.8$: bid $\approx 97.955$, ask $\approx 99.645$. The mid
 
 The distance of the midpoint of your quotes from the market mid is called the **skew**. Here the skew is $r - s = -1.2$. Real quoting engines often simplify the model to exactly this: a base half-spread, plus a skew of so many ticks per unit of inventory.
 
+![Bid and ask centred on the reservation price: shifted up when short, symmetric around the mid when flat, shifted down when long](/diagrams/stage-4/market-making-mechanics/04-quotes-vs-inventory.svg)
+
 ### Step 6: What the model gets right and what it leaves out
 
 In simulation (Example 2), skewing cuts the spread of outcomes roughly in half at the cost of a small drop in average PnL — a much better risk-adjusted result. That qualitative result survives in every more realistic version.
@@ -131,6 +133,8 @@ skewed     mean PnL= 64.95  std PnL= 6.67  std final q=3.01
 ```
 
 Skewing gives up about 5% of mean PnL but halves its standard deviation, and the ending inventory is much tighter around zero. Mean divided by standard deviation goes from about 5.2 to about 9.7. A desk that sizes by risk can run the skewed strategy nearly twice as large for the same risk budget, which more than makes up for the lower mean.
+
+![Overlaid PnL histograms: skewed quoting gives up a little mean for about half the standard deviation of symmetric quoting](/diagrams/stage-4/market-making-mechanics/04-skew-pnl-distribution.svg)
 
 ### Example 3: Reading a skew parameter
 

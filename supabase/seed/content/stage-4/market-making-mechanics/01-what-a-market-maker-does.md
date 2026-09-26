@@ -47,6 +47,8 @@ Two lines need a definition. A **rebate** is a payment many exchanges make to li
 
 The striking thing about the table: adverse selection eats most of the gross spread. The net margin is a quarter of a cent per share.
 
+![Per-share waterfall: half-spread plus rebate, minus a large adverse-selection loss and fees, leaves 0.25 cents net](/diagrams/stage-4/market-making-mechanics/01-per-share-waterfall.svg)
+
 ### Step 4: Tiny margin, enormous volume
 
 A quarter of a cent sounds like nothing. The business works because of volume. If the firm trades 50 million shares a day across all the stocks it quotes:

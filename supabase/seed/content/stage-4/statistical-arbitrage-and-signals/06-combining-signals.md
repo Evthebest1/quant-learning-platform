@@ -30,6 +30,8 @@ With both ICs at 0.04:
 
 Uncorrelated signals improve IC by a factor $\sqrt{2}$; highly correlated ones barely help. With $K$ uncorrelated signals of equal IC, the composite's IC is $\sqrt{K}$ times one signal's — breadth again, this time across *ideas* instead of stocks.
 
+![IC of an equal-weight combination of two 0.04-IC signals: rising as their correlation falls, 0.0566 at zero correlation](/diagrams/stage-4/statistical-arbitrage-and-signals/06-composite-ic-vs-correlation.svg)
+
 ### Step 3: Equal weighting can hurt
 
 Equal weights assume equal quality. Suppose A has IC 0.05, B has IC 0.01, and they are uncorrelated. The equal-weighted composite has IC $(0.05 + 0.01)/\sqrt{2} \approx 0.042$ — *worse than A alone*. The weak signal adds almost no information but a full share of noise. So weights should depend on quality.
@@ -75,6 +77,8 @@ $$\text{IC}(B^{\perp}) = \frac{\text{IC}_B - \rho\,\text{IC}_A}{\sqrt{1 - \rho^2
 If this is near zero, B is a repackaging of A. If it is clearly positive, B brings something new, and $B^{\perp}$ can be added to the composite as an uncorrelated component (Step 4).
 
 Order matters: orthogonalizing B against A keeps all of A and only B's residual. Desks orthogonalize new signals against the existing composite and against standard factors (Lesson 4), so that each new signal is credited only for what it adds.
+
+![Vector B split into the part along A and a perpendicular part BâŠ¥, the only new information B adds](/diagrams/stage-4/statistical-arbitrage-and-signals/06-orthogonalization-geometry.svg)
 
 ### Step 7: Staying honest
 

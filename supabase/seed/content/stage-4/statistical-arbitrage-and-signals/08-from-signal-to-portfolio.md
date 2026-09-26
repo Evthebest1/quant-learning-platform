@@ -135,6 +135,8 @@ Raw proportional weights: the mean is 0 and the gross is 4, so $w = (0.375, 0.12
 
 Sector-demeaned: Tech's average is 1.0, so A → 0.5 and B → −0.5; Energy's average is −1.0, so C → 0.5 and D → −0.5. Weights: $(0.25, -0.25, 0.25, -0.25)$. Now the book is long the better Tech stock against the worse one, and likewise in Energy, with zero net sector exposure. The information *within* each sector survives; the sector call is gone.
 
+![Weights before and after sector-demeaning: raw long Tech short Energy, then zero net exposure within each sector](/diagrams/stage-4/statistical-arbitrage-and-signals/08-sector-demeaning.svg)
+
 ### Example 3: Risk-scaled sizing
 
 Two stocks both have $z = 1.5$. Stock P has residual volatility 20% a year, stock Q 40%. With IC 0.05 (annual horizon):

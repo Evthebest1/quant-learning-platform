@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="378.72pt" height="231.994359pt" viewBox="0 0 378.72 231.994359" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 231.994359 
+L 378.72 231.994359 
+L 378.72 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 28.656 158.698359 
+L 171.504 158.698359 
+" clip-path="url(#pce244c5bda)" style="fill: none; stroke: #8a8a85; stroke-opacity: 0.7; stroke-width: 4"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 164.3616 158.698359 
+L 164.3616 151.555959 
+L 171.504 151.555959 
+" clip-path="url(#pce244c5bda)" style="fill: none; stroke: #e8e8e6; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 30.658179 158.698359 
+Q 131.328453 158.698359 229.762658 158.698359 
+" style="fill: none; stroke: #4ea1d3; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 224.162658 155.898359 
+L 229.762658 158.698359 
+L 224.162658 161.498359 
+z
+" style="fill: #4ea1d3; stroke: #4ea1d3; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 30.25807 157.496807 
+Q 100.080363 105.130087 168.113801 54.105009 
+" style="fill: none; stroke: #f0a03c; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 161.953801 55.225009 
+L 168.113801 54.105009 
+L 165.313801 59.705009 
+z
+" style="fill: #f0a03c; stroke: #f0a03c; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 171.504 156.700676 
+Q 171.504 105.130986 171.504 55.797364 
+" style="fill: none; stroke: #e8e8e6; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 168.704 61.397364 
+L 171.504 55.797364 
+L 174.304 61.397364 
+z
+" style="fill: #e8e8e6; stroke: #e8e8e6; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #4ea1d3" x="239.3568" y="161.296406" transform="rotate(-0 239.3568 161.296406)">A (existing signal)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #f0a03c" x="162.576" y="40.848759" transform="rotate(-0 162.576 40.848759)">B (new signal)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(178.6464 101.727039)">B⊥: what A</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(178.6464 113.729773)">can't explain</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a8a85" transform="translate(59.037813 183.768173)">γ̂A: the part of B</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a8a85" transform="translate(51.0175 195.770908)">that is A in disguise</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #e8e8e6" x="64.368" y="149.770359" transform="rotate(-0 64.368 149.770359)">corr = cos θ = 0.8</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="189.36" y="18.778359" transform="rotate(-0 189.36 18.778359)">Orthogonalizing B against A keeps only the new part</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pce244c5bda">
+   <rect x="10.8" y="24.778359" width="357.12" height="196.416"/>
+  </clipPath>
+ </defs>
+</svg>

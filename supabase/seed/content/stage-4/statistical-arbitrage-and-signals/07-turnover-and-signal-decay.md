@@ -40,6 +40,8 @@ $$\text{TO} \approx \sqrt{2(1 - \rho)}$$
 
 where $\rho$ is the signal's autocorrelation *between rebalances*. A number: $\rho_1 = 0.933$ (a 10-day half-life) gives $\sqrt{2 \times 0.067} \approx 0.37$ per day. And a signal with $\rho = 0.99$ still turns over about 14% of the book per rebalance: turnover grows like the *square root* of $1 - \rho$, so even very persistent signals trade a lot.
 
+![Daily turnover vs rebalance interval for a 10-day half-life signal, falling from 0.364 daily to 0.061 at 20 days](/diagrams/stage-4/statistical-arbitrage-and-signals/07-turnover-vs-rebalance-interval.svg)
+
 ### Step 4: Alpha decay and the cost of waiting
 
 Lesson 5 measured **decay**: how the IC falls when you use a stale signal. Two forces now pull against each other:
@@ -128,6 +130,8 @@ Compare with Step 3's formula $\sqrt{2(1 - \phi^H)}$: $H = 1$ gives 0.366; $H = 
 | Break-even cost | 20 bp | 60 bp |
 
 At 10 basis points of cost, the fast signal still wins: 4 vs 2.5 basis points a day, roughly 10.1% vs 6.3% a year (×252). At 20 basis points — a larger fund, or less liquid stocks — the fast signal nets zero while the slow one still makes 2 basis points a day. Same signals, different winner, depending only on execution cost. This is why a strategy's best signal mix depends on its size.
+
+![Net alpha vs trading cost: the fast signal breaks even at 20 bp and the slow one at 60 bp, crossing at 14.3 bp](/diagrams/stage-4/statistical-arbitrage-and-signals/07-net-alpha-vs-cost.svg)
 
 ### Example 3: Partial adjustment
 

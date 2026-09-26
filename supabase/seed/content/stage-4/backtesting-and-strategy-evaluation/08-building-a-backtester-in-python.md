@@ -28,6 +28,8 @@ $$s_{i,t} = \text{sign}\left(\frac{P_{i,t}}{P_{i,t-60}} - 1\right), \qquad w_{i,
 
 With 3 assets that are all trending up, each gets weight $1/3$. If one is trending down, the weights are $1/3$, $1/3$ and $-1/3$.
 
+![Flow from prices through the strategy to target weights, then the engine: shift, gross returns, turnover, costs, and metrics](/diagrams/stage-4/backtesting-and-strategy-evaluation/08-strategy-engine-flow.svg)
+
 ### Step 3: Shift once, in the engine
 
 The weights decided at the close of day $t$ are held over day $t+1$. The engine applies this in exactly one place:

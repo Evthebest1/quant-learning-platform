@@ -116,6 +116,8 @@ H -0.9  -0.60     -0.88   -1.02
 
 In the raw z column, A, B and G — which have *above-median* raw values — all get negative scores; the portfolio would short them. After winsorizing, E is capped at 3.69, and A, B, G flip to positive, matching their true position in the ordering. The rank column spreads everyone evenly: E is still top, but no longer dominant.
 
+![Raw z-scores, winsorized z-scores and ranks for nine stocks: one outlier drags the raw scores of above-median stocks below zero](/diagrams/stage-4/statistical-arbitrage-and-signals/03-outlier-raw-vs-winsor-vs-rank.svg)
+
 ### Example 2: A cross-sectional z-score by hand
 
 Five stocks have earnings yields (in percent) 12, 15, 9, 20, 14. The mean is $70/5 = 14$. Deviations: $-2, 1, -5, 6, 0$. Squared: $4, 1, 25, 36, 0$, summing to 66. Sample variance $66/4 = 16.5$, standard deviation $\sqrt{16.5} \approx 4.062$. z-scores:

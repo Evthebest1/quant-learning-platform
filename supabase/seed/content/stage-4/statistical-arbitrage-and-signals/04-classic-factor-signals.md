@@ -132,6 +132,8 @@ A stock traded at 50 twelve months ago, 65 one month ago, and 60 today.
 
 Both signals agree here: a long-term winner that just had a temporary dip. If the stock had instead *risen* to 70 in the last month, momentum would still say buy but reversal would say sell — which is exactly why 12-1 momentum skips the last month.
 
+![Price path from 50 to 65 over the momentum window and down to 60 in the skipped last month that reversal uses](/diagrams/stage-4/statistical-arbitrage-and-signals/04-momentum-vs-reversal-windows.svg)
+
 ### Example 3: Carry in currencies and futures
 
 **FX.** The US interest rate is 5% and the Japanese rate is 0.5%. Being long USD and short JPY earns carry of about $5 - 0.5 = 4.5$ percentage points per year, if the exchange rate does not move. A carry strategy goes long high-rate currencies and short low-rate ones.

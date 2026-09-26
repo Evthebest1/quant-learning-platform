@@ -24,6 +24,8 @@ A convenient fat-tailed model is the **Student-t distribution** with $\nu$ degre
 
 The practical consequence: fat tails matter *more* the further out you go. At the 99% level, the t-distribution's quantile is only modestly larger than the normal's; at 99.9% it is almost twice as large. A risk measure that looks deep into the tail — such as Expected Shortfall at 97.5% or 99% — is far more sensitive to the choice of distribution than a 95% VaR.
 
+![Tail probability vs move size on a log scale: a Student-t with the same variance is 5, 97 and 5,650 times more likely at 3, 4 and 5 standard deviations](/diagrams/stage-4/risk-management-in-practice/06-normal-vs-fat-tails.svg)
+
 ### Step 3: Where fat tails come from
 
 Three mechanisms you've already met produce fat tails:
@@ -125,6 +127,8 @@ crisis-day corr  = 0.80
 ```
 
 The full-sample correlation of 0.38 is what a naive risk model would use. On the crisis days, which produce the big losses, the true correlation is 0.80. Also note that the regime mixing on its own gives each asset fat tails, even though returns are normal within each regime — the mechanism from Step 3.
+
+![Scatter of daily returns: a tight calm cloud with correlation 0.20 and scattered crisis days with correlation 0.80](/diagrams/stage-4/risk-management-in-practice/06-calm-vs-crisis-correlation.svg)
 
 ### Example 3: VaR under normal versus t tails
 

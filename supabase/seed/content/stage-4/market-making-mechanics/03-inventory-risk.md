@@ -51,6 +51,8 @@ Now combine Steps 2 and 4. If inventory after fill $t$ has variance $tL^2$ and i
 
 $$\operatorname{Var} = \sigma^2 L^2 \sum_{t=1}^{n} t = \sigma^2 L^2 \frac{n(n+1)}{2}$$
 
+![Several simulated inventory paths wandering like random walks, spreading out with the square root of the number of fills](/diagrams/stage-4/market-making-mechanics/03-inventory-random-walk.svg)
+
 ### Step 5: The bad news — uncontrolled inventory never diversifies
 
 Spread income grows linearly with the number of fills: $n L h$ for half-spread $h$. The standard deviation above grows like $\sigma L\, n/\sqrt{2}$ — *also* linearly in $n$. Their ratio settles at about
@@ -115,6 +117,8 @@ P(total PnL < 0)        : 0.179
 ```
 
 The market maker earns a guaranteed \$390 of spread, but inventory noise has a standard deviation of about \$550, and roughly 18% of days lose money *even though no customer has any information*. The simulated standard deviation matches the Step 4 formula, and the typical ending inventory is close to the predicted 1,576 shares.
+
+![Histogram of 20,000 simulated daily PnLs: a steady spread income of 390 dollars swamped by inventory noise, with 18% losing days](/diagrams/stage-4/market-making-mechanics/03-daily-pnl-histogram.svg)
 
 ### Example 3: Hedging with a correlated instrument
 

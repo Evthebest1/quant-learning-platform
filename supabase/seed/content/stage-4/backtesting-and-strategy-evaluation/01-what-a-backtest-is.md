@@ -148,6 +148,8 @@ Four days of closes: 100, 102, 101, 104. A rule says: "hold the asset tomorrow i
 
 The strategy loses about 0.98%. The *wrong*, unshifted version would multiply day 2's signal by day 2's return (+2%), day 3's by day 3's (0), day 4's by day 4's (+2.97%), and report a gain of about 5%. Same rule, same data, opposite conclusion.
 
+![Timeline of four closes: the correct version pairs each signal with the next day's return, the buggy version with the same day's return](/diagrams/stage-4/backtesting-and-strategy-evaluation/01-signal-timing.svg)
+
 ### Example 3: Which engine for which job?
 
 A researcher wants to (a) test 200 lookback/threshold combinations of a daily futures trend rule, and (b) evaluate an intraday strategy that places limit orders and cancels them if unfilled after 30 seconds.

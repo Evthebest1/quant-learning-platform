@@ -76,11 +76,15 @@ $1/\kappa$ is the trade's natural time scale, and $\ln 2/\kappa$ is roughly the 
 
 Two more intuitions. Higher volatility raises $\kappa$ (trade faster when prices are jumpy); a more illiquid stock (larger $\eta$) lowers $\kappa$ (trade slower when impact is expensive). Both match what an experienced trader would do by instinct.
 
+![Almgren-Chriss holdings over the day: straight TWAP line at zero risk aversion, increasingly front-loaded as Î» grows](/diagrams/stage-4/execution-algorithms/04-ac-trajectories.svg)
+
 ### Step 7: The efficient frontier of execution
 
 Each $\lambda$ gives one trajectory, and each trajectory has an expected cost and a variance. Plotting all of them gives an **efficient frontier of execution**, the direct analogue of the Markowitz frontier: for each level of risk, the cheapest schedule. Schedules off the frontier are wasteful.
 
 One beautiful feature: at the TWAP end of the frontier, the curve is flat. Moving slightly away from TWAP cuts variance at first order while raising expected cost only at second order (because TWAP *minimizes* cost, small deviations cost almost nothing). So any trader with even a little risk aversion should front-load at least a bit. Pure TWAP is almost never optimal.
+
+![Execution frontier of expected cost vs risk: flat near TWAP, steep as risk is pushed toward zero](/diagrams/stage-4/execution-algorithms/04-efficient-frontier.svg)
 
 ### Step 8: How desks use it — and its limits
 

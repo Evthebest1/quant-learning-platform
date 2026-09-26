@@ -46,6 +46,8 @@ where $\sigma$ is the asset's daily volatility, $Q$ the number of shares you tra
 
 Two consequences for backtests. First, impact is **nonlinear**: doubling the trade size increases the *cost per share* by about 41% (square root of 2), and the *total* cost by about 2.8 times. Second, impact depends on **how much capital you run**, which a simple percentage-return backtest ignores. The same strategy can be excellent at 10 million and useless at 1 billion.
 
+![Impact cost rising with the square root of trade size as a share of daily volume, for two volatility levels](/diagrams/stage-4/backtesting-and-strategy-evaluation/03-square-root-impact.svg)
+
 ### Step 5: Capacity
 
 **Capacity** is the amount of capital a strategy can run before costs (mostly impact) eat its edge. A rough way to estimate it: for each trade, compute $Q/V$ at a given capital level, compute the impact cost, and find the capital at which net expected return drops to zero (or to some minimum acceptable Sharpe). Strategies in small, illiquid stocks or with high turnover have small capacity; slow strategies in index futures have very large capacity. Funds often close a strategy to new money precisely because they've hit capacity.
@@ -122,6 +124,8 @@ breakeven cost: 5.72 bps per unit traded
 ```
 
 Before costs this looks like a respectable Sharpe of 0.86. The position flips about half the time, and each flip is 2 units of turnover, so average turnover is close to 1 per day, about 240 times capital per year. Every basis point of cost removes about 2.4% of annual return. At 5 bp, a realistic all-in cost for many stocks, almost nothing is left; the breakeven is 5.72 bp. On a desk this strategy would be rejected unless it could be executed for well under 3 bp.
+
+![Net annual return falling linearly with cost per unit of turnover, crossing zero at the 5.72 bp breakeven](/diagrams/stage-4/backtesting-and-strategy-evaluation/03-cost-erosion-breakeven.svg)
 
 ### Example 2: Square-root impact and capacity
 

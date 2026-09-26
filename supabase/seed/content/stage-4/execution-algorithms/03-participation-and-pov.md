@@ -115,6 +115,8 @@ On a normal day, the order is only just achievable: it finishes about two days i
 
 *Why this matters on a desk:* the trader looks at $Q/(r \cdot \text{ADV})$ before starting. Here it is $220{,}000/200{,}000 = 1.1$, meaning a normal day is not quite enough; the trader should either raise the rate, add an end-time catch-up, or warn the manager that the order will probably spill into tomorrow.
 
+![Cumulative fills of a 220k-share order at 10% POV: a busy day finishes early, a quiet day ends only 70% done](/diagrams/stage-4/execution-algorithms/03-pov-completion.svg)
+
 ### Example 2: When does a POV order finish?
 
 $Q = 300{,}000$, ADV $= 3{,}000{,}000$, $r = 15\%$, starting at the open on a typical day. Total market volume needed: $300{,}000/0.15 = 2{,}000{,}000$, i.e. $66.7\%$ of the day's volume. Using the cumulative profile from Lesson 2's Example 1, 64.5% of volume has traded by the end of the 14:00 bucket and 71.5% by the end of the 14:30 bucket. So the order finishes during the 14:30–15:00 half hour, roughly five hours into a 6.5-hour day.

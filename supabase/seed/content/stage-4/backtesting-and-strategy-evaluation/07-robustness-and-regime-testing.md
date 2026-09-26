@@ -115,6 +115,8 @@ lookback 120: Sharpe +0.89
 
 The pattern is smooth and makes sense: short lookbacks react to daily noise more than to the slow drift, and performance rises and then stays in a broad 0.6 to 0.9 band from about 40 days onward. No single value is special. A sensible choice is something in the middle of the plateau, like 60, or an ensemble of 40, 60, 80 and 120, rather than the top value 120.
 
+![Sharpe vs moving-average lookback: rising from short lookbacks to a smooth plateau between 0.6 and 0.9](/diagrams/stage-4/backtesting-and-strategy-evaluation/07-parameter-plateau.svg)
+
 ### Example 2: Subperiods and a block bootstrap
 
 Same market, lookback 60. We compute the Sharpe year by year, then a 90% block-bootstrap interval.
@@ -161,6 +163,8 @@ share of bootstrap Sharpes below 0: 0.030
 ```
 
 Seven of ten years are positive, and no single year carries everything, though three strong years (1.5, 1.9, 1.8) do much of the work, and years 8 and 9 are negative. On a desk, those two losing years back to back would prompt a look at whether the regime changed. The bootstrap interval runs from about 0.1 to 1.2: the edge is probably positive, but its size is very uncertain, which matches the $1/\sqrt{10} \approx 0.32$ standard error from Lesson 4 (0.63 plus or minus 1.645 times 0.32 gives roughly 0.11 to 1.15).
+
+![Yearly Sharpe bars (seven of ten positive) and a block-bootstrap histogram of Sharpe with a 90% interval of 0.09 to 1.17](/diagrams/stage-4/backtesting-and-strategy-evaluation/07-subperiods-and-bootstrap.svg)
 
 ### Example 3: Drop-the-best and a stress check
 

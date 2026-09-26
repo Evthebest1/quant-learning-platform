@@ -144,6 +144,8 @@ A runaway algorithm loses \$150,000 per minute. Compare:
 
 The switch doesn't need to understand what went wrong. It only needs to recognize that *something* is wrong and stop the bleeding while humans investigate.
 
+![Cumulative loss of a runaway algo: 6.75 million after 45 minutes of human detection vs 1 million with a kill switch](/diagrams/stage-4/risk-management-in-practice/08-kill-switch-loss.svg)
+
 ### Example 3: Model reserve for a hard-to-value trade
 
 A desk sells an exotic option to a client for \$5.00 million. The desk's main model values it at \$4.10 million, suggesting \$0.90 million of immediate profit. An alternative model that treats the smile differently values it at \$4.60 million. The validation team concludes the fair value is uncertain within that range and requires a model reserve equal to the gap between the models, \$0.50 million. The desk books a day-one profit of only \$0.40 million; the remaining \$0.50 million is released gradually as the trade approaches maturity and the uncertainty shrinks. If the main model turns out to be wrong, the loss is absorbed by the reserve instead of reversing profits that were already paid out as bonuses.

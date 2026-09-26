@@ -26,6 +26,8 @@ That shape should look familiar from Stage 2: it is the payoff of a **call optio
 
 Limits are how the firm caps the volatility of that option. They are not a comment on anyone's honesty; they correct a structural incentive that would otherwise push risk up.
 
+![Trader's bonus vs desk P&L: flat at zero for losses and rising for gains, a call option, while the firm keeps the whole downside](/diagrams/stage-4/risk-management-in-practice/01-trader-option-payoff.svg)
+
 ### Step 3: Position and notional limits — the simplest kind
 
 The crudest limit caps the size of a position directly: "no more than 50,000 shares of any one stock" or "no more than \$10 million notional in any one bond." These are called **position limits** or **notional limits** (notional is the face value or market value of the position).
@@ -75,6 +77,8 @@ When a limit is breached, the risk manager does not simply shout. There is a pro
 3. Either the position is reduced back inside the limit by a deadline, or a **temporary limit increase** is approved by someone senior enough, with a written reason.
 
 Passive breaches (the market moved, not the trader) are treated differently from active ones (the trader added risk knowingly). Repeated active breaches end careers. The point of the process is not punishment; it is making sure every large risk is a *decision*, taken by someone accountable, rather than something that drifted in unnoticed.
+
+![Firm VaR of two desks with VaR 3 and 4 rising with their correlation, breaching the firm limit of 6 above about 0.45](/diagrams/stage-4/risk-management-in-practice/01-firm-var-vs-correlation.svg)
 
 ## Examples
 

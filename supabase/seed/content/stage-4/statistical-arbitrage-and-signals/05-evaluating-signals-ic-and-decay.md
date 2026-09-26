@@ -72,6 +72,8 @@ Plotting IC$(h)$ against $h$ is a **decay profile**. If IC falls roughly geometr
 
 Why this matters: a fast-decaying signal must be traded quickly (and so pays high costs); a slow one can be traded patiently. Reversal might decay in days; value in years. Lesson 7 turns this into a trading decision.
 
+![IC decaying with lag: a fast signal with half-life 1 period and a slow one with half-life 6.6 periods](/diagrams/stage-4/statistical-arbitrage-and-signals/05-ic-decay-profile.svg)
+
 ## Examples
 
 ### Example 1: Measuring IC on simulated data
@@ -119,6 +121,8 @@ avg monthly Q5 - Q1 spread = 0.0100
 Read it line by line. The measured mean IC, 0.042, is below the true 0.05: with 120 months the standard error of the mean is $0.0445/\sqrt{120} \approx 0.004$, so this is about two standard errors of bad luck — even ten years of data pins down an IC only roughly. The IC's standard deviation, 0.0445, matches the no-skill benchmark $1/\sqrt{500} \approx 0.0447$: at this skill level, each month's IC is almost pure noise, and the signal still *loses* in 18% of months. The t-stat of 10.4 is huge because we tested only one signal on clean simulated data; real signals rarely look this good. Finally, the long-short quintile spread earns 1.00% a month.
 
 Check the fundamental law: monthly ICIR $= 0.0421/0.0445 \approx 0.946$, annualized $\times\sqrt{12} \approx 3.28$; and $\text{IC}\sqrt{\text{BR}} = 0.0421 \times \sqrt{6000} \approx 3.26$. They agree — here the bets really are independent, which is exactly what real markets don't give you.
+
+![120 monthly IC bars around a mean of 0.042, negative in 18% of months](/diagrams/stage-4/statistical-arbitrage-and-signals/05-monthly-ic-series.svg)
 
 ### Example 2: Skill vs breadth
 

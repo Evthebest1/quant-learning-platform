@@ -33,6 +33,8 @@ $$\text{required gain} = \frac{1}{1 - d} - 1 = \frac{d}{1 - d}$$
 
 Small drawdowns are easy to recover from. Large ones are almost unrecoverable in any reasonable time: at 10% a year, a 50% drawdown takes over 7 years to repair. This convexity is why risk managers care much more about avoiding big drawdowns than about squeezing out a little extra return.
 
+![Gain needed to recover vs drawdown: +11% after âˆ’10%, +100% after âˆ’50%, +300% after âˆ’75%](/diagrams/stage-4/risk-management-in-practice/03-recovery-asymmetry.svg)
+
 ### Step 3: Good strategies have big drawdowns too
 
 It is tempting to think a large drawdown means the strategy is broken. Often it doesn't. Even with a genuine edge, randomness alone produces deep, long drawdowns. Take a strategy with a 10% expected return and 20% volatility — a Sharpe ratio of 0.5, which is respectable — and simulate 10 years (Example 2). Across many simulated runs the median maximum drawdown is roughly 35% (a quarter of runs exceed 40%), and a typical run spends years below its previous peak, even though it ends up far ahead.
@@ -65,6 +67,8 @@ So whether a stop helps depends on what the price does *after* the stop:
 - **A strategy with positive drift**: stopping out forfeits the drift you would have earned by staying in.
 
 On top of this, every stop-out costs transaction fees and spread, and "whipsaw" (stopped out, then the price rebounds and you re-enter) repeats those costs.
+
+![One-year P&L histograms: holding gives a wide symmetric spread, a âˆ’5% stop piles 72.6% of paths near âˆ’5% with the upside kept by the rest](/diagrams/stage-4/risk-management-in-practice/03-stop-loss-distribution.svg)
 
 ### Step 7: Gap risk — stops aren't guarantees
 
@@ -112,6 +116,8 @@ final wealth   = 3.484
 ```
 
 The strategy more than triples its money, yet it suffers a 28.7% drawdown and spends 801 trading days — over three years — more than 10% below a previous peak. An investor who fled at the bottom would have locked in the loss on a strategy that was working all along.
+
+![Equity curve ending at 3.48 times the start with its high-water mark, and the drawdown underneath reaching 28.7%](/diagrams/stage-4/risk-management-in-practice/03-equity-and-drawdown.svg)
 
 ### Example 3: A stop-loss on a fair game
 

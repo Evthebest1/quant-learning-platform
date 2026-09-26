@@ -70,6 +70,8 @@ Look at the components again. Some of them get *worse* when you trade fast, and 
 
 There is no free option. Every execution algorithm in this module — TWAP, VWAP, participation, Almgren-Chriss — is a different answer to "how fast should I trade?" Lesson 4 makes that trade-off precise.
 
+![Expected impact cost falling and timing risk rising as the time taken to sell 1M shares grows](/diagrams/stage-4/execution-algorithms/01-impact-vs-risk.svg)
+
 ### Step 6: Why this matters to a quant, not just a trader
 
 Execution cost is not a rounding error. Suppose a strategy has a gross alpha of 8% a year and trades a total of 20 times its capital per year (one-way). If each one-way trade costs 15 bps, the drag is $20 \times 15 = 300$ bps, or 3% a year — over a third of the gross alpha. Strategies with faster signals trade more and pay more; many high-turnover ideas that look brilliant in a backtest are simply cost-negative.
@@ -123,6 +125,8 @@ filled 80000, avg price 50.1675
 The biggest single item is opportunity cost: the 20,000 abandoned shares missed a 60-cent rally. A report that only looked at the filled shares would have said "17 bps, fine" and missed more than half the real cost.
 
 *Why this matters on a desk:* managers who cancel orders when the price runs away feel like they are "avoiding overpaying", but IS shows they are often paying the most expensive cost of all.
+
+![Waterfall of implementation shortfall: delay 9.6, execution 17.2, opportunity 24.0 and fees 0.32 bps summing to 51.12 bps](/diagrams/stage-4/execution-algorithms/01-is-waterfall.svg)
 
 ### Example 2: How much alpha survives costs
 
