@@ -72,6 +72,11 @@ module covered (pipeline + rules in `scripts/diagrams/README.md`;
 `npm run check-diagrams`). Stage 4-7 images sit after the analysis they
 illustrate; that prose is worked numbers, so it was kept.
 
+**Resume-where-you-left-off (2026-09-27):** roadmap chapters open the last
+lesson opened (table `progress_last_lesson`, `supabase/migrations/0002_last_opened_lesson.sql`).
+This machine has no direct DB access, so Evan runs new migrations in the
+Supabase SQL editor; until 0002 is run, chapters fall back to their first lesson.
+
 Always after content changes: fixers -> `npm run check-math-render`,
 `check-content`, `check-problems` -> `npm run seed` -> commit/push.
 

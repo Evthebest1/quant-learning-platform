@@ -6,7 +6,7 @@ export interface ModuleWithProgress extends ModuleRow {
   isComplete: boolean;
   completedLessonCount: number;
   seededLessonCount: number;
-  firstLessonSlug: string | null;
+  resumeLessonSlug: string | null;
 }
 
 export async function getModulesWithProgress(): Promise<
@@ -35,6 +35,15 @@ export async function getModulesWithProgress(): Promise<
     await supabase.from("progress_lessons").select("lesson_id");
   if (progressLessonsError) throw progressLessonsError;
 
+  // Table from migration 0002; if it hasn't been created yet, just resume at
+  // each module's first lesson.
+  const { data: lastOpened } = await supabase
+    .from("progress_last_lesson")
+    .select("module_id, lesson_id");
+  const lastLessonByModule = new Map(
+    (lastOpened ?? []).map((row) => [row.module_id, row.lesson_id])
+  );
+
   const completedModuleIds = new Set(
     (progressModules ?? [])
       .filter((row) => row.completed_at != null)
@@ -60,12 +69,16 @@ export async function getModulesWithProgress(): Promise<
       completedLessonIds.has(l.id)
     ).length;
 
+    const lastId = lastLessonByModule.get(m.id);
+    const resumeLesson =
+      moduleLessons.find((l) => l.id === lastId) ?? moduleLessons[0];
+
     return {
       ...m,
       isComplete: completedModuleIds.has(m.id),
       completedLessonCount,
       seededLessonCount: moduleLessons.length,
-      firstLessonSlug: moduleLessons[0]?.slug ?? null,
+      resumeLessonSlug: resumeLesson?.slug ?? null,
     };
   });
 }

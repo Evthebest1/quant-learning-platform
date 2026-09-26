@@ -30,8 +30,8 @@ export function RoadmapList({ modules }: { modules: ModuleWithProgress[] }) {
               .map((m) => {
                 const hasContent = m.seededLessonCount > 0;
                 const href =
-                  hasContent && m.firstLessonSlug
-                    ? `/roadmap/${m.slug}/${m.firstLessonSlug}`
+                  hasContent && m.resumeLessonSlug
+                    ? `/roadmap/${m.slug}/${m.resumeLessonSlug}`
                     : undefined;
                 const row = (
                   <div className="flex items-center justify-between px-4 py-3">

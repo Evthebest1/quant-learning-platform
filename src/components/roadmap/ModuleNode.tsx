@@ -45,9 +45,9 @@ export function ModuleNode({
 
   return (
     <foreignObject x={x} y={y} width={NODE_WIDTH} height={NODE_HEIGHT}>
-      {hasContent && module.firstLessonSlug ? (
+      {hasContent && module.resumeLessonSlug ? (
         <Link
-          href={`/roadmap/${module.slug}/${module.firstLessonSlug}`}
+          href={`/roadmap/${module.slug}/${module.resumeLessonSlug}`}
           className="block h-full w-full"
         >
           {content}

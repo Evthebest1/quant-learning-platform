@@ -8,6 +8,7 @@ import { LessonContent } from "@/components/lesson/LessonContent";
 import { MarkCompleteButton } from "@/components/lesson/MarkCompleteButton";
 import { LessonNav } from "@/components/lesson/LessonNav";
 import { ChapterLessons } from "@/components/lesson/ChapterLessons";
+import { recordLessonOpened } from "@/lib/actions/progress";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ export default async function LessonPage({
   const [{ prev, next }, chapterLessons] = await Promise.all([
     getAdjacentLessons(lesson.module_id, lesson.order_in_module),
     getModuleLessons(lesson.module_id),
+    recordLessonOpened(lesson.module_id, lesson.id),
   ]);
 
   return (
