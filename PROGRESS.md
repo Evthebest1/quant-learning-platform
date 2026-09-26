@@ -67,6 +67,12 @@ Browser-tested on production 2026-09-25: practice grading/streak, notebook
 (numpy/scipy + matplotlib plot), milestones/status/notes, progress charts,
 no horizontal overflow at 390px on all main pages.
 
+**Diagrams (2026-09-26):** 321 matplotlib diagrams across Stages 1-7 (pipeline
++ rules in `scripts/diagrams/README.md`; `npm run check-diagrams`). Not done:
+`stage-5/machine-learning-for-trading` and `stage-7/quant-interview-mastery`
+have no diagrams yet. Stage 4-7 images were inserted without trimming the
+prose they duplicate (optional follow-up).
+
 Always after content changes: fixers -> `npm run check-math-render`,
 `check-content`, `check-problems` -> `npm run seed` -> commit/push.
 
