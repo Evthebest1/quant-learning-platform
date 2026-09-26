@@ -32,7 +32,11 @@ Reasoning through this rather than just stating it: as the stock rises, a call's
 
 Think again about the shape of delta as a function of $S$: it starts near $0$ (deep OTM), rises through the middle, and flattens out near $1$ (deep ITM) for a call. Delta changes *slowly* out at the flat extremes (a \$1 move barely nudges an already-near-zero or already-near-one delta) and changes *fastest* right around the strike, where delta is transitioning most rapidly from "unlikely to matter" to "likely to matter." Since gamma measures exactly that rate of change, **gamma is largest for at-the-money options, and shrinks toward zero for options that are deep in- or out-of-the-money.**
 
+![Gamma plotted against stock price: a single hump centered on the strike, near zero on both sides](/diagrams/stage-2/options-greeks-and-volatility/05-gamma-vs-spot.svg)
+
 There's a second important pattern: gamma also grows as expiration approaches, for at-the-money options specifically. Intuitively, with very little time left, even a small stock move can flip an option from "almost certainly worthless" to "almost certainly valuable" (or vice versa) — the delta has to swing hard and fast near the strike as the last bit of uncertainty resolves. This is why **short-dated, at-the-money options have the highest gamma of all** — and why traders describe the days just before expiration as a period of intense "gamma risk" for anyone short options near the money.
+
+![Gamma plotted against stock price for two times to expiration: the 60-day curve is a wide, low hump, the 5-day curve is a narrow, tall spike centered on the same strike](/diagrams/stage-2/options-greeks-and-volatility/05-gamma-vs-time-to-expiry.svg)
 
 ### Step 5: Why gamma matters — the limits of a delta hedge, made precise
 

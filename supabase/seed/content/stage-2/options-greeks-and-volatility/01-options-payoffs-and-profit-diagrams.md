@@ -53,10 +53,9 @@ This flips the risk profile completely: a short call seller's maximum *gain* is 
 
 A **payoff diagram** plots the payoff (y-axis) against the underlying price at expiration $S$ (x-axis). A **profit diagram** does the same but for profit (payoff shifted down by the premium for longs, or the mirror shift for shorts). These four basic shapes are the alphabet of options trading — every strategy you'll encounter later (spreads, straddles, collars) is built by adding several of these shapes together:
 
-1. **Long call**: flat at $-\text{premium}$ for $S \le K$, then rises one-for-one with $S$ above $K$. Looks like a hockey stick pointing up-right.
-2. **Short call**: flat at $+\text{premium}$ for $S \le K$, then falls one-for-one with $S$ above $K$, unbounded downside. The mirror image of the long call, flipped top-to-bottom.
-3. **Long put**: rises as $S$ falls below $K$ (up to a max profit of $K - \text{premium}$ when $S=0$), flat at $-\text{premium}$ above $K$.
-4. **Short put**: flat at $+\text{premium}$ above $K$, falls as $S$ drops below $K$, with maximum loss of $K - \text{premium}$ when the stock goes to zero.
+![Profit diagrams for long call, short call, long put, and short put, each a two-segment line kinked at the strike](/diagrams/stage-2/options-greeks-and-volatility/01-four-payoff-shapes.svg)
+
+Long call and long put are flat at $-\text{premium}$ on the side where they expire worthless, then move one-for-one with $S$ once in-the-money — a call's line rises to the right, a put's rises to the left. A short call or short put is the exact mirror image, flipped top-to-bottom: flat at $+\text{premium}$, then moving one-for-one against the seller. Notice the short call's loss is unbounded (the stock can rise forever) while the short put's loss is merely large (it's capped once the stock hits zero).
 
 A useful mental checkpoint: at $S = K$ exactly, the payoff is always zero for both calls and puts (the option is exactly "at the money," neither in-the-money nor out-of-the-money), so every payoff line passes through $(K, 0)$, and every profit line passes through $(K, -\text{premium})$ for a long position or $(K, +\text{premium})$ for a short position. If your diagram doesn't hit that point, you've made an arithmetic error somewhere — this is a fast way to sanity-check your own sketches.
 

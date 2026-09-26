@@ -56,3 +56,9 @@ body {
   --tw-prose-bullets: var(--muted);
   --tw-prose-counters: var(--muted);
 }
+
+/* Lesson diagrams (public/diagrams/*.svg) sit on the surface color already. */
+.prose-lesson img {
+  margin-inline: auto;
+  border: 1px solid var(--border);
+}

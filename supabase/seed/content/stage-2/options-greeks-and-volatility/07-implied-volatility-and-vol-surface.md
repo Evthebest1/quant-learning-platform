@@ -43,7 +43,9 @@ Every Greek in the last three lessons — delta, gamma, theta, vega — was comp
 ## Examples
 
 **Example 1: Solving for implied volatility, informally.**
-A three-month, at-the-money call is trading at \$2.98 with $S=K=50$, $r=0.04$, $T=0.25$. Plugging $\sigma=0.20$ into Black-Scholes gives a theoretical price of about $2.24$ — too low compared to the 2.98 market price. Trying $\sigma=0.28$ gives about $3.03$ — very close, slightly high. Trying $\sigma=0.275$ gives almost exactly $2.98$. So the implied volatility of this option is approximately 27.5%. Notice this is well *above* our 20% starting guess — the market is pricing in more expected turbulence than a "reasonable-sounding" starting assumption of 20% would suggest.
+A three-month, at-the-money call is trading at \$2.98 with $S=K=50$, $r=0.04$, $T=0.25$. Plugging $\sigma=0.20$ into Black-Scholes gives a theoretical price of about $2.24$ — too low compared to the 2.98 market price. Trying $\sigma=0.28$ gives about $3.03$ — very close, slightly high. Trying $\sigma=0.275$ gives almost exactly $2.98$. So the implied volatility of this option is approximately 27.5\%. Notice this is well *above* our 20\% starting guess — the market is pricing in more expected turbulence than a "reasonable-sounding" starting assumption of 20\% would suggest. The picture below shows the search: Black-Scholes price is monotonically increasing in $\sigma$ (that's vega's positive sign at work), so each guess pins down which direction to move next.
+
+![Black-Scholes call price plotted against the volatility guess, a smooth rising curve, with the market price marked as a horizontal line and three guesses converging on the intersection](/diagrams/stage-2/options-greeks-and-volatility/07-solving-implied-volatility.svg)
 
 *Why this matters on a desk:* this iterative search is precisely what a "solver" function does inside any trading terminal in a fraction of a second — but doing it by hand once, as above, makes clear that implied volatility is discovered by matching the model to the market, not read off some external data source.
 

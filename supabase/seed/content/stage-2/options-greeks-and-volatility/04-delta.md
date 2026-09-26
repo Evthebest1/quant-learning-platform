@@ -37,7 +37,11 @@ A put's value moves in the *opposite* direction from the stock (the put becomes 
 - Deep out-of-the-money put (stock far above strike): barely reacts to a \$1 stock move, delta near $0$.
 - Deep in-the-money put (stock far below strike): behaves almost like a short stock position — a \$1 rise in the stock costs the put almost exactly 1 in value — delta near $-1$.
 
-So a put's delta ranges from $-1$ (deep ITM) to $0$ (deep OTM). A useful, exact relationship ties the two together: for a call and put with the same strike and expiration, $\Delta_{\text{call}} - \Delta_{\text{put}} = 1$ (this follows directly from put-call parity). So if you know a call's delta is $0.60$, the corresponding put's delta must be $0.60 - 1 = -0.40$, no separate calculation needed.
+So a put's delta ranges from $-1$ (deep ITM) to $0$ (deep OTM). The picture below plots both S-shaped curves against the stock price:
+
+![Delta plotted against stock price: the call's curve rises smoothly from 0 to 1, the put's from -1 to 0, both centered near the strike](/diagrams/stage-2/options-greeks-and-volatility/04-delta-vs-spot.svg)
+
+A useful, exact relationship ties the two together: for a call and put with the same strike and expiration, $\Delta_{\text{call}} - \Delta_{\text{put}} = 1$ (this follows directly from put-call parity). So if you know a call's delta is $0.60$, the corresponding put's delta must be $0.60 - 1 = -0.40$, no separate calculation needed.
 
 ### Step 4: The formal expression, and why $N(d_1)$ reappears
 

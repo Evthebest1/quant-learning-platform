@@ -44,3 +44,4 @@ next-env.d.ts
 .env*
 preview.html
 .playwright-mcp/
+scripts/diagrams/.preview/

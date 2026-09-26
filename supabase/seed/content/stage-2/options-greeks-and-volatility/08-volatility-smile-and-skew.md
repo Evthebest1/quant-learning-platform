@@ -12,6 +12,8 @@ Lesson 7 ended with a fact we deliberately left unexplained: implied volatility 
 
 Take a single stock, a single expiration date, and compute the implied volatility (using the method from Lesson 7) for every strike that trades — deep out-of-the-money puts, at-the-money options, deep out-of-the-money calls. Now plot implied volatility (vertical axis) against strike price (horizontal axis). If Black-Scholes's constant-volatility assumption held exactly, this plot would be a flat, horizontal line — one number, no matter the strike. In practice, it almost never is flat. Two recognizable shapes show up across different markets, and both have plain-language names describing what the curve looks like:
 
+![Two plots of implied volatility against strike: the equity curve slopes steadily downward from low strikes to high, the FX curve dips in the middle and rises on both ends](/diagrams/stage-2/options-greeks-and-volatility/08-smile-vs-skew.svg)
+
 - A **volatility smile**: implied volatility is higher at both low and high strikes (deep OTM puts and deep OTM calls) than it is at-the-money, so the curve dips in the middle and rises on both ends — resembling a smiling mouth. This shape is common in currency (FX) options markets.
 - A **volatility skew** (sometimes called a "smirk"): implied volatility is higher for low strikes (out-of-the-money puts) than for high strikes (out-of-the-money calls), so the curve slopes downward as strike increases, without necessarily curving back up on the call side. This is the dominant pattern in equity index options (like options on the S&P 500) and, to varying degrees, individual equity options.
 
