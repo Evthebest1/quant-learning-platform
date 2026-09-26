@@ -133,7 +133,7 @@ trade 50: P(V_H)=0.962  bid=100.889  ask=100.949  spread=0.060
 trade 60: P(V_H)=0.992  bid=100.977  ask=100.990  spread=0.013
 ```
 
-The path is noisy — after 10 trades the net count happens to be zero, and between trades 30 and 40 a run of uninformed sells pulls the belief back — but the drift is unmistakable. By trade 60 the quotes are within about 0.02 of the true value 101 and the spread has almost vanished. Every belief on the path is a power of 1.5 in odds form: 0.835 is a net 4 buys, 0.919 is a net 6 ($1.5^6/(1+1.5^6) \approx 0.919$), and 0.992 is a net 12.
+The path is noisy (see the chart below), but the drift is unmistakable. By trade 60 the quotes are within about 0.02 of the true value 101 and the spread has almost vanished. Every belief on the path is a power of 1.5 in odds form: 0.835 is a net 4 buys, 0.919 is a net 6 ($1.5^6/(1+1.5^6) \approx 0.919$), and 0.992 is a net 12.
 
 ![Bid and ask stepping with each trade and closing in on the true value of 101, with the spread shrinking from 0.40 to 0.013](/diagrams/stage-4/market-making-mechanics/02-quotes-converge.svg)
 
