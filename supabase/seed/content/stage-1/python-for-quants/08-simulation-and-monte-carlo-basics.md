@@ -42,6 +42,10 @@ final_values = equity_paths[:, -1]  # last column: ending value of every simulat
 
 `axis=1` here means "compound across the days within each row," which is exactly what you want — each simulation's own path should compound independently of every other simulation's path. `equity_paths[:, -1]` then pulls out the last column: the final, one-year-later value of every single simulation.
 
+![10,000 simulated one-year equity paths (30 shown as thin gray lines) fanning out from 100, with the median path in orange and the 5th-95th percentile band shaded in blue](/diagrams/stage-1/python-for-quants/08-monte-carlo-fan-chart.svg)
+
+This is what "many paths" actually looks like: they all start at the same value and fan out over time, because each day compounds a fresh random draw on top of the last. The spread of that fan — not any single path — is the thing Monte Carlo is built to show you.
+
 **Step 4: summarize the distribution of outcomes with percentiles.** Instead of one number ("the expected ending value"), you now have 5,000 of them — a full distribution. **Percentiles** answer questions like "what value does 5% of the distribution fall below?"
 
 ```python
@@ -50,7 +54,9 @@ print(f"5th percentile: {np.percentile(final_values, 5):.2f}")
 print(f"95th percentile: {np.percentile(final_values, 95):.2f}")
 ```
 
-Why does this matter more than an average? Because a 5th-percentile ending value well below your capital requirement is a far more useful risk signal than an average that looks perfectly fine — the average can hide a genuinely painful unlucky tail that you, as a risk manager, actually care about.
+![Histogram of 10,000 simulated ending portfolio values, roughly bell-shaped, with dashed lines marking the 5th percentile, median, and 95th percentile](/diagrams/stage-1/python-for-quants/08-ending-value-distribution.svg)
+
+Why does this matter more than an average? Because a 5th-percentile ending value well below your capital requirement is a far more useful risk signal than an average that looks perfectly fine — the average can hide a genuinely painful unlucky tail that you, as a risk manager, actually care about. The histogram makes that tail visible instead of hidden inside one summary number.
 
 **A direct application: Value at Risk (VaR).** This exact percentile technique directly answers one of the most common practical questions in quant finance. **Value at Risk (VaR)** at, say, the 95% confidence level is, informally: "the loss level that's exceeded only 5% of the time." With simulated returns already in hand, computing it is a single line:
 

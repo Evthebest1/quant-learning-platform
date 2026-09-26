@@ -92,14 +92,16 @@ returns_matrix = np.array([
 print(returns_matrix.shape)          # (3, 3) -> 3 days, 3 tickers
 ```
 
-Aggregating a 2D array raises a new question that trips up almost everyone the first time: mean *across what*? The `axis` argument answers it. Before looking at code, walk through it by hand on the tiny grid above: if you wanted "the average return of AAPL alone," you'd average straight down its column (0.01, 0.02, -0.01). If you wanted "the average return across all three tickers on day 1," you'd average straight across its row (0.01, -0.02, 0.005). NumPy calls "collapse straight down each column" `axis=0`, and "collapse straight across each row" `axis=1`:
+Aggregating a 2D array raises a new question that trips up almost everyone the first time: mean *across what*? The `axis` argument answers it. NumPy calls "collapse straight down each column" `axis=0`, and "collapse straight across each row" `axis=1`:
 
 ```python
 print(returns_matrix.mean(axis=0))   # mean return per ticker (down each column)
 print(returns_matrix.mean(axis=1))   # mean return per day (across each row)
 ```
 
-A trick that helps it stick: axis 0 is "the direction you'd walk down the rows," so aggregating along axis 0 gives you one summary value per column.
+![Grid of the returns matrix with a blue arrow collapsing down each column for axis=0 and an orange arrow collapsing across each row for axis=1](/diagrams/stage-1/python-for-quants/03-axis-aggregation.svg)
+
+Match the arrows to the code above: `axis=0` collapses in the direction of the blue arrow (down a column, one result per ticker); `axis=1` collapses in the direction of the orange arrow (across a row, one result per day). A trick that helps it stick: axis 0 is "the direction you'd walk down the rows," so aggregating along axis 0 gives you one summary value per column.
 
 **Dtype: why the grid has to be uniform.** Every NumPy array has a single **dtype** — one data type shared by every element (`float64`, `int64`, `bool`, and so on) — unlike a Python list, which can freely mix an `int`, a `float`, and a string in the same list. This uniformity is exactly what makes vectorized math fast: NumPy doesn't need to check each element's type separately. But it also means you need to be deliberate. Mixing `int` and `float` in arithmetic works fine and produces a `float` result. Accidentally loading a column as text (extremely common with messy CSVs) will silently break your math or throw a confusing error, because NumPy will treat the whole column as one uniform text dtype rather than numbers. We'll deal with that head-on in the data cleaning lesson.
 

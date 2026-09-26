@@ -26,7 +26,11 @@ This is the definition of the **derivative** of $f$ at $x$, also written $\frac{
 
 **Step 3: Differentiability needs continuity — but continuity alone isn't enough.**
 
-Recall from Lesson 1 that a limit only exists if both one-sided limits agree. Applied here, that means differentiability requires the underlying function to be continuous at that point (no gap or jump to average across). But continuity is *not sufficient* on its own — a function can be perfectly continuous and still have no well-defined slope. The standard example is $f(x) = |x|$ at $x=0$. Approaching from the right, the slope of the difference quotient is $+1$; approaching from the left, it's $-1$. The two one-sided limits of the difference quotient disagree, so $f'(0)$ doesn't exist, even though $f$ itself has no gap or jump at $x=0$ — it just has a sharp corner. A vanilla option's payoff, at expiry, has exactly this issue at the strike: it's continuous (no jump in value) but not differentiable (there's a kink) right at the strike price.
+Recall from Lesson 1 that a limit only exists if both one-sided limits agree. Applied here, that means differentiability requires the underlying function to be continuous at that point (no gap or jump to average across). But continuity is *not sufficient* on its own — a function can be perfectly continuous and still have no well-defined slope. The standard example is $f(x) = |x|$ at $x=0$: approaching from the right the difference-quotient slope is $+1$, approaching from the left it's $-1$, and since the two one-sided limits disagree, $f'(0)$ doesn't exist even though $f$ has no gap or jump there — just a sharp corner.
+
+![The V-shaped graph of f(x)=|x|, with slope -1 on the left and +1 on the right meeting at a sharp corner](/diagrams/stage-1/calculus-for-trading/02-kink-not-differentiable.svg)
+
+No single straight line can be tangent to that corner — the left and right slopes never converge to one answer. A vanilla option's payoff, at expiry, has exactly this issue at the strike: it's continuous (no jump in value) but not differentiable (there's a kink) right at the strike price.
 
 **Step 4: A toolkit of shortcut rules — so you don't re-derive the limit every time.**
 
@@ -91,6 +95,10 @@ $$f'(x) = 3x^2 - 12x + 9, \qquad f''(x) = 6x - 12$$
 
 At $x=1$: $f'(1) = 3 - 12 + 9 = 0$, and $f''(1) = 6 - 12 = -6 < 0$ (concave down here).
 At $x=3$: $f'(3) = 27 - 36 + 9 = 0$, and $f''(3) = 18 - 12 = 6 > 0$ (concave up here).
+
+![The curve x cubed minus 6x squared plus 9x, concave (dome-shaped) before x=2 and convex (bowl-shaped) after it](/diagrams/stage-1/calculus-for-trading/02-concavity-convexity-cubic.svg)
+
+The curvature visibly flips at $x=2$ (the inflection point), which is exactly why $f''$ has opposite signs at $x=1$ and $x=3$.
 
 *Why this matters on a desk*: both points have zero slope (candidates for local max/min, covered fully in Lesson 6), but the sign of the second derivative tells them apart instantly — this is exactly the gamma-style logic used to distinguish a position that's "long convexity" from one that's "short convexity" at a given point.
 

@@ -85,6 +85,8 @@ An account earns interest continuously at a rate proportional to its current bal
 Using the known solution form $y(t) = y(0)e^{rt}$:
 $$y(10) = 10{,}000\,e^{0.05(10)} = 10{,}000\,e^{0.5} \approx 10{,}000(1.6487) = 16{,}487$$
 
+![The balance curve growing from $10,000 to about $16,487 over 10 years, bending upward as it grows](/diagrams/stage-1/calculus-for-trading/08-exponential-growth.svg)
+
 *Why this matters on a desk*: this is the differential-equation justification for why every continuous-compounding formula you've ever used ($Pe^{rt}$) is not just a convenient formula but the exact solution to "the balance grows at a rate proportional to itself" — a fact worth knowing cold rather than treating as a memorized formula.
 
 **Example 3 — Mean reversion convergence.**
@@ -92,6 +94,8 @@ A short-term interest rate is modeled with mean-reversion equation $\frac{dr}{dt
 
 $$r(t) = \mu + (r(0)-\mu)e^{-at} = 0.03 + (0.06-0.03)e^{-0.4t} = 0.03 + 0.03\,e^{-0.4t}$$
 At $t=2$: $r(2) = 0.03 + 0.03\,e^{-0.8} = 0.03 + 0.03(0.4493) \approx 0.03 + 0.0135 = 0.0435$ (4.35%).
+
+![The rate curve decaying from 6% toward the long-run level of 3%, with r(2) marked at about 4.35% on the way down](/diagrams/stage-1/calculus-for-trading/08-mean-reversion.svg)
 
 *Why this matters on a desk*: the rate started at 6%, well above its long-run level of 3%, and after 2 years has fallen roughly halfway back toward that long-run level (to 4.35%) — exactly the qualitative behavior a mean-reversion model is built to produce, and precisely the kind of pattern rates traders expect and price into forward curves.
 

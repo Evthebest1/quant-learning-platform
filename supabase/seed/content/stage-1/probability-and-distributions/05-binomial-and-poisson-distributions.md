@@ -14,7 +14,10 @@ You now have the general machinery — random variables, expectation, variance. 
 $$P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad k = 0, 1, \ldots, n,$$
 where $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ counts the number of ways to choose which $k$ of the $n$ trials are successes — exactly the "2" you counted by hand above, generalized to any $n$ and $k$. Since $X$ is really just $n$ Bernoulli variables added together, its mean and variance follow immediately from tools you already have: linearity of expectation (Lesson 3) sums the $n$ Bernoulli means directly, and independence (which makes the cross-covariance terms from Lesson 4 vanish) lets variances add the same simple way:
 $$E[X] = np, \qquad \text{Var}(X) = np(1-p).$$
-The binomial is the right model whenever you have a **fixed, known number of trials**, each independent, each with the same success probability, and you want the distribution of the *count* of successes. Number of profitable trades out of the next 50, number of limit orders that fill out of 200 sent, number of defaults out of a pool of 100 loans (under a simplifying independence assumption) — all binomial setups, at least as first-pass models.
+
+![Bar chart of the Binomial(20, 0.55) PMF, a roughly symmetric bell-shaped set of bars peaking around k=11, with the bars for k≥15 highlighted](/diagrams/stage-1/probability-and-distributions/05-binomial-pmf-win-rate.svg)
+
+The bars trace out the full distribution of "wins out of 20 trades" at $p=0.55$ (Example 1's setup) — most mass sits near the mean of 11, with the highlighted tail showing how quickly $P(X\ge15)$ shrinks. The binomial is the right model whenever you have a **fixed, known number of trials**, each independent, each with the same success probability, and you want the distribution of the *count* of successes. Number of profitable trades out of the next 50, number of limit orders that fill out of 200 sent, number of defaults out of a pool of 100 loans (under a simplifying independence assumption) — all binomial setups, at least as first-pass models.
 
 **Step 3: A different counting question — events over a continuum.** The binomial assumed you knew, up front, a fixed number of "trials." But plenty of real counting problems on a desk don't come with any natural trial count at all — nobody hands you a fixed $n$ for "how many large block orders arrive at this venue in the next hour." Instead, events just happen, scattered continuously across time, at some average rate. That's a genuinely different setup, and it needs a different distribution.
 
@@ -23,6 +26,10 @@ $$P(X=k) = \frac{e^{-\lambda}\lambda^k}{k!}, \qquad k = 0,1,2,\ldots$$
 Remarkably, for a Poisson variable, both the mean and the variance equal the very same parameter:
 $$E[X] = \lambda, \qquad \text{Var}(X) = \lambda.$$
 Mean equals variance — a distinctive, checkable fingerprint of Poisson-like behavior in real data, and a diagnostic quants actually use: if observed variance is much larger than the observed mean count, the "events are independent at constant rate" assumption is probably violated — a phenomenon called overdispersion, often caused by clustering, e.g., news-driven bursts of order flow rather than steady background flow.
+
+![Bar chart of the Poisson(3) PMF, a right-skewed set of bars peaking around k=2-3 with a long thin tail, k=0 and k=5 highlighted](/diagrams/stage-1/probability-and-distributions/05-poisson-pmf-order-arrivals.svg)
+
+Notice the shape difference from the binomial above: Poisson bars are unbounded to the right (any count is technically possible) and visibly right-skewed at low $\lambda$, rather than symmetric.
 
 The Poisson is the natural model for **counting rare, independent arrivals over a continuum** where you don't have a fixed number of "trials" to speak of: number of trade executions in a minute, number of large block orders in a session, number of defaults in a bond portfolio over a year when default events are rare and roughly independent, number of extreme price jumps per month. This is exactly why Poisson processes are the standard building block for order-arrival models in market microstructure — the assumption that orders arrive "randomly, independently, at some average rate" is the Poisson process, dressed in trading clothes.
 

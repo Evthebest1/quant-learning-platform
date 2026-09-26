@@ -30,7 +30,11 @@ Here's the case where a limit stops being a curiosity and becomes essential. Con
 
 $$\frac{f(x+h) - f(x)}{h}$$
 
-as $h$ shrinks toward 0. If you try to plug in $h=0$ directly, you get $\frac{0}{0}$ — undefined, meaningless as written. A naive reading would say "this expression has no answer." But that's wrong: the *limit* of the ratio as $h$ sneaks toward zero (never touching it) is often a perfectly well-defined, finite number. You'll compute this exact limit in Lesson 2 — it turns out to be the **derivative**, the mathematical backbone of every sensitivity measure a trading desk uses. The point for now: a limit lets you answer "what value is this expression heading toward" even when the expression itself breaks down at the destination.
+as $h$ shrinks toward 0. If you try to plug in $h=0$ directly, you get $\frac{0}{0}$ — undefined, meaningless as written. But the *limit* of the ratio as $h$ sneaks toward zero (never touching it) is often a perfectly well-defined, finite number: it's the slope of the **secant line** through two nearby points, and as $h$ shrinks, that secant line settles onto the **tangent line** at a single point.
+
+![Secant lines through f(x)=x squared at x=3 rotating toward the tangent as h shrinks to zero](/diagrams/stage-1/calculus-for-trading/01-secant-to-tangent-limit.svg)
+
+Watch the secant slope (0.4-move, 1.5-move) creep toward 6 as $h$ shrinks — that destination value is the limit. You'll compute this exact limit in Lesson 2 — it turns out to be the **derivative**, the mathematical backbone of every sensitivity measure a trading desk uses. The point for now: a limit lets you answer "what value is this expression heading toward" even when the expression itself breaks down at the destination.
 
 **Step 3: The formal definition (and why you don't need to grind through it to trade).**
 
@@ -81,6 +85,8 @@ Consider a digital ("binary") call option on a stock with strike $K = 100$, payi
 $$V(S) = \begin{cases} 0 & S \le 100 \\ 10 & S > 100 \end{cases}$$
 
 Check continuity at $S = 100$. From the left, $\lim_{S \to 100^-} V(S) = 0$. From the right, $\lim_{S \to 100^+} V(S) = 10$. The one-sided limits disagree, so $\lim_{S\to 100} V(S)$ does not exist, and $V$ is discontinuous at $S=100$.
+
+![Digital option payoff step function: flat at 0 up to the strike, jumping to 10 just above it](/diagrams/stage-1/calculus-for-trading/01-digital-option-discontinuity.svg)
 
 *Why this matters on a desk*: this discontinuity is exactly why digital options are notoriously hard to delta-hedge near the strike close to expiry — a hair's-width move in the underlying swings your payoff by the full \$10, so your hedge ratio (which depends on the *derivative* of the price, not just the payoff) blows up near that point. Structuring desks often approximate a digital with a tight call spread precisely to smooth out this discontinuity into something with bounded, continuous sensitivity.
 

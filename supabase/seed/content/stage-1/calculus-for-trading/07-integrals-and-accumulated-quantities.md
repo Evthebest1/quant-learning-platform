@@ -88,12 +88,16 @@ Antiderivative: $R(t) = 500t - 20t^2$ (check: $R'(t) = 500-40t$, matches).
 
 $$\text{Total P\&L} = \int_0^6 (500-40t)\,dt = R(6) - R(0) = [500(6) - 20(36)] - 0 = 3{,}000 - 720 = 2{,}280$$
 
+![The declining P&L rate line from 500 down to 180, with the area under it from t=0 to t=6 shaded to represent the accumulated total](/diagrams/stage-1/calculus-for-trading/07-area-under-pnl-rate.svg)
+
 *Why this matters on a desk*: even though the *rate* of P&L generation was declining (and would eventually turn negative later in the day, at $t=12.5$ when $r(t)=0$), the *cumulative* P&L over the first 6 hours is still solidly positive — a reminder that a declining rate doesn't necessarily mean declining cumulative totals; you have to actually integrate to know the accumulated figure, not just eyeball the current rate.
 
 **Example 3 — A simple "expected value as integral" illustration.**
 Suppose a (deliberately simplified, non-realistic) outcome variable $X$ has density $p(x) = 2x$ for $x \in [0,1]$ (and zero elsewhere) — check first that this is a valid density: $\int_0^1 2x\,dx = [x^2]_0^1 = 1-0=1$, good, total probability is 1. Find $E[X]$.
 
 $$E[X] = \int_0^1 x\cdot p(x)\,dx = \int_0^1 x\cdot 2x\,dx = \int_0^1 2x^2\,dx = \left[\frac{2x^3}{3}\right]_0^1 = \frac{2}{3} - 0 = \frac{2}{3}$$
+
+![The density line p(x)=2x rising from 0 to 2, with the shaded area under it (total probability 1) and the expected value 2/3 marked with a dashed line](/diagrams/stage-1/calculus-for-trading/07-expected-value-density.svg)
 
 *Why this matters on a desk*: this toy calculation is structurally identical to computing a risk-neutral expected option payoff — you multiply the outcome value by its probability density and integrate over all possible outcomes; the only difference in real option pricing is that $p(x)$ is a much richer density (e.g., lognormal under Black-Scholes assumptions) and the payoff function replaces the simple "$x$" here.
 

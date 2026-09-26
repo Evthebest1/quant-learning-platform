@@ -36,6 +36,10 @@ print(f"Speedup: {loop_time / vec_time:.1f}x")
 
 `timeit.timeit(..., number=50)` runs the given function 50 times in a row and reports the *total* elapsed time — running it many times, rather than once, matters because it smooths out noise from any single run being unusually fast or slow due to unrelated things happening on the machine at that instant. Running this on 10,000 prices typically shows something like a 40-80x speedup, and that gap widens further as the data size grows — this is a general pattern you should expect to see again and again, not a one-off fluke of this particular calculation.
 
+![Bar chart on a log scale: a Python loop takes 1.842 seconds for rolling std on 5,000 prices, pandas .rolling() takes 0.004 seconds — a 460x speedup](/diagrams/stage-1/python-for-quants/09-loop-vs-vectorized-runtime.svg)
+
+That's the same pattern from Example 1 below, made visual: the log scale is necessary here, not decorative — on a normal scale the pandas bar would be invisible next to the loop's.
+
 **Rule 2: once you know something is slow, find out exactly which part — that's profiling, not timing.** Timing tells you a total; **profiling** breaks that total down function-by-function, so you can see *where* the time actually goes. Python's built-in `cProfile` module does this:
 
 ```python

@@ -18,6 +18,10 @@ Four numbers go in, one number comes out. This formula is exactly the area-scali
 
 **Step 3: the critical special case — a determinant of zero.** Now ask: what does it mean for $\det(A) = 0$? By Step 1, it means the resulting parallelogram has *zero area* — the transformation has squashed the entire 2D unit square down onto a single line, or even a single point. This is called **collapsing a dimension**, and it is the geometric root of everything else in this lesson. Think about what that collapse implies: if $A$ flattens every 2D input onto a 1D line, then many different 2D inputs must land on the very same output point on that line (an infinite 2D square can't fit onto a 1D line without overlaps). That means you cannot work backward from the output to recover which input produced it — the information about "which of the many inputs was it?" is simply gone. That is exactly why $\det(A) = 0$ means $A$ has no inverse: an inverse would have to undo the transformation and recover the original input, and there's no way to undo a step that destroyed information.
 
+The picture below makes both ideas concrete using this lesson's own matrices: $A=\begin{bmatrix}4&2\\3&5\end{bmatrix}$ (Example 1, $\det=14$) genuinely scales area, while $B=\begin{bmatrix}2&4\\1&2\end{bmatrix}$ (Example 2, $\det=0$) flattens the unit square onto a single line.
+
+![Unit square transformed by a non-singular matrix into a parallelogram of area 14, versus a singular matrix collapsing it onto a line](/diagrams/stage-1/linear-algebra-essentials/05-determinant-area-scaling.svg)
+
 **Step 4: the 3×3 case — same idea, more bookkeeping.** For a 3×3 matrix, the determinant is computed by **cofactor expansion** along a row (commonly the first):
 
 $$\det(A) = a_{11}(a_{22}a_{33}-a_{23}a_{32}) - a_{12}(a_{21}a_{33}-a_{23}a_{31}) + a_{13}(a_{21}a_{32}-a_{22}a_{31})$$

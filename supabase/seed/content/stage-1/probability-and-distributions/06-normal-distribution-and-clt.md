@@ -14,13 +14,21 @@ Don't get lost in the exponential — the shape it describes is simple: a single
 
 **Step 2: One reference case for everything — the standard normal and standardizing.** Working with a different $\mu$ and $\sigma$ every single time would mean re-deriving probability tables over and over. Instead, there's a single universal reference case, the **standard normal**, $Z\sim N(0,1)$, and a simple conversion that turns *any* normal variable into this reference case: the **standardization** (z-score) transform, $Z = (X-\mu)/\sigma$. Why does this work? Recall from Lesson 4 that subtracting a constant ($\mu$) doesn't change variance, and dividing by a constant ($\sigma$) scales variance by that constant squared — so $Z$ automatically ends up with mean 0 and variance 1, by the same linearity results from Lessons 3 and 4, no extra assumptions needed. Standardizing is how you use a single standard normal table (or function) to answer probability questions about *any* normal variable, regardless of its particular $\mu$ and $\sigma$.
 
-**Step 3: A fast sanity-check rule worth memorizing.** Because the normal is symmetric around $\mu$, there's a simple, famous shortcut for how much probability sits within a given number of standard deviations of the center — the "68-95-99.7" empirical rule: roughly 68% of probability mass lies within $\pm1\sigma$ of the mean, 95% within $\pm2\sigma$, and 99.7% within $\pm3\sigma$. Memorize these three numbers cold — they're the fastest sanity check available for "does this number look plausible" whenever someone quotes you a volatility or a confidence interval, without needing to open a calculator.
+**Step 3: A fast sanity-check rule worth memorizing.** Because the normal is symmetric around $\mu$, there's a simple, famous shortcut for how much probability sits within a given number of standard deviations of the center — the "68-95-99.7" empirical rule.
+
+![Bell curve with shaded bands showing 68% of area within ±1 standard deviation, 95% within ±2, and 99.7% within ±3](/diagrams/stage-1/probability-and-distributions/06-normal-68-95-99-rule.svg)
+
+Memorize these three numbers cold — they're the fastest sanity check available for "does this number look plausible" whenever someone quotes you a volatility or a confidence interval, without needing to open a calculator.
 
 **Step 4: The question the Central Limit Theorem answers.** Here's a genuinely strange fact worth sitting with before the formal statement: if you take a bunch of random variables that individually look nothing like a normal distribution — heavily skewed, bounded, lumpy, whatever — and *average* enough of them together, that average starts to look normal anyway. Why would averaging manufacture a bell curve out of variables that were never bell-shaped to begin with? The Central Limit Theorem (CLT) is the precise statement of exactly when and why this happens.
 
 **Step 5: The formal statement.** Let $X_1, X_2, \ldots, X_n$ be independent, identically distributed (i.i.d.) random variables with finite mean $\mu$ and finite variance $\sigma^2$ — crucially, this holds **regardless of the shape of their individual distribution** (could be binomial, Poisson, wildly skewed, anything, as long as the mean and variance exist). Let $\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ be the sample mean. Then as $n\to\infty$:
 $$\frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}} \xrightarrow{d} N(0,1).$$
 In words: no matter what the underlying distribution of individual observations looks like, the *average* of enough of them is approximately normally distributed, centered at the true mean $\mu$.
+
+![Three histograms of a sample mean built from a strongly right-skewed variable, at n=1, n=5, and n=30, showing the shape narrowing and symmetrizing toward a bell curve as n grows](/diagrams/stage-1/probability-and-distributions/06-clt-convergence-sample-mean.svg)
+
+The individual variable here is heavily skewed (nothing like a bell curve on its own, at $n=1$), yet by $n=30$ its sample mean already looks like a narrow, symmetric normal — exactly the CLT's claim, made visible rather than just asserted.
 
 **Step 6: Pull out the practical rule hiding inside the theorem.** Notice the term in the CLT's denominator: $\sigma/\sqrt{n}$. This tells you not just that $\bar{X}_n$ converges toward $\mu$, but *how fast* its spread shrinks as $n$ grows — the famous **square-root-of-time (or square-root-of-n) rule**. This single scaling shows up everywhere in finance, from scaling daily volatility up to annual volatility ($\sigma_{\text{annual}} = \sigma_{\text{daily}}\sqrt{252}$) to scaling standard errors of an estimated mean down as sample size grows. It's worth pausing on the direction of each: volatility of a *sum* grows with $\sqrt{n}$, while the standard error of an *average* shrinks with $1/\sqrt{n}$ — the same square-root scaling, opposite direction, depending on whether you're summing or averaging.
 
@@ -39,6 +47,9 @@ In words: no matter what the underlying distribution of individual observations 
 A stock's daily return is modeled as $N(0.0005, 0.02^2)$ (mean 0.05%, daily vol 2%). What's the probability of a return below $-3\%$ on a given day?
 Standardize: $z = \dfrac{-0.03 - 0.0005}{0.02} = \dfrac{-0.0305}{0.02} = -1.525$.
 From standard normal tables, $P(Z<-1.525)\approx0.0636$.
+
+![Bell curve for N(0.05%, 2%²) with the left tail below -3% shaded, showing roughly 6.4% of the area](/diagrams/stage-1/probability-and-distributions/06-return-tail-probability.svg)
+
 *Why this matters on a desk*: this is the exact calculation behind a basic parametric VaR estimate — translate a threshold return into a z-score, look up the tail probability, done.
 
 **Example 2 — The 68-95-99.7 rule as a sanity check.**

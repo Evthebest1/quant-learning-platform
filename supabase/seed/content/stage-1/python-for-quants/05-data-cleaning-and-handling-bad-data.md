@@ -36,7 +36,9 @@ print(prices.ffill())
 print(prices.interpolate())
 ```
 
-The takeaway: choosing between these three isn't mechanical. It's a judgment call about why the gap exists, and you should always be able to explain that judgment to a colleague reviewing your code.
+![Forward-fill drawn as flat steps versus interpolate drawn as straight sloped lines, filling the same gaps in the same price series](/diagrams/stage-1/python-for-quants/05-nan-fill-strategies.svg)
+
+Same gaps, two genuinely different shapes: forward-fill freezes at the last known price until new data arrives, while interpolate draws a straight line toward the next known price. The takeaway: choosing between these three isn't mechanical. It's a judgment call about why the gap exists, and you should always be able to explain that judgment to a colleague reviewing your code.
 
 **Wrong-type data: when a number isn't really a number yet.** A second common failure mode has nothing to do with missing values — it's data that *looks* numeric but is stored as text, usually because a CSV export included a currency symbol or thousands separator, like `"\$1,234.50"` instead of `1234.50`. Load this naively and pandas gives you an `object` dtype column (its catch-all type for text and mixed data) that *looks* like numbers to the eye but silently fails the moment you try arithmetic on it.
 

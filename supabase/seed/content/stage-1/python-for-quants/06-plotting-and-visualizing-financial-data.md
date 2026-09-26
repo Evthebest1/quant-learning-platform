@@ -60,7 +60,9 @@ ax.set_ylabel("Drawdown (%)")
 plt.show()
 ```
 
-`ax.fill_between` shades the area between the drawdown line and zero — that's the mechanism behind the visual effect just described.
+`ax.fill_between` shades the area between the drawdown line and zero — that's the mechanism behind the visual effect just described. Stacked together, equity curve on top and drawdown below, this is the target output (built with `plt.subplots(2, 1, ...)`, covered a little further down):
+
+![Two-panel tearsheet: a simulated equity curve on top swinging between about 95 and 115, with the corresponding drawdown filled in red below, bottoming near -15% around day 150](/diagrams/stage-1/python-for-quants/06-equity-curve-drawdown.svg)
 
 **Histograms: seeing the shape of a distribution, not just its average.** A mean return tells you the center of a distribution; it tells you nothing about the shape around that center — and shape is exactly what matters for tail risk. A **histogram** groups values into buckets ("bins") and shows how many observations fall into each one, which is how you see that shape directly:
 
@@ -72,6 +74,8 @@ ax.set_xlabel("Daily Return")
 ax.set_ylabel("Frequency")
 plt.show()
 ```
+
+![A histogram of 500 simulated daily returns, roughly bell-shaped and centered near a dashed mean line at 0.048%](/diagrams/stage-1/python-for-quants/06-return-histogram.svg)
 
 The `bins` parameter controls how many buckets you split the data into, and it's a genuine tradeoff: too few bins hides real structure by lumping too much together, too many makes the shape noisy and hard to read because each bin has too few observations to be meaningful. For a few years of daily data, 20-50 bins is a reasonable starting range.
 

@@ -69,6 +69,8 @@ $$f(101) \approx f(100) + f'(100)(101-100) = 10 + 0.05(1) = 10.05$$
 
 (The true value is $\sqrt{101} \approx 10.0499$ — the approximation is accurate to three decimal places.)
 
+![The curve f(x)=square root of x barely distinguishable from its tangent line at x=100, both very close to the true value at x=101](/diagrams/stage-1/calculus-for-trading/04-tangent-line-approximation.svg)
+
 *Why this matters on a desk*: this is the exact mechanical pattern of every "delta-only" approximation — evaluate the function and its derivative once at a base point, then use a simple linear formula for nearby points instead of recomputing the (potentially expensive) original function.
 
 **Example 2 — Delta-gamma P&L estimate (finance scenario).**
@@ -85,6 +87,10 @@ For $f(x) = e^x$ near $a=0$, the first-order approximation is $f(x) \approx 1 + 
 
 At $x=0.1$: approximation gives $1.1$; true value $e^{0.1} \approx 1.1052$ — error $\approx 0.0052$, quite small.
 At $x=1$: approximation gives $2.0$; true value $e^1 \approx 2.7183$ — error $\approx 0.72$, large.
+
+![Three curves: true e^x, its linear approximation 1+x, and its quadratic approximation 1+x+x squared over 2, diverging away from x=0](/diagrams/stage-1/calculus-for-trading/04-taylor-approximation-orders.svg)
+
+Both approximations hug the true curve (dashed) near $x=0$, but the linear one (blue) peels away fast; adding the quadratic term (orange) keeps the estimate close for longer, exactly the delta-vs-delta-gamma pattern from Step 4.
 
 *Why this matters on a desk*: the error grows fast as you move away from the center point — this is the mathematical reason "small moves" is a load-bearing qualifier every time someone says "delta approximates the price change." For big moves, you need higher-order terms or the exact formula.
 

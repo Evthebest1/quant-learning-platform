@@ -26,11 +26,17 @@ Principal Component Analysis (PCA) has a reputation for being a black box — yo
 
 That's the entire algorithm — five stages, no new machinery beyond "compute a covariance matrix" and "find its eigen-decomposition." The genuinely new idea is the *interpretation*: each eigenvector is no longer just an abstract "special direction," it's now a candidate **risk factor** discovered directly from the data, with no assumptions baked in about what it should represent economically.
 
+Here's what that looks like on real (simulated) data for the 2-asset covariance matrix from Example 1 below ($\Sigma=\begin{bmatrix}3&2\\2&3\end{bmatrix}$): every dot is one day's pair of returns, and PC1 is simply the direction along which those dots are most spread out.
+
+![Scatter of correlated two-asset returns with PC1 pointing along the direction of maximum spread and PC2 perpendicular to it](/diagrams/stage-1/linear-algebra-essentials/07-pca-scatter-max-variance.svg)
+
 **Step 4: why sort by eigenvalue in the first place?** Because $\lambda_i$ literally equals the variance of the synthetic portfolio defined by $v_i$ (the mechanism from lesson 6, proven rigorously with quadratic forms in lesson 8). Sorting by eigenvalue is therefore the same thing as sorting by "how much of the total wiggle in the system does this one direction alone account for" — largest wiggle first. That ordering makes a natural follow-up question answerable: what **fraction of total variance** is captured by just the first $k$ components?
 
 $$\frac{\lambda_1 + \lambda_2 + \cdots + \lambda_k}{\lambda_1+\lambda_2+\cdots+\lambda_n} = \frac{\sum_{i=1}^k \lambda_i}{\text{tr}(\Sigma)}$$
 
-The denominator uses the fact from lesson 6 that eigenvalues sum to the trace of $\Sigma$. This ratio is the single most-quoted number in any PCA writeup — "the first 3 factors explain 85% of variance" — and now you can see it's computed from nothing more exotic than a sum of eigenvalues divided by a sum of eigenvalues.
+The denominator uses the fact from lesson 6 that eigenvalues sum to the trace of $\Sigma$. This ratio is the single most-quoted number in any PCA writeup — "the first 3 factors explain 85% of variance." Example 3 below works through a concrete 6-asset case; plotting its eigenvalues as individual and cumulative variance explained makes the "how many components do I need" decision visual:
+
+![Bar chart of variance explained by each of 6 components plus a cumulative line crossing the 90% threshold at the third component](/diagrams/stage-1/linear-algebra-essentials/07-cumulative-variance-explained.svg)
 
 **Step 5: what PCA actually looks like when you run it on real market data.** Run PCA on the covariance matrix of, say, 50 large-cap US equities' returns, and something remarkably consistent happens: the first principal component almost always looks like "the market" — every stock loads on it with the same sign, roughly proportional to its beta. Nobody programs that outcome in; it emerges purely from the data, because broad market moves genuinely are the dominant source of correlated variance among equities. The second and third components typically pick up sector or style tilts (growth vs. value, or a rates-sensitivity axis, for example). This is exactly why professional risk models (Barra, Axioma, and others) either use PCA directly, or use PCA-inspired statistical factors alongside hand-picked fundamental factors — the data itself is telling you what the dominant, uncorrelated risk axes are, without requiring you to guess them in advance.
 

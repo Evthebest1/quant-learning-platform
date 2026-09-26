@@ -10,7 +10,11 @@ Real pricing models don't depend on one variable — they depend on several at o
 
 **Step 1: Freezing everything except one variable.**
 
-Take a function of two variables, $f(x,y) = x^2 y$. Suppose $y$ is fixed at $y=3$ for a moment — then $f$ becomes an ordinary function of $x$ alone: $f(x,3) = 3x^2$, and you already know how to differentiate that from Lesson 2: $\frac{d}{dx}[3x^2] = 6x$. That's the entire idea of a **partial derivative**: pick one variable to differentiate with respect to, and treat every other variable as if it were just a fixed number — a constant — for that calculation.
+Take a function of two variables, $f(x,y) = x^2 y$. Suppose $y$ is fixed at $y=3$ for a moment — then $f$ becomes an ordinary function of $x$ alone: $f(x,3) = 3x^2$, and you already know how to differentiate that from Lesson 2: $\frac{d}{dx}[3x^2] = 6x$.
+
+![The curve f(x,3)=3x squared with a tangent line at x=1, illustrating a two-variable function sliced at a fixed y](/diagrams/stage-1/calculus-for-trading/05-partial-derivative-slice.svg)
+
+Freezing $y$ collapses the surface down to an ordinary curve you already know how to differentiate. That's the entire idea of a **partial derivative**: pick one variable to differentiate with respect to, and treat every other variable as if it were just a fixed number — a constant — for that calculation.
 
 **Step 2: The formal notation, and why it looks different from an ordinary derivative.**
 
@@ -100,7 +104,9 @@ $$= 0.675 - 0.24 - 0.03 = 0.405$$
 
 New estimated price: $V \approx 4.20 + 0.405 = 4.605$.
 
-*Why this matters on a desk*: this is precisely how a trading desk's daily P&L explain report is built — each risk factor's move is multiplied by its own Greek and summed, letting a trader see at a glance that the delta effect (+0.675) was mostly offset by the vega effect (-0.24) and a small theta drag (-0.03).
+![Horizontal bar chart of delta, vega, and theta contributions to the price change, summing to the total](/diagrams/stage-1/calculus-for-trading/05-pnl-attribution-bars.svg)
+
+*Why this matters on a desk*: this is precisely how a trading desk's daily P&L explain report is built — each risk factor's move is multiplied by its own Greek and summed, letting a trader see at a glance that the delta effect was mostly offset by the vega and theta effects.
 
 **Example 3 — Mixed partial (vanna).**
 For a (simplified, illustrative) option value function $V(S,\sigma) = 0.5 S \sigma + 0.02 S^2 \sigma^2$, find $\frac{\partial^2 V}{\partial S \partial \sigma}$ (vanna).

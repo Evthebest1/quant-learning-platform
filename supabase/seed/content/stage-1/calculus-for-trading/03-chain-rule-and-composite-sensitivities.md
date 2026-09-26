@@ -10,7 +10,9 @@ Here's a question that comes up constantly on a real desk: you know how an optio
 
 **Step 1: What is a "function of a function"?**
 
-Suppose $u = x^2$, and separately, $y = u + 5$. If you wanted $y$ in terms of $x$ directly, you'd substitute: $y = x^2 + 5$. Nothing exotic is happening — $y$ depends on $x$ *through* $u$. This layered relationship, where an "outer" function ($y = u+5$) is applied to the output of an "inner" function ($u = x^2$), is called a **composite function**, and we write it as $y = f(g(x))$ where $g$ is the inner function and $f$ is the outer one.
+Suppose $u = x^2$, and separately, $y = u + 5$. If you wanted $y$ in terms of $x$ directly, you'd substitute: $y = x^2 + 5$. Nothing exotic is happening — $y$ depends on $x$ *through* $u$. This layered relationship, where an "outer" function ($y = u+5$) is applied to the output of an "inner" function ($u = x^2$), is called a **composite function**, written $y = f(g(x))$ where $g$ is the inner function and $f$ is the outer one:
+
+![Flow diagram: x feeds into g(x)=x squared, whose output u feeds into f(u)=u+5, producing y](/diagrams/stage-1/calculus-for-trading/03-composite-function-chain.svg)
 
 **Step 2: Why can't you just differentiate the outer part and stop there?**
 
@@ -62,7 +64,11 @@ Let's walk through a real complication this solves. Suppose an option's price $V
 
 $$\frac{dV}{dS}\bigg|_{\text{skew-adjusted}} = \underbrace{\frac{\partial V}{\partial S}}_{\text{delta, vol fixed}} + \underbrace{\frac{\partial V}{\partial \sigma}}_{\text{vega}} \cdot \underbrace{\frac{d\sigma}{dS}}_{\text{skew slope}}$$
 
-(We're using partial-derivative notation $\partial$ here as a preview of Lesson 5 — for now, just read $\partial$ exactly the way you'd read $d$: a rate of change holding other things fixed.) The first term is the direct effect of spot on price; the second term — vega times the skew slope — is the *indirect* effect, spot moving vol, which then moves price. This is a genuinely important real-world correction: a naive "sticky-strike" delta that ignores this second term systematically mis-hedges an options book, which is exactly why traders distinguish "skew-adjusted delta" from plain Black-Scholes delta.
+(We're using partial-derivative notation $\partial$ here as a preview of Lesson 5 — for now, just read $\partial$ exactly the way you'd read $d$: a rate of change holding other things fixed.)
+
+![Flow diagram: spot S affects V directly (raw delta), and indirectly through volatility via the skew slope and vega](/diagrams/stage-1/calculus-for-trading/03-skew-adjusted-delta-flow.svg)
+
+The direct path is the effect of spot on price with vol held fixed; the indirect path — vega times the skew slope — is spot moving vol, which then moves price. This is a genuinely important real-world correction: a naive "sticky-strike" delta that ignores the indirect path systematically mis-hedges an options book, which is exactly why traders distinguish "skew-adjusted delta" from plain Black-Scholes delta.
 
 **Why this matters going forward.** The chain rule is also the computational backbone of *implied* quantities: backing out an implied volatility from a market price, or tracing how a small change in one assumed parameter cascades through a multi-step pricing model, is — whether you notice it or not — an application of the chain rule at every link in the chain. Get comfortable differentiating composites now, because Lesson 4 (Taylor series) and Lesson 5 (multivariable sensitivity) both lean on it heavily.
 

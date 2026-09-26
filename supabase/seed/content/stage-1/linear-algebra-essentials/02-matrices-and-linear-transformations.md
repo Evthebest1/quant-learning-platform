@@ -34,11 +34,19 @@ Row 1 says Asset 1 has market beta 1.2 and rate beta -0.3. Now suppose this mont
 
 $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$$
 
-Applied to any vector in $\mathbb{R}^2$, $R$ rotates it 90° counterclockwise — you'll verify this by hand in Example 3 below, so hold that claim loosely for now. Now consider a different kind of matrix:
+Applied to any vector in $\mathbb{R}^2$, $R$ rotates it 90° counterclockwise, and — unlike a general transformation — never changes its length. Example 3 below verifies this by hand for $v=(5,2)$:
+
+![Vector v rotated 90 degrees to Rv, both lying on the same dashed circle of radius sqrt(29)](/diagrams/stage-1/linear-algebra-essentials/02-rotation-preserves-length.svg)
+
+Now consider a different kind of matrix:
 
 $$S = \begin{bmatrix} 2 & 0 \\ 0 & 0.5 \end{bmatrix}$$
 
-Notice its off-diagonal entries are zero — a matrix with this shape is called **diagonal**. $S$ stretches the first coordinate by a factor of 2 and shrinks the second by half, with no mixing between the two coordinates at all. In portfolio terms, a diagonal matrix like $S$ is exactly what you get when you rescale each asset's position independently, without letting the assets interact — no cross-terms, no rotation, just per-asset scaling. That's precisely the shape of a diagonal covariance matrix (no correlation between assets), which is why "diagonal" keeps reappearing throughout this course as the mathematically simple, intuition-building special case.
+Notice its off-diagonal entries are zero — a matrix with this shape is called **diagonal**. $S$ stretches the first coordinate by a factor of 2 and shrinks the second by half, with no mixing between the two coordinates at all:
+
+![The unit square stretched by S=diag(2, 0.5) into a 2-by-0.5 rectangle, with no rotation or shearing](/diagrams/stage-1/linear-algebra-essentials/02-diagonal-stretch-transform.svg)
+
+In portfolio terms, a diagonal matrix like $S$ is exactly what you get when you rescale each asset's position independently, without letting the assets interact. That's precisely the shape of a diagonal covariance matrix (no correlation between assets), which is why "diagonal" keeps reappearing throughout this course as the mathematically simple, intuition-building special case.
 
 **Step 7: two special matrices worth memorizing now, because you'll lean on them soon.** The **identity matrix** $I$ has 1's running down its diagonal and 0's everywhere else, and it satisfies $Ix = x$ for any $x$ — feeding a vector through it changes nothing. It plays the same role for matrices that the number 1 plays for ordinary multiplication: a "do nothing" element. The **zero matrix**, by contrast, sends every vector to the zero vector. Keep the identity matrix in mind especially — once we reach matrix inverses in lesson 5, $A^{-1}A = I$ is the defining property that makes something an inverse in the first place.
 

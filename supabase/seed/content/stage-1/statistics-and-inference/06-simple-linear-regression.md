@@ -67,7 +67,9 @@ $$
 ## Examples
 
 **Example 1: Estimating a stock's beta via regression.**
-You regress a stock's monthly returns ($y$) on the market index's monthly returns ($x$) over 24 months. Suppose the sample covariance between $x$ and $y$ is $\text{Cov}(x,y) = 0.0018$ and the sample variance of the market returns is $\text{Var}(x) = 0.0012$.
+You regress a stock's monthly returns ($y$) on the market index's monthly returns ($x$) over 24 months. Suppose the sample covariance between $x$ and $y$ is $\text{Cov}(x,y) = 0.0018$ and the sample variance of the market returns is $\text{Var}(x) = 0.0012$. The chart below shows what this looks like in practice — 24 months of scatter, the fitted OLS line running through them, and a few of the residuals (the vertical gaps from Step 8) marked explicitly:
+
+![Scatter of stock vs market monthly returns with a fitted OLS line of slope about 1.5 and three residual gaps marked](/diagrams/stage-1/statistics-and-inference/06-regression-scatter-and-residuals.svg)
 
 $$
 \hat{\beta}_1 = \frac{0.0018}{0.0012} = 1.5

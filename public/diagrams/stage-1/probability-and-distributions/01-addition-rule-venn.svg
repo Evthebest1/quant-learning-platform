@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="339.75pt" height="258.477187pt" viewBox="0 0 339.75 258.477187" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 258.477187 
+L 339.75 258.477187 
+L 339.75 0 
+L 0 0 
+z
+" style="fill: #131313"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 142.155 207.760387 
+C 160.974661 207.760387 179.02605 200.283257 192.33356 186.975747 
+C 205.64107 173.668238 213.1182 155.616848 213.1182 136.797187 
+C 213.1182 117.977527 205.64107 99.926137 192.33356 86.618628 
+C 179.02605 73.311118 160.974661 65.833987 142.155 65.833987 
+C 123.335339 65.833987 105.28395 73.311118 91.97644 86.618628 
+C 78.66893 99.926137 71.1918 117.977527 71.1918 136.797187 
+C 71.1918 155.616848 78.66893 173.668238 91.97644 186.975747 
+C 105.28395 200.283257 123.335339 207.760387 142.155 207.760387 
+z
+" clip-path="url(#pf5bd013205)" style="fill: #f0a03c; opacity: 0.45"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 197.595 207.760387 
+C 216.414661 207.760387 234.46605 200.283257 247.77356 186.975747 
+C 261.08107 173.668238 268.5582 155.616848 268.5582 136.797187 
+C 268.5582 117.977527 261.08107 99.926137 247.77356 86.618628 
+C 234.46605 73.311118 216.414661 65.833987 197.595 65.833987 
+C 178.775339 65.833987 160.72395 73.311118 147.41644 86.618628 
+C 134.10893 99.926137 126.6318 117.977527 126.6318 136.797187 
+C 126.6318 155.616848 134.10893 173.668238 147.41644 186.975747 
+C 160.72395 200.283257 178.775339 207.760387 197.595 207.760387 
+z
+" clip-path="url(#pf5bd013205)" style="fill: #4ea1d3; opacity: 0.45"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(94.382687 133.393867)">A</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(75.324875 145.39582)">P(A)=0.5</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(238.516531 133.393867)">B</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(219.458719 145.39582)">P(B)=0.5</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(160.415859 133.734199)">A∩B</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #e8e8e6" transform="translate(162.718594 144.535957)">0.2</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 169.875 216.104011 
+Q 169.875 194.081636 169.875 172.953689 
+" style="fill: none; stroke: #8a8a85; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 168.275 176.153689 
+L 169.875 172.953689 
+L 171.475 176.153689 
+" style="fill: none; stroke: #8a8a85; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a8a85" transform="translate(129.295 226.987)">counted twice if you</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a8a85" transform="translate(132.605625 236.589187)">just add P(A)+P(B)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e8e8e6" x="169.875" y="19.917187" transform="rotate(-0 169.875 19.917187)">P(A∪B) = P(A) + P(B) − P(A∩B) = 0.5+0.5−0.2 = 0.8</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf5bd013205">
+   <rect x="53.451" y="25.917187" width="232.848" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>

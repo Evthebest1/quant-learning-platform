@@ -93,13 +93,19 @@ big_volume_days = data[data["volume"] > 1_100_000]
 weekly_close = data["close"].resample("W").last()
 ```
 
+![Ten daily closes split into two weekly bars, each collapsed to its open (first), close (last), and high (max)](/diagrams/stage-1/python-for-quants/04-weekly-resample.svg)
+
+Each week's five daily rows fold into one weekly value — `.last()` above keeps the close; `.agg(open="first", close="last", high="max")` (used in the Problems below) keeps all three at once, exactly as marked on the chart.
+
 **Rolling windows** compute something over a moving slice of consecutive rows — the classic example is a moving average, where each row's value is the average of itself and the few rows before it:
 
 ```python
 data["ma_3"] = data["close"].rolling(window=3).mean()
 ```
 
-Walk through what this actually produces: the first two rows get `NaN`, because there aren't yet 3 rows of history to average over — exactly the same "not enough data yet" situation you saw with `.shift()`. From the third row onward, you get a proper trailing 3-day average. `.rolling()` combined with `.mean()`, `.std()`, `.sum()`, or `.max()` covers a large fraction of real technical-indicator and risk-metric code: moving averages, rolling volatility, rolling drawdown, rolling Sharpe.
+![A rolling 3-day window sliding across eight closing prices; the first two days have no output, then each point averages itself and the two before it](/diagrams/stage-1/python-for-quants/04-rolling-window-mechanics.svg)
+
+The first two rows get `NaN`, because there aren't yet 3 rows of history to average over — exactly the same "not enough data yet" situation you saw with `.shift()`. From the third row onward, you get a proper trailing 3-day average, sliding one step at a time as shown above. `.rolling()` combined with `.mean()`, `.std()`, `.sum()`, or `.max()` covers a large fraction of real technical-indicator and risk-metric code: moving averages, rolling volatility, rolling drawdown, rolling Sharpe.
 
 **Loading real data correctly, the first time.** You'll almost always start by reading a CSV of historical prices. Getting the load line right matters more than it looks:
 

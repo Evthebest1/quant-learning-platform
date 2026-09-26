@@ -58,7 +58,9 @@ $$
 SE = \frac{0.8\%}{\sqrt{1000}} \approx \frac{0.8\%}{31.62} \approx 0.0253\%
 $$
 
-95% CI: $0.06\% \pm 1.96 \times 0.0253\% \approx 0.06\% \pm 0.0495\%$, i.e., roughly $(0.0105\%, 0.1095\%)$.
+95% CI: $0.06\% \pm 1.96 \times 0.0253\% \approx 0.06\% \pm 0.0495\%$, i.e., roughly $(0.0105\%, 0.1095\%)$. The chart below puts both examples side by side: same point estimate, but the longer track record's interval no longer touches zero.
+
+![Two confidence intervals for the same 0.06% point estimate: the n=400 interval spans zero, the narrower n=1,000 interval does not](/diagrams/stage-1/statistics-and-inference/03-confidence-interval-narrowing.svg)
 
 *Why this matters on a desk*: with more than double the data, the interval no longer contains zero — the same point estimate now represents statistically distinguishable evidence of a real (if modest) edge. This is exactly why quants push for longer out-of-sample track records before committing serious capital.
 

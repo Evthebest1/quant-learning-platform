@@ -61,6 +61,8 @@ $f'(x) = 3x^2 - 6x - 9 = 3(x^2 - 2x - 3) = 3(x-3)(x+1)$. Setting $f'(x)=0$ gives
 
 $f''(x) = 6x - 6$. At $x=3$: $f''(3) = 12 > 0$, so $x=3$ is a local minimum. At $x=-1$: $f''(-1) = -12 < 0$, so $x=-1$ is a local maximum.
 
+![The cubic curve with a flat local max at x=-1 and a flat local min at x=3, each marked with a dashed horizontal line](/diagrams/stage-1/calculus-for-trading/06-critical-points-cubic.svg)
+
 *Why this matters on a desk*: this "find zero-slope points, classify with the second derivative" procedure is exactly the two-step process you'd run on any cost or P&L function to find optimal sizing, optimal strike selection, or breakeven-style tradeoffs.
 
 **Example 2 — Optimal position size (finance scenario).**
@@ -75,6 +77,8 @@ Check: $\Pi''(n) = -0.04 < 0$ everywhere, so $\Pi$ is concave throughout, meanin
 
 Maximum expected P&L: $\Pi(1250) = 50(1250) - 0.02(1250)^2 = 62{,}500 - 31{,}250 = 31{,}250$.
 
+![The concave P&L curve rising then falling, peaking at n=1,250 contracts with maximum profit \$31,250](/diagrams/stage-1/calculus-for-trading/06-optimal-position-size.svg)
+
 *Why this matters on a desk*: this shows precisely why "bigger size is always better" is wrong — impact costs eventually eat more than the added edge, and calculus finds the exact size where the marginal edge and marginal cost balance, rather than relying on trial and error.
 
 **Example 3 — Convexity check for a risk function.**
@@ -85,6 +89,8 @@ $R'(w) = 8w - 12$, $R''(w) = 8 > 0$ for all $w$ — so $R$ is convex everywhere,
 Set $R'(w) = 0$: $8w - 12 = 0 \Rightarrow w = 1.5$.
 
 But $w=1.5$ is outside the allowed range $[0,1]$! Since $R$ is convex and its unconstrained minimum lies to the right of the feasible interval, $R$ must be decreasing throughout $[0,1]$ (check: $R'(1) = 8(1)-12 = -4 <0$, confirming it's still decreasing at the right edge). So the constrained minimum occurs at the boundary $w=1$.
+
+![The convex risk curve still falling across the shaded feasible region from 0 to 1, with its true unconstrained minimum sitting past w=1.5, outside that region](/diagrams/stage-1/calculus-for-trading/06-constrained-convex-minimum.svg)
 
 *Why this matters on a desk*: real portfolio weights are always constrained (no shorting past a certain limit, weights summing to 1, position caps) — this example is a reminder that the "set derivative to zero" recipe only finds *unconstrained* optima, and you must always check whether that solution actually satisfies your real-world constraints before trusting it.
 
