@@ -69,7 +69,11 @@ $$S_{\text{new}} = 100 + 100(0.08)\tfrac{1}{252} + 100(0.20)\sqrt{\tfrac{1}{252}
 
 Euler–Maruyama is only exact in the limit $\Delta t \to 0$. With a finite step it makes an error, because it freezes $a$ and $b$ at their start-of-step values for the whole step. Two practical lessons:
 
-1. **The path error shrinks slowly.** For Euler–Maruyama, the typical pathwise error is proportional to $\sqrt{\Delta t}$ (called **strong order 1/2**). Cutting the step size by 4 only halves the error.
+1. **The path error shrinks slowly.** For Euler–Maruyama, the typical pathwise error is proportional to $\sqrt{\Delta t}$ (called **strong order 1/2**).
+
+![Log-log plot of Euler-Maruyama's average path error against steps per year, closely tracking a 1/√n reference slope: quadrupling the steps only halves the error](/diagrams/stage-3/stochastic-processes/06-euler-maruyama-convergence.svg)
+
+Cutting the step size by 4 only halves the error — that's the flat-ish slope in the chart, not the steep drop you'd get from an exact scheme.
 2. **Large steps can produce nonsense.** Euler on GBM can produce a negative price if the step return $\mu\Delta t + \sigma\sqrt{\Delta t}\,Z$ is below $-1$, something the true GBM can never do. Either take smaller steps or, better, simulate a transformed variable: for GBM, apply Euler to $\ln S$, which is an arithmetic BM and therefore simulated *exactly*.
 
 The rule of thumb: **if a model has an exact solution, simulate from it; use Euler only when you must.** Lesson 9 uses the exact GBM scheme for this reason.

@@ -10,9 +10,11 @@ A **time series** is simply a sequence of numbers recorded in time order: a stoc
 
 ### Step 1: Why we don't model prices directly
 
-Suppose you want to estimate "the average level" of a stock. You take its daily closing prices over four years and compute a mean. Then you split the sample in half and compute the mean of each half. For a typical stock, those two numbers will be very different — the stock drifted from one region to another. Neither number is "the" average in any useful sense, and next year's prices will probably wander somewhere else entirely.
+Suppose you want to estimate "the average level" of a stock. You take its daily closing prices over four years and compute a mean. Then you split the sample in half and compute the mean of each half.
 
-This is the core problem with price levels: they don't settle around a fixed value. Their statistical properties depend on *when* you look. Anything you estimate from the past — a mean, a spread, a correlation — may simply not apply in the future. A model fitted to such a series is fitting a moving target.
+![Two stacked panels: the top shows a simulated price path with clearly different first-half and second-half means marked by dashed lines; the bottom shows the same period's log returns hovering around one flat mean line in both halves](/diagrams/stage-3/time-series-analysis/01-prices-vs-returns-stationarity.svg)
+
+For a typical stock, those two numbers will be very different — the stock drifted from one region to another, exactly like the top panel. Neither number is "the" average in any useful sense, and next year's prices will probably wander somewhere else entirely. This is the core problem with price levels: they don't settle around a fixed value. Their statistical properties depend on *when* you look. Anything you estimate from the past — a mean, a spread, a correlation — may simply not apply in the future. A model fitted to such a series is fitting a moving target.
 
 ### Step 2: Returns — measuring change instead of level
 

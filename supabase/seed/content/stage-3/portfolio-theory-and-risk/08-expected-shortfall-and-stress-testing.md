@@ -27,6 +27,8 @@ $$\text{ES}_\alpha = E\big[L \mid L \ge \text{VaR}_\alpha\big]$$
 
 In words: VaR is the *door* to the tail; ES is the *average room size* behind the door.
 
+![The same loss distribution as Lesson 7, with the tail beyond VaR shaded and a second dashed line further right marking ES, the average loss within that shaded tail](/diagrams/stage-3/portfolio-theory-and-risk/08-es-vs-var.svg)
+
 ### Step 3: ES from data — historical Expected Shortfall
 
 The historical recipe is a one-line extension of historical VaR: sort the hypothetical losses, take the worst $(1-\alpha)N$ of them, and average. With 500 days at 97.5%, $(1 - 0.975) \times 500 = 12.5$, so average roughly the worst 12 or 13 losses (again, conventions differ; state yours). Because it uses *all* the tail observations rather than just one, historical ES reflects how large the extreme losses are — but that also makes it sensitive to the one or two largest days in the window, and it is noisy, since the tail is by definition a small sample.

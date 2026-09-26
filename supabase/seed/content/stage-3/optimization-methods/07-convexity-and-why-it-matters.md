@@ -66,7 +66,11 @@ LPs and QPs with a PSD matrix are both convex problems, which is why they were s
 
 ### Step 5: What non-convexity looks like
 
-Take $f(x) = x^4 - 3x^2 + x$. It has two valleys: a deep one near $x = -1.30$ with $f \approx -3.51$ and a shallow one near $x = 1.13$ with $f \approx -1.07$, separated by a hump near $x = 0.17$. Its second derivative $f''(x) = 12x^2 - 6$ is negative for $|x| < 0.7071$, so it is not convex. Gradient descent started on the right slides into the shallow valley and stops there, perfectly satisfied, never learning that a better valley exists. Example 2 shows this in code.
+Take $f(x) = x^4 - 3x^2 + x$. It has two valleys: a deep one near $x = -1.30$ with $f \approx -3.51$ and a shallow one near $x = 1.13$ with $f \approx -1.07$, separated by a hump near $x = 0.17$. Its second derivative $f''(x) = 12x^2 - 6$ is negative for $|x| < 0.7071$, so it is not convex.
+
+![A double-well curve with two valleys separated by a hump; four starting points marked with x's and their gradient-descent endpoints marked with dots, showing left-of-the-hump starts landing in the deep valley and right-of-the-hump starts landing in the shallow one](/diagrams/stage-3/optimization-methods/07-nonconvex-two-valleys.svg)
+
+Gradient descent started on the right slides into the shallow valley and stops there, perfectly satisfied, never learning that a better valley exists. Example 2 shows this in code.
 
 Non-convex problems common in quant finance:
 

@@ -12,7 +12,11 @@ Every model in this module can produce a forecast. The hard question is whether 
 
 **In-sample** means evaluating a model on the same data used to estimate it. **Out-of-sample** means evaluating it on data that played no role in building it.
 
-In-sample fit is always too optimistic. Lesson 4 showed why: estimation chooses coefficients to fit this sample as closely as possible, including its random noise. The noise won't repeat, so the part of the fit that came from noise vanishes on new data. The more parameters, and the more models you tried, the bigger the gap. Concretely, fit an AR(10) to 500 points of pure noise — a series with nothing to predict — and it will still report a positive in-sample $R^2$. (Example 2 does exactly this.)
+In-sample fit is always too optimistic. Lesson 4 showed why: estimation chooses coefficients to fit this sample as closely as possible, including its random noise. The noise won't repeat, so the part of the fit that came from noise vanishes on new data. The more parameters, and the more models you tried, the bigger the gap.
+
+![A bar chart comparing in-sample and out-of-sample R² for two models: a real weak AR(1) signal, whose out-of-sample R² is smaller but still positive, and an overfit AR(10) fitted to pure noise, whose in-sample R² looks similarly positive but whose out-of-sample R² is negative](/diagrams/stage-3/time-series-analysis/07-in-sample-vs-out-of-sample.svg)
+
+In-sample alone, the real signal and the overfit noise look about equally good — only the out-of-sample bars tell them apart. Concretely, fit an AR(10) to 500 points of pure noise — a series with nothing to predict — and it will still report a positive in-sample $R^2$. (Example 2 does exactly this.)
 
 The only reliable measure of predictive power is performance on data the model hasn't seen.
 
@@ -35,6 +39,8 @@ There are two flavours of the fitting window:
 
 - **Expanding window**: always use all data from the start up to $t$. More data, more stable estimates — but slow to adapt if the world changes.
 - **Rolling window**: use only the most recent $W$ observations (say, the last 500 days). Adapts to regime changes — but noisier estimates.
+
+![Two small diagrams of successive training blocks over time: in the expanding-window version each block starts at the same point and grows longer before the next one-step forecast; in the rolling-window version each block has the same fixed width and simply slides forward](/diagrams/stage-3/time-series-analysis/07-walk-forward-windows.svg)
 
 The choice is a genuine trade-off, and you can test both. A practical detail: you don't have to refit every single day; refitting weekly or monthly, while still forecasting daily, is common and much cheaper.
 

@@ -28,6 +28,8 @@ The cumulative **probability of default** by $t$ is $PD(t) = 1 - e^{-\lambda t}$
 
 With $\lambda = 0.02$: $S(1) = 0.980199$, so a 1.98% chance of default in the first year. $S(5) = 0.904837$, so 9.52% by year 5. $S(10) = 0.818731$, so 18.13% by year 10.
 
+![The survival curve S(t)=e^(-0.02t) declining smoothly from 100% toward 75% over 15 years, with the shaded gap above it — the cumulative default probability — widening steadily](/diagrams/stage-3/rates-credit-and-fixed-income/08-survival-probability-curve.svg)
+
 Two probabilities that people often mix up:
 
 - The **conditional** probability of defaulting in year 5, *given survival to year 4*, is $1 - e^{-0.02} = 1.98\%$. It's the same every year, because the hazard is constant.

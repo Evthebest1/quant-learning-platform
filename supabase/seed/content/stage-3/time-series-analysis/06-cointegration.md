@@ -14,6 +14,10 @@ Picture two rowing boats tied together by a 10-metre rope, drifting on the open 
 
 Replace the boats with two stocks whose fortunes are tied by economics: two share classes of the same company, an ETF and the basket of stocks it holds, two oil producers with similar costs, a stock listed in two countries. Each price is a random walk; the rope is the economic link that stops them drifting arbitrarily far apart.
 
+![Two stacked panels: the top shows two simulated log-price series wandering together, each unpredictable on its own; the bottom shows the spread between them oscillating tightly around a flat mean, with dotted lines marking the ±2 z-score entry threshold](/diagrams/stage-3/time-series-analysis/06-cointegrated-pair-and-spread.svg)
+
+Notice how much smoother the bottom panel is than the top two — that gap in wildness is exactly what a stationary spread buys you.
+
 ### Step 2: The definition
 
 Recall that a series is **I(1)** if it's non-stationary but its first difference is stationary (log prices are the standard example), and **I(0)** if it's already stationary.

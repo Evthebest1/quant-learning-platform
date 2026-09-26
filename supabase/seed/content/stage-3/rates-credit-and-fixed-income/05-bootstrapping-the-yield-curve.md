@@ -103,6 +103,8 @@ The one-year forwards (Lesson 2) come for free: 3.61%, 4.68% and 5.68% for years
 ### Step 6: Sanity checks you should always run
 
 - **Discount factors must decrease with maturity.** If $DF_3 > DF_2$, the market would be paying you to wait longer, which means a negative forward rate or (much more often) a bad input price. That's the first thing a curve-building system flags.
+
+![A bar chart of the four bootstrapped discount factors, steadily decreasing from year 1 to year 4, with the corresponding zero-rate curve rising steadily on a second axis](/diagrams/stage-3/rates-credit-and-fixed-income/05-bootstrapped-discount-factors.svg)
 - **Reprice the inputs.** Put each bond's cash flows through the finished curve. They must come back to exactly their market prices, because that's how the curve was built.
 - **Look at the forwards, not just the zeros.** Zero curves look smooth even when something is wrong. Forwards amplify errors, so one bad price produces an obvious zig-zag in the forward curve.
 

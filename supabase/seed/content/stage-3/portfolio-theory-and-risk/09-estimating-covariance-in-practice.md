@@ -32,7 +32,11 @@ Suppose the true $\Sigma$ is the identity matrix: every asset has variance 1, ze
 
 $$\left(1 - \sqrt{N/T}\right)^2 \approx 0.14 \quad\text{and}\quad \left(1 + \sqrt{N/T}\right)^2 \approx 2.66$$
 
-The sample says some portfolios have variance 0.14 and others 2.66, when truly every portfolio (of unit length) has variance 1. **Small eigenvalues are underestimated and large ones overestimated**, purely from noise. And if $N \ge T$, it's worse: $S$ has rank at most $T - 1$, so some eigenvalues are exactly zero — $S$ claims there are riskless portfolios, and it can't be inverted at all.
+The sample says some portfolios have variance 0.14 and others 2.66, when truly every portfolio (of unit length) has variance 1. **Small eigenvalues are underestimated and large ones overestimated**, purely from noise.
+
+![Sorted eigenvalues of a 100-asset sample covariance matrix, spreading from about 0.14 up to about 2.66 even though every true eigenvalue is exactly 1, shown as a flat reference line](/diagrams/stage-3/portfolio-theory-and-risk/09-sample-eigenvalue-spread.svg)
+
+And if $N \ge T$, it's worse: $S$ has rank at most $T - 1$, so some eigenvalues are exactly zero — $S$ claims there are riskless portfolios, and it can't be inverted at all.
 
 ### Step 4: Why the optimizer makes it worse
 
@@ -71,7 +75,11 @@ where $0 < \lambda < 1$ is the **decay factor**. (The mean daily return is assum
 
 $$\sigma^2_{\text{new}} = 0.94(0.0001) + 0.06(0.0009) = 0.000094 + 0.000054 = 0.000148$$
 
-so volatility jumps to $\sqrt{0.000148} \approx 1.22\%$ immediately. Unrolling the recursion shows the weight on a return $k$ days ago is $(1 - \lambda)\lambda^k$ — geometric decay. The **half-life**, the lag at which the weight halves, is $\ln(0.5)/\ln(\lambda)$: about 11.2 days for $\lambda = 0.94$. Covariances update the same way: $\sigma_{ij,t} = \lambda\,\sigma_{ij,t-1} + (1 - \lambda)\,r_{i,t-1}r_{j,t-1}$, and because every entry uses the same $\lambda$, the matrix stays positive semi-definite.
+so volatility jumps to $\sqrt{0.000148} \approx 1.22\%$ immediately. Unrolling the recursion shows the weight on a return $k$ days ago is $(1 - \lambda)\lambda^k$ — geometric decay.
+
+![The EWMA weight on a return, plotted against how many days in the past it occurred, starting near 6% and decaying smoothly to near zero by day 60, with a dashed marker at the half-life](/diagrams/stage-3/portfolio-theory-and-risk/09-ewma-weight-decay.svg)
+
+The **half-life**, the lag at which the weight halves, is $\ln(0.5)/\ln(\lambda)$: about 11.2 days for $\lambda = 0.94$. Covariances update the same way: $\sigma_{ij,t} = \lambda\,\sigma_{ij,t-1} + (1 - \lambda)\,r_{i,t-1}r_{j,t-1}$, and because every entry uses the same $\lambda$, the matrix stays positive semi-definite.
 
 The choice of $\lambda$ is a trade-off: lower $\lambda$ reacts faster but is noisier (fewer effective observations); higher $\lambda$ is smoother but lags. Many risk systems use a fast $\lambda$ for volatilities and a slower one for correlations, which need more data. (GARCH models, covered in the Time Series module, generalize EWMA by also pulling volatility back toward a long-run level.)
 

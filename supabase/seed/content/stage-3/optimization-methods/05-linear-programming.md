@@ -46,6 +46,8 @@ The objective $0.08x + 0.05y$ is constant along parallel straight lines: $0.08x 
 
 A straight line sliding across a polygon always last touches it at a vertex (or, if the line happens to be parallel to an edge, along a whole edge, whose endpoints are vertices). It can never last touch it in the middle of the region, because there is always more region further out. This is the **fundamental theorem of linear programming**: if an LP has an optimal solution, at least one vertex is optimal.
 
+![The feasible polygon from the running example, with faint parallel objective lines sliding outward until the last one touches the polygon exactly at the vertex (50, 50)](/diagrams/stage-3/optimization-methods/05-lp-vertex-optimum.svg)
+
 So for small problems you can just evaluate every corner:
 
 | Vertex | $0.08x + 0.05y$ |

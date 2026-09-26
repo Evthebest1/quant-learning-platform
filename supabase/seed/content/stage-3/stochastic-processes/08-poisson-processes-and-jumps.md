@@ -66,6 +66,10 @@ $$\ln\frac{S_T}{S_0} = (\text{drift})\,T + \sigma W_T + \sum_{i=1}^{N_T} Y_i,$$
 
 with $N_T$ Poisson with rate $\lambda$ and jump sizes $Y_i \sim \mathcal{N}(\mu_J, \delta^2)$. So: GBM's continuous wiggle, plus occasional sudden gaps.
 
+![Two price paths built from the same Brownian noise: a pure-diffusion path stays smooth, while the diffusion-plus-jump path is identical until a sudden vertical gap down, then runs parallel below it](/diagrams/stage-3/stochastic-processes/08-jump-vs-diffusion-paths.svg)
+
+The two paths are built from identical day-to-day noise; the only difference is the one gap. No amount of continuous rebalancing bridges that gap — a point Step 7 develops.
+
 Since the pieces are independent, variances add:
 
 $$\text{Var}\Big(\ln\frac{S_T}{S_0}\Big) = \sigma^2 T + \lambda T\,(\mu_J^2 + \delta^2).$$
@@ -75,6 +79,10 @@ The drift also needs a correction (called the **compensator**) so that the expec
 ### Step 7: Why jumps matter — fat tails, crashes, and the skew
 
 The crucial difference isn't the variance — you can match any variance with plain GBM — it's *where* the risk sits. A jump-diffusion puts a lot of probability on rare, large moves, and those are exactly what a normal distribution underweights. Returns get **fat tails** (high kurtosis): most days are calm, a few are violent.
+
+![Overlaid histograms of daily log returns on a log-density scale: the pure-diffusion distribution is a narrow bell with no mass past ±5%, while the jump-diffusion distribution has the same peak but a long, thick left tail well past −10%](/diagrams/stage-3/stochastic-processes/08-fat-tails-histogram.svg)
+
+Same volatility, same peak — but only the jump model puts real probability out where crashes live.
 
 Two consequences you've seen hints of in Stage 2:
 

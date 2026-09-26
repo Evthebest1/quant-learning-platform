@@ -54,6 +54,8 @@ Read it term by term, with the concrete parameters used below: $a = 0.3$, $b = 0
 
 A physical picture: a ball attached to a spring (the pull towards $b$) being knocked around randomly (the shocks).
 
+![Fifteen simulated Vasicek short-rate paths starting at 2% and wandering randomly, all loosely pulled upward around a smooth expected-path curve that rises toward the dashed 4% long-run mean](/diagrams/stage-3/rates-credit-and-fixed-income/07-vasicek-short-rate-paths.svg)
+
 ### Step 4: The distribution of future rates
 
 Vasicek is popular because everything can be computed exactly. The future short rate is normally distributed, with mean and variance:
@@ -83,7 +85,11 @@ $$
 
 You don't need to memorise $A(T)$. Understand $B(T)$ instead. Since $\partial P/\partial r_0 = -B(T)\,P$, **$B(T)$ is the bond's duration with respect to the short rate.** For small $T$, $B(T) \approx T$ (ordinary duration). For large $T$ it levels off at $1/a = 3.33$. Mean reversion means a shock to today's short rate is expected to fade away, so it hardly affects long-dated bonds. That's a real feature of markets: the front end of the curve moves more than the back.
 
-With our parameters, the model's continuously compounded yields $-\ln P(0,T)/T$ are 2.27% at 1 year, 2.49% at 2, 2.95% at 5, 3.34% at 10 and 3.73% at 30. That's an upward-sloping curve, rising from the low starting rate toward the long-run level. As $T \to \infty$ the yield tends to $b - \sigma^2/(2a^2) = 3.94\%$, slightly below $b$. The small gap is a convexity effect: randomness in rates makes bonds slightly more valuable (Lesson 4), which pushes yields down.
+With our parameters, the model's continuously compounded yields $-\ln P(0,T)/T$ are 2.27% at 1 year, 2.49% at 2, 2.95% at 5, 3.34% at 10 and 3.73% at 30.
+
+![The model yield curve rising from 2.27% at 1 year to 3.73% at 30 years, levelling off toward a dashed asymptote just below 3.94%](/diagrams/stage-3/rates-credit-and-fixed-income/07-vasicek-model-yield-curve.svg)
+
+That's an upward-sloping curve, rising from the low starting rate toward the long-run level. As $T \to \infty$ the yield tends to $b - \sigma^2/(2a^2) = 3.94\%$, slightly below $b$. The small gap is a convexity effect: randomness in rates makes bonds slightly more valuable (Lesson 4), which pushes yields down.
 
 ### Step 6: Check the formula by simulation
 

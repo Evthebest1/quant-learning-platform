@@ -27,7 +27,11 @@ The minimum-variance problem fits with $Q = 2\Sigma$ and $c = 0$. The mean-varia
 
 In an LP, the level sets of the objective are straight lines, so the optimum sits at a vertex. In a QP they are curved: for variance, they are ellipses (ellipsoids in higher dimension) around the unconstrained minimum. Picture shrinking an ellipse around the unconstrained optimum until it just touches the feasible polygon. It can touch at a vertex, along the middle of an edge, or not at all, if the unconstrained optimum is already inside the polygon.
 
-A tiny example: minimize $(x - 1)^2 + (y - 1)^2$ subject to $x + y \le 1$. The unconstrained optimum $(1, 1)$ violates the constraint. The closest feasible point is where the circle around $(1, 1)$ touches the line $x + y = 1$: at $(0.5, 0.5)$, the middle of the edge, not a corner. So you cannot solve QPs by checking vertices; you need the conditions in Step 4.
+A tiny example: minimize $(x - 1)^2 + (y - 1)^2$ subject to $x + y \le 1$. The unconstrained optimum $(1, 1)$ violates the constraint. The closest feasible point is where the circle around $(1, 1)$ touches the line $x + y = 1$: at $(0.5, 0.5)$, the middle of the edge, not a corner.
+
+![Concentric circles around the unconstrained optimum (1,1), shrinking until the smallest one just touches the constraint line at (0.5, 0.5) — the middle of the edge, not a corner](/diagrams/stage-3/optimization-methods/06-qp-edge-optimum.svg)
+
+So you cannot solve QPs by checking vertices; you need the conditions in Step 4.
 
 ### Step 3: Constraints kick in only when violated
 

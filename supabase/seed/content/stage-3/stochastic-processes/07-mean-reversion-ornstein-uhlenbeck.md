@@ -44,6 +44,8 @@ $$t_{1/2} = \frac{\ln 2}{\theta}.$$
 
 With $\theta = 5$ per year, $t_{1/2} = 0.693/5 \approx 0.139$ years, or about $0.139 \times 252 \approx 35$ trading days. That number is immediately useful: it tells you roughly how long a pairs trade needs to be held, how much financing it will cost, and how often you can recycle capital. A spread with a half-life of 3 days and one with a half-life of 3 years are completely different trades, even if both mean-revert.
 
+![Two OU sample paths starting on opposite sides of the mean, each hugging a dashed exponential-decay curve pulling it back to zero, with a vertical line marking the half-life where the gap has halved](/diagrams/stage-3/stochastic-processes/07-ou-mean-reversion-paths.svg)
+
 ### Step 5: Put the noise back — the distribution at a future time
 
 With noise, $X_t$ is random, but it remains **normally distributed** (the OU SDE is linear in $X$, and linear operations on Gaussian noise give Gaussians). Its mean is exactly the no-noise path from Step 3, because noise has mean zero:
@@ -64,7 +66,9 @@ $$X_\infty \sim \mathcal{N}\Big(m,\; \frac{\sigma^2}{2\theta}\Big).$$
 
 This is the **stationary distribution** — the continuous analogue of the long-run regime probabilities in Lesson 2. Its standard deviation, $\sigma/\sqrt{2\theta}$, is the natural yardstick for "how far is the spread from normal?" Noise ($\sigma$) widens it; a stronger spring ($\theta$) narrows it.
 
-Contrast with Brownian motion, whose variance $\sigma^2 t$ grows forever. That single difference is why mean-reverting quantities are *tradable* in a way random walks are not: when a stationary process is two standard deviations from its mean, the odds genuinely favour a move back.
+![A bell-shaped stationary distribution for an OU process, with ±1 and ±2 stationary-SD bands marked around the mean](/diagrams/stage-3/stochastic-processes/07-ou-stationary-distribution.svg)
+
+Contrast with Brownian motion, whose variance $\sigma^2 t$ grows forever with no such cap. That single difference is why mean-reverting quantities are *tradable* in a way random walks are not: when a stationary process is two standard deviations from its mean, the odds genuinely favour a move back.
 
 ### Step 7: The discrete-time version — AR(1)
 

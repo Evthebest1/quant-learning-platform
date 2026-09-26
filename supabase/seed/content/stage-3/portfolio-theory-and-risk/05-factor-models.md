@@ -57,7 +57,11 @@ Read it as two layers: $BFB^T$ is the covariance that comes from shared factors,
 
 Suppose you manage a universe of $N = 500$ stocks. A full covariance matrix has $N(N+1)/2 = 125{,}250$ distinct numbers to estimate (variances plus covariances, counting each pair once). With a few years of daily data, that's far too many for the data to pin down, and the estimate will be dominated by noise (Lesson 9 shows this concretely).
 
-A factor model with $K = 10$ factors needs: $500 \times 10 = 5{,}000$ exposures, $10 \times 11/2 = 55$ factor covariances, and $500$ specific variances — $5{,}555$ numbers in total, about 23 times fewer. And the structure it imposes (correlation only through factors) is roughly how markets actually behave. The resulting $\Sigma$ is also guaranteed to be positive definite as long as the specific variances are positive — a property the optimizer in Lesson 3 needs.
+A factor model with $K = 10$ factors needs: $500 \times 10 = 5{,}000$ exposures, $10 \times 11/2 = 55$ factor covariances, and $500$ specific variances — $5{,}555$ numbers in total, about 23 times fewer.
+
+![A log-scale bar chart comparing parameter counts: the full covariance matrix for 500 stocks needs 125,250 numbers, while a 10-factor model needs only 5,555](/diagrams/stage-3/portfolio-theory-and-risk/05-factor-model-parameter-count.svg)
+
+And the structure it imposes (correlation only through factors) is roughly how markets actually behave. The resulting $\Sigma$ is also guaranteed to be positive definite as long as the specific variances are positive — a property the optimizer in Lesson 3 needs.
 
 ### Step 6: Portfolio-level factor exposure and risk decomposition
 

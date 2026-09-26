@@ -22,6 +22,8 @@ Draw the **level curves** of $f$, the sets where $f$ equals a fixed value. For $
 
 You want the smallest circle that still touches the line. Small circles miss it entirely; large circles cut through it at two points. The smallest one that touches it does so at exactly one point, $(5, 5)$, where the circle is **tangent** to the line.
 
+![Three concentric circles around the origin and a straight constraint line: the smallest circle sits entirely inside the line and misses it, the tangent circle touches the line at exactly one point (5,5), and the largest circle crosses the line at two points](/diagrams/stage-3/optimization-methods/04-lagrange-tangency.svg)
+
 Why must the optimum be a tangency point? At a point where the circle *crosses* the line, you could slide along the line toward the inside of the circle and reduce $f$. Only at a tangency is there no such improving direction along the constraint.
 
 ### Step 3: Tangency in the language of gradients

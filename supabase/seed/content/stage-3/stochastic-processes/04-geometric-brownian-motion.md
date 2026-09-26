@@ -51,7 +51,11 @@ Take logs of the solution:
 
 $$\ln\frac{S_T}{S_0} = \big(\mu - \tfrac12\sigma^2\big)T + \sigma W_T \sim \mathcal{N}\Big(\big(\mu - \tfrac12\sigma^2\big)T,\; \sigma^2 T\Big).$$
 
-The **log return** over any horizon is normally distributed. A variable whose log is normal is called **log-normal**, so under GBM the stock price $S_T$ is log-normally distributed. Its histogram is skewed: bounded below by 0, with a long right tail (a stock can triple, but can't fall more than 100%).
+The **log return** over any horizon is normally distributed. A variable whose log is normal is called **log-normal**, so under GBM the stock price $S_T$ is log-normally distributed.
+
+![The log-normal probability density of a GBM terminal price: bounded at zero on the left, a long right tail, with the median (106) to the left of the mean (108) that the tail drags upward](/diagrams/stage-3/stochastic-processes/04-gbm-terminal-distribution.svg)
+
+Unlike a normal distribution, it's skewed: bounded below by 0, with a long right tail (a stock can triple, but can't fall more than 100%) — and that tail is exactly what pulls the mean above the median, the fact Step 5 quantifies next.
 
 ### Step 5: Mean vs median — the two numbers people confuse
 
@@ -65,7 +69,11 @@ $$\text{median}(S_T) = S_0\, e^{(\mu - \frac12\sigma^2)T} = 100\, e^{0.06} \appr
 
 $$E[S_T] = S_0\, e^{\mu T} = 100\, e^{0.08} \approx 108.33.$$
 
-That's the whole point of the $-\tfrac12\sigma^2$: it's exactly what's needed so that $\mu$ really is the expected rate of return. The mean (108.33) sits above the median (106.18) because the long right tail drags the average up. **Half of all paths end below 106.18, even though the average is 108.33.** The gap grows with volatility — this is Jensen's inequality from Stage 1 in action, since $e^x$ is convex.
+That's the whole point of the $-\tfrac12\sigma^2$: it's exactly what's needed so that $\mu$ really is the expected rate of return. **Half of all paths end below 106.18, even though the average is 108.33.** The gap grows with volatility — this is Jensen's inequality from Stage 1 in action, since $e^x$ is convex.
+
+![20 GBM sample paths over one year, with the mean path S₀e^(μt) pulling visibly above the dashed median path as volatility drag compounds](/diagrams/stage-3/stochastic-processes/04-gbm-paths-mean-vs-median.svg)
+
+Watch the two dashed reference curves against the paths: most individual paths hug the lower median curve, while the mean curve is dragged up by the rare big winners.
 
 For completeness, the variance of the price is $\text{Var}(S_T) = S_0^2 e^{2\mu T}\big(e^{\sigma^2 T} - 1\big)$, which gives a standard deviation of about 21.88 here.
 

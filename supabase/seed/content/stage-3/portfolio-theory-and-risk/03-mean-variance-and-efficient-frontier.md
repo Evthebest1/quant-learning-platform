@@ -43,6 +43,8 @@ Plug in the numbers: $w^* = (0.09 - 0.018)/(0.04 + 0.09 - 0.036) = 0.072/0.094 \
 
 A portfolio is **dominated** if some other achievable portfolio has at least as high an expected return with lower volatility (or higher return with the same volatility). No sensible mean-variance investor holds a dominated portfolio. The set of portfolios that are *not* dominated is the **efficient frontier**: it is the upper half of the curve, starting at the MVP and going up and to the right. The lower half (below the MVP) is dominated — for every point there, the point directly above it on the curve has the same risk and more return.
 
+![The A-B mean-variance curve, with the upper branch from the MVP to B drawn solid as the efficient frontier and the lower branch through A drawn dashed as dominated](/diagrams/stage-3/portfolio-theory-and-risk/03-efficient-frontier.svg)
+
 The efficient frontier doesn't tell you which single portfolio to hold; that depends on how much risk you're willing to take. It tells you that whatever risk level you pick, you should be *on* the frontier.
 
 ### Step 5: The same problem with many assets
@@ -72,6 +74,8 @@ the **Sharpe ratio**: excess return per unit of volatility (Lesson 6 covers it i
 $$w_{\text{tan}} \propto \Sigma^{-1}(\mu - r_f\mathbf{1})$$
 
 (compute the vector, then rescale to sum to one). With $r_f = 0.03$ and our A and B, this gives weights $16/31 \approx 0.516$ in A and $15/31 \approx 0.484$ in B, expected return about 0.0994, volatility about 0.2018, and Sharpe ratio about 0.344 — better than A alone (0.25) or B alone (0.30).
+
+![The efficient frontier with a straight capital allocation line rising from cash at the risk-free rate, touching the frontier exactly once at the tangency portfolio and continuing beyond it](/diagrams/stage-3/portfolio-theory-and-risk/03-capital-allocation-line.svg)
 
 The big conclusion, called **two-fund separation**: every mean-variance investor should hold the *same* risky portfolio (the tangency portfolio) and simply choose how much of it to hold. A cautious investor puts 50% in it and 50% in cash; an aggressive one borrows and puts 150% in it. Risk appetite changes the *amount*, not the *mix*.
 

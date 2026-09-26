@@ -42,7 +42,11 @@ For least squares on $n$ data points, the gradient is a sum over all $n$ points.
 
 Each estimate is noisy, but on average it points in the right direction (it is an unbiased estimate of the full gradient), and it is hundreds of thousands of times cheaper. You take many cheap, slightly wrong steps instead of a few expensive, exact ones. One pass through the whole dataset is called an **epoch**.
 
-The noise has a consequence: with a fixed step size, SGD does not settle exactly at the minimum. It keeps jittering in a small region around it, whose size depends on the step size. Practical fixes are to shrink the step size over time (a **learning-rate schedule**) or to average the recent iterates. SGD and its variants (momentum, Adam) are how all modern neural networks are trained, including the return-prediction models used at quant funds.
+The noise has a consequence: with a fixed step size, SGD does not settle exactly at the minimum. It keeps jittering in a small region around it, whose size depends on the step size.
+
+![A jagged line tracking an estimated coefficient across nearly a thousand mini-batch steps: it drops quickly from zero toward the true value in the first few dozen steps, then jitters in a narrow band around a dashed line marking the true value for the rest of the run](/diagrams/stage-3/optimization-methods/09-sgd-noise-ball.svg)
+
+Practical fixes are to shrink the step size over time (a **learning-rate schedule**) or to average the recent iterates. SGD and its variants (momentum, Adam) are how all modern neural networks are trained, including the return-prediction models used at quant funds.
 
 ### Step 5: Overfitting the optimizer
 

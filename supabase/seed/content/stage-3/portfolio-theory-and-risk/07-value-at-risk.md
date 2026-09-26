@@ -43,6 +43,8 @@ Worked number: a \$10,000,000 portfolio with daily volatility 1.2%.
 - 95% 1-day VaR: $1.645 \times 0.012 \times 10{,}000{,}000 = 197{,}400$, i.e. \$197,400.
 - 99% 1-day VaR: $2.326 \times 0.012 \times 10{,}000{,}000 = 279{,}120$, i.e. \$279,120.
 
+![A bell-shaped loss distribution with its right tail shaded beyond the 99% VaR cutoff of about \$279k, marked as the boundary exceeded on only 1% of days](/diagrams/stage-3/portfolio-theory-and-risk/07-var-tail-cutoff.svg)
+
 And where does $\sigma$ come from for a multi-asset portfolio? From Lesson 1: $\sigma = \sqrt{w^T\Sigma w}$. So parametric VaR is really just portfolio volatility, rescaled by a normal quantile — which means everything about diversification carries over. This approach is also called **variance-covariance VaR**.
 
 ### Step 4: Historical simulation VaR

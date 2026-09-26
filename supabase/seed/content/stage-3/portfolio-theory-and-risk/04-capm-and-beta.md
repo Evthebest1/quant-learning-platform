@@ -53,6 +53,8 @@ The bracket is the **market risk premium** — the extra return the market pays 
 
 Plotting $E[r_i]$ against $\beta_i$ gives a straight line through $(0, r_f)$ and $(1, E[r_m])$, called the **security market line (SML)**. In CAPM's world, every asset sits exactly on it.
 
+![The security market line rising from cash at β=0 through the market at β=1, with a fund plotted above the line at β=1.5 and a dotted vertical segment down to the line marking its alpha](/diagrams/stage-3/portfolio-theory-and-risk/04-security-market-line.svg)
+
 ### Step 6: Alpha — the part CAPM can't explain
 
 Real assets don't sit exactly on the SML. The gap between an asset's actual (or forecast) return and its CAPM return is **alpha**:

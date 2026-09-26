@@ -53,6 +53,8 @@ $$P_t = (1 - K_t)\,P_t^{-}$$
 
 The term $y_t - \hat{x}_t^{-}$ is the **innovation** — the surprise, how far the observation landed from what you expected. The gain $K_t$ (between 0 and 1) says what fraction of the surprise to believe.
 
+![A scatter of noisy observations around a dashed true hidden random walk, with a smooth Kalman filter estimate line tracking the truth much more closely than any individual observation](/diagrams/stage-3/time-series-analysis/08-kalman-filter-tracking.svg)
+
 ### Step 4: Two steps by hand
 
 Take $Q = 1$, $R = 4$, and suppose after the previous step $\hat{x} = 10$ with $P = 5$.
@@ -62,6 +64,8 @@ Take $Q = 1$, $R = 4$, and suppose after the previous step $\hat{x} = 10$ with $
 **Period 2**, observation $y = 11$. Predict: $P^{-} = 2.4 + 1 = 3.4$. Gain: $K = 3.4/7.4 = 0.4595$. Update: $\hat{x} = 11.8 + 0.4595 \times (11 - 11.8) = 11.432$, and $P = (1 - 0.4595) \times 3.4 = 1.838$.
 
 Notice the gain fell from 0.6 to 0.46: as you accumulate information, you become more confident in your estimate and react less to each new observation.
+
+![A line chart of the Kalman gain over 500 days: it starts near 0.8, falls sharply over the first handful of days, then flattens out at a dashed steady-state level around 0.18](/diagrams/stage-3/time-series-analysis/08-kalman-gain-settling.svg)
 
 ### Step 5: The steady state — and a familiar friend
 

@@ -65,6 +65,8 @@ $$\text{DD}_t = \frac{V_t}{\max_{s \le t} V_s} - 1$$
 
 **Maximum drawdown (MDD)** is the worst (most negative) drawdown over the whole history, usually quoted as a positive percentage. If a fund goes 100 → 120 → 90 → 125, its peak before the fall was 120 and its trough 90, so MDD is $90/120 - 1 = -25\%$, reported as 25%.
 
+![A NAV line zigzagging up and down against a dashed running-peak line, with the gap between them shaded — widest at the deepest drawdown, where the NAV falls furthest below its prior peak](/diagrams/stage-3/portfolio-theory-and-risk/06-nav-and-drawdown.svg)
+
 Drawdowns matter because losses compound asymmetrically: after a 25% loss you need a $1/0.75 - 1 \approx 33\%$ gain to get back; after a 50% loss, 100%. They also matter practically: many funds have drawdown limits (lose 10% from peak and capital gets cut), and investors redeem after deep drawdowns regardless of Sharpe. The **Calmar ratio** (annual return divided by MDD) combines return with this path-based risk.
 
 ### Step 7: Traps that make metrics lie

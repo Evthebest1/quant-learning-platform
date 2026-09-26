@@ -46,6 +46,8 @@ A concrete number: stocks with $\sigma = 0.30$ and average correlation $\rho = 0
 
 The floor is $\sqrt{0.2} \times 0.30 \approx 0.1342$. Most of the benefit arrives with the first 10–30 names; after that, adding stocks barely helps. This is why a portfolio of 1,000 stocks is still about as volatile as the stock market itself.
 
+![Two curves of portfolio volatility against number of stocks: an uncorrelated case falling all the way toward zero, and a realistic ρ=0.2 case dropping sharply at first then flattening onto a dotted systematic floor well above zero](/diagrams/stage-3/portfolio-theory-and-risk/02-diversification-curve.svg)
+
 ### Step 4: Name the two kinds of risk
 
 Step 3 splits every asset's risk into two parts, and these names are used everywhere in the industry:

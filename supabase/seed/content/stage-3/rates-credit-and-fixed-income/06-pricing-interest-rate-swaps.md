@@ -72,7 +72,11 @@ $$
 S_n = \frac{\sum_t f_{t-1,t}\,DF_t}{\sum_t DF_t}
 $$
 
-The swap rate is a **discount-factor-weighted average of the forward rates** over its life. Our one-year forwards are 3.00%, 4.00%, 5.01%, 5.00% and 5.51%, and their weighted average is exactly the 4.4468% swap rate. This gives the intuition for what a swap does: paying fixed swaps an uncertain path of future floating rates for their average as priced today.
+The swap rate is a **discount-factor-weighted average of the forward rates** over its life. Our one-year forwards are 3.00%, 4.00%, 5.01%, 5.00% and 5.51%, and their weighted average is exactly the 4.4468% swap rate.
+
+![A bar chart of the five one-year forward rates spanning the swap's life, with a dashed horizontal line at the 4.4468% par swap rate sitting roughly through their middle](/diagrams/stage-3/rates-credit-and-fixed-income/06-swap-rate-as-forward-average.svg)
+
+This gives the intuition for what a swap does: paying fixed swaps an uncertain path of future floating rates for their average as priced today.
 
 ### Step 6: Valuing a swap after rates move
 

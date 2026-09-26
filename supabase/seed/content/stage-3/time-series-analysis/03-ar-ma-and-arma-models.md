@@ -86,7 +86,11 @@ $$x_t = c + \phi\, x_{t-1} + \varepsilon_t + \theta\, \varepsilon_{t-1}$$
 
 This is **ARMA(1,1)**. More generally, **AR($p$)** uses $p$ past values, **MA($q$)** uses $q$ past shocks, and **ARMA($p$,$q$)** uses both. ARMA models can capture a lot of structure with very few parameters, which matters because every extra parameter is another chance to overfit noise.
 
-How do you tell from data which kind to try? Besides the ACF you use the **partial autocorrelation function (PACF)**: the correlation between $x_t$ and $x_{t-k}$ *after removing* the influence of the lags in between. The rules of thumb:
+How do you tell from data which kind to try? Besides the ACF you use the **partial autocorrelation function (PACF)**: the correlation between $x_t$ and $x_{t-k}$ *after removing* the influence of the lags in between.
+
+![Six small bar charts: ACF on top, PACF below, for an AR(1), an MA(1) and an AR(2). The AR(1) ACF decays gradually with a single PACF spike; the MA(1) ACF cuts off after lag 1 while its PACF decays; the AR(2) ACF decays gradually with two PACF spikes](/diagrams/stage-3/time-series-analysis/03-acf-pacf-signatures.svg)
+
+The rules of thumb, visible directly in the two rows above:
 
 - **AR($p$):** ACF decays gradually; PACF cuts off after lag $p$.
 - **MA($q$):** ACF cuts off after lag $q$; PACF decays gradually.

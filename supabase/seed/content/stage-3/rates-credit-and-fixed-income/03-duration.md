@@ -52,6 +52,10 @@ $$
 
 In words: *a bond with modified duration 2.70 loses about 2.70% of its value for every 1 percentage-point (100 bp) rise in yields.* Check it on our 10 bp move: $-2.6956 \times 97.3270 \times 0.001 = -0.2624$, against the true change of $-0.2619$. It's very close, and the small gap is curvature, which is the next lesson.
 
+![The true price-vs-yield curve for the 3-year 5% bond next to duration's straight-line guess, touching at 6% and hugging the curve closely nearby but drifting away toward the edges of the chart](/diagrams/stage-3/rates-credit-and-fixed-income/03-duration-tangent-line.svg)
+
+That drift at the edges is exactly the gap Lesson 4 puts a number on.
+
 Watch the compounding: with semi-annual yields you divide by $1 + y/2$, not $1+y$. Using the wrong $k$ gives a subtly wrong hedge.
 
 ### Step 5: DV01 is duration in money

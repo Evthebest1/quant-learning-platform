@@ -12,6 +12,8 @@ So far this module has modelled the *level* of a series — today's return given
 
 Look at a daily return chart for any stock index across a crisis. In calm years, daily moves are mostly within ±1%. Then a shock hits, and for weeks, moves of ±3% or ±4% are routine. Eventually things calm down again. Big moves follow big moves (of either sign); small moves follow small moves. This is **volatility clustering**.
 
+![Two stacked panels from a simulated GARCH(1,1) series: daily returns with visible clusters of larger and smaller swings on top, and the conditional volatility below tracking those clusters, rising during turbulent stretches and decaying back toward a dashed long-run level in calm ones](/diagrams/stage-3/time-series-analysis/05-garch-returns-and-volatility.svg)
+
 In ACF terms (Lesson 2): returns $r_t$ show almost no autocorrelation, but squared returns $r_t^2$ — a rough measure of each day's "size" — show clearly positive autocorrelation that decays slowly. Direction is unpredictable; magnitude is not.
 
 ### Step 2: Separating direction from size
@@ -74,7 +76,11 @@ This is exactly the AR(1) forecast from Lesson 3, applied to variance, with $\al
 
 $$h = \frac{\ln 0.5}{\ln(\alpha + \beta)}$$
 
-With persistence 0.98, $h = 34.3$ days. After the 3% drop above, variance was $0.000164$, which is $0.000064$ above $V_L$. Ten days later, the expected excess is $0.98^9 \times 0.000064$, giving a forecast variance of $0.000153$ — volatility of about 1.24%, still elevated. That's why post-crash volatility lingers for weeks.
+With persistence 0.98, $h = 34.3$ days. After the 3% drop above, variance was $0.000164$, which is $0.000064$ above $V_L$. Ten days later, the expected excess is $0.98^9 \times 0.000064$, giving a forecast variance of $0.000153$ — volatility of about 1.24%, still elevated.
+
+![A line chart of the forecast daily volatility after the 3% shock, starting near 1.28% and decaying smoothly toward a dashed 1.0% long-run level, crossing the half-life mark at about 34 days](/diagrams/stage-3/time-series-analysis/05-garch-volatility-forecast-decay.svg)
+
+That's why post-crash volatility lingers for weeks — the curve above is still well above its long-run level a full month out.
 
 ### Step 7: Why clustering creates fat tails
 

@@ -57,6 +57,8 @@ Compare: bisection after four steps knew the answer was between $1.375$ and $1.4
 
 Near the root, Newton's method has **quadratic convergence**: the error at the next step is roughly proportional to the *square* of the current error. If you are off by $0.01$, next you are off by about $0.0001$, then $0.00000001$. The number of correct digits roughly doubles each step. You can see it above: the errors are about $0.086$, $0.0025$, $0.000002$, then about $10^{-12}$.
 
+![A log-scale error plot for finding √2: bisection's error falls in a straight line (halving each step), while Newton's error falls off a cliff, reaching machine precision in about five steps](/diagrams/stage-3/optimization-methods/03-bisection-vs-newton-convergence.svg)
+
 The price for that speed is fragility:
 
 - **Flat derivative.** The step is $g(x_k)/g'(x_k)$. If $g'(x_k)$ is close to zero, you divide by a tiny number and get thrown far away.

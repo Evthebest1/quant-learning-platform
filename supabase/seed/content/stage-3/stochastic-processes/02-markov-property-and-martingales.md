@@ -33,6 +33,8 @@ When the process can only be in a few states, a Markov process is called a **Mar
 - From Calm: stay Calm with probability 0.9, switch to Volatile with probability 0.1.
 - From Volatile: stay Volatile with probability 0.7, switch to Calm with probability 0.3.
 
+![A Markov chain diagram: Calm and Volatile boxes with self-loop arrows labelled 0.9 and 0.7, and cross arrows labelled 0.1 and 0.3](/diagrams/stage-3/stochastic-processes/02-regime-transition-diagram.svg)
+
 If today is Calm, what's the chance that two days from now is Volatile? Add up the two routes: C→C→V has probability $0.9 \times 0.1 = 0.09$, and C→V→V has probability $0.1 \times 0.7 = 0.07$. Total: $0.16$. That calculation is exactly one entry of the matrix product $P^2$.
 
 Over the long run the chain settles into a **stationary distribution** where the flows balance: the probability mass moving C→V each day equals the mass moving V→C. With $\pi_C$ and $\pi_V$ the long-run fractions, $0.1\,\pi_C = 0.3\,\pi_V$ and $\pi_C + \pi_V = 1$, giving $\pi_V = 0.25$. So this market spends a quarter of its days in the volatile regime.

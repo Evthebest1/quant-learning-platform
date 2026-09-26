@@ -89,7 +89,11 @@ With continuous spots of 3%, 3.5% and 4%, the forwards are exactly 4% and 5%.
 
 ### Step 6: Why forwards run ahead of spots on an upward curve
 
-Look at the numbers: spots 3%, 3.5%, 4%, and forwards 3% (the first year), 4.0%, 5.0%. The 2-year spot is roughly the *average* of the first two one-year rates, and the 3-year spot is roughly the average of all three. If an average is rising, the newest number being added must be above the average. So on an upward-sloping spot curve, forwards sit above spots. On a downward-sloping curve they sit below. The spot curve is roughly the running average of the forward curve.
+Look at the numbers: spots 3%, 3.5%, 4%, and forwards 3% (the first year), 4.0%, 5.0%.
+
+![A line for the spot curve rising from 3% to 4% across three years, with a step-shaped forward-rate curve that starts level with the spot curve, then jumps above it at each successive year](/diagrams/stage-3/rates-credit-and-fixed-income/02-spot-vs-forward-curve.svg)
+
+The 2-year spot is roughly the *average* of the first two one-year rates, and the 3-year spot is roughly the average of all three. If an average is rising, the newest number being added must be above the average — exactly the step pulling away from the line above. So on an upward-sloping spot curve, forwards sit above spots. On a downward-sloping curve they sit below. The spot curve is roughly the running average of the forward curve.
 
 ### Step 7: The shape of the yield curve
 

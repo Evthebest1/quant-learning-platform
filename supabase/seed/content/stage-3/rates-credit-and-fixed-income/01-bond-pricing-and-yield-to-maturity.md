@@ -89,6 +89,8 @@ Try the 3-year 5% annual bond from Step 2 at different yields. It prices at 102.
 - **Coupon > yield** → price above 100 (a **premium bond**).
 - **Coupon < yield** → price below 100 (a **discount bond**).
 
+![A downward-sloping, gently curved price-vs-yield line for the 3-year 5% bond, with three marked points: 102.78 at 4% yield (premium), 100 at 5% (par), and 97.33 at 6% (discount), shaded above and below the par line](/diagrams/stage-3/rates-credit-and-fixed-income/01-price-vs-yield-curve.svg)
+
 Also notice that the price is curved in the yield, not linear. The drop from 4% to 5% (2.78 points) is bigger than the drop from 5% to 6% (2.67 points). That curvature is called *convexity*, and it gets its own lesson.
 
 ### Step 7: Clean price, dirty price, and accrued interest

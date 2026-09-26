@@ -44,7 +44,11 @@ This matters practically: `scipy.optimize` only minimizes, so every time you wan
 
 A choice $x$ that satisfies every constraint is called **feasible**. The collection of all feasible choices is the **feasible set** (or feasible region). Optimization means: search only inside the feasible set, and within it find the point with the best objective value. That point is the **optimal solution** $x^*$, and $f(x^*)$ is the **optimal value**.
 
-Picture the two-strategy example. The constraints $x \ge 0$, $y \ge 0$, $x + y \le 100$ carve out a triangle in the plane with corners $(0,0)$, $(100,0)$, $(0,100)$. Every point inside or on the edge of that triangle is a legitimate allocation. The point $(60, 30)$ is feasible (uses 90 dollars). The point $(70, 40)$ is not (uses 110). The point $(-20, 120)$ is not (short 20 of strategy A).
+Picture the two-strategy example. The constraints $x \ge 0$, $y \ge 0$, $x + y \le 100$ carve out a triangle in the plane with corners $(0,0)$, $(100,0)$, $(0,100)$. Every point inside or on the edge of that triangle is a legitimate allocation.
+
+![A shaded triangle bounded by the axes and the budget line, with a feasible point at (60, 30) marked inside and an infeasible point at (70, 40) marked outside it](/diagrams/stage-3/optimization-methods/01-feasible-set-triangle.svg)
+
+The point $(60, 30)$ is feasible (uses 90 dollars). The point $(70, 40)$ is not (uses 110). The point $(-20, 120)$ is not (short 20 of strategy A).
 
 A constraint is called **binding** (or active) at a point if it holds with equality there. At $(60, 40)$ the budget constraint $x + y \le 100$ is binding: you are using all your capital. At $(60, 30)$ it is not binding: there is slack. This distinction becomes central later in the module, because binding constraints are exactly the ones that shape the answer.
 

@@ -43,11 +43,19 @@ The Monte Carlo estimate is itself random — rerun with a different seed and yo
 
 $$\text{SE} = \frac{s}{\sqrt{N}}, \qquad \text{95\% confidence interval} \approx \hat{\mu}_N \pm 1.96\,\text{SE}.$$
 
-The crucial feature is the $\sqrt{N}$. To halve the error you need **four times** as many paths; to gain one more decimal place, a hundred times as many. Monte Carlo is robust and general, but it converges slowly. Always report the standard error alongside the price — a Monte Carlo number without one is not a result.
+The crucial feature is the $\sqrt{N}$. To halve the error you need **four times** as many paths; to gain one more decimal place, a hundred times as many.
+
+![The running Monte Carlo price estimate for a European call, with a shaded 95% confidence band that starts wide and narrows sharply as the number of paths grows on a log scale, converging on the flat Black-Scholes reference line](/diagrams/stage-3/stochastic-processes/09-monte-carlo-convergence.svg)
+
+Notice how much of the narrowing happens in the first couple of decades on the log axis — Monte Carlo is robust and general, but it converges slowly. Always report the standard error alongside the price — a Monte Carlo number without one is not a result.
 
 ### Step 5: Simulating full paths
 
 Many payoffs depend on the whole path, not just $S_T$: an **Asian option** pays based on the average price, a **barrier option** switches on or off if a level is touched, a **lookback** depends on the maximum. For those, you simulate the price at every monitoring date.
+
+![One highlighted simulated price path alongside several faint alternative paths, with its running average traced as a second line that ends well above its own dropping terminal price](/diagrams/stage-3/stochastic-processes/09-path-simulation-averaging.svg)
+
+The highlighted path ends low, but its running average sits well above the terminal price — an Asian payoff on this path would look nothing like a European one, which is why the simulation needs every point along the way, not just the endpoint.
 
 For GBM on a grid with step $\Delta t$, each step's log-return is exactly
 

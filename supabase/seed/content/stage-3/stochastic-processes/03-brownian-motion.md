@@ -30,6 +30,10 @@ $$W_t - W_s \sim \mathcal{N}(0,\; t-s).$$
 
 Every property is inherited from the random walk: independent coin flips give independent increments, the CLT gives normality, the square-root scaling gives variance $t - s$, and tiny steps give continuity.
 
+![25 Brownian motion sample paths from t=0 to t=4 fanning out from zero, bounded by a ±√t envelope that curves the same way as the random-walk fan in Lesson 1](/diagrams/stage-3/stochastic-processes/03-brownian-motion-paths.svg)
+
+Same fan shape as Lesson 1's random walk, just with the steps shrunk to zero — that continuity is the only thing that changed.
+
 ### Step 3: Reading off numbers
 
 Property 3 with $s = 0$ says $W_t \sim \mathcal{N}(0, t)$. So:

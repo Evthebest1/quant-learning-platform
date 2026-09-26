@@ -40,7 +40,9 @@ $$\text{Var}(S_n) = n, \qquad \text{SD}(S_n) = \sqrt{n}.$$
 
 This is the single most important fact in this lesson. After 100 steps, the typical distance from the start is not 100 — it is $\sqrt{100} = 10$. After 10,000 steps, it's 100. Uncertainty grows with the **square root of time**, not with time itself, because up-steps and down-steps partially cancel.
 
-You have already been using this rule without its name. Converting a daily volatility to an annual one by multiplying by $\sqrt{252}$ (Stage 2) *is* the square-root law: it assumes daily returns behave like independent random-walk steps. A stock with 1% daily volatility has about $1 \times \sqrt{252} \approx 15.9$ percent annual volatility.
+![40 symmetric random-walk paths fanning out from zero, bounded by ±√n and ±1.96√n envelope curves that widen with the square root of the step count](/diagrams/stage-3/stochastic-processes/01-random-walk-fan.svg)
+
+The picture shows why: individual paths wander, but almost all of them stay inside the curved ±√n envelope, not a straight-line one. You have already been using this rule without its name. Converting a daily volatility to an annual one by multiplying by $\sqrt{252}$ (Stage 2) *is* the square-root law: it assumes daily returns behave like independent random-walk steps. A stock with 1% daily volatility has about $1 \times \sqrt{252} \approx 15.9$ percent annual volatility.
 
 ### Step 5: The shape of the spread — the walk becomes normal
 

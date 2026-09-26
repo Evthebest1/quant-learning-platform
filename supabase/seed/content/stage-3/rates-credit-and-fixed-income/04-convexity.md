@@ -88,7 +88,11 @@ dy=+0.02  exact=-14.0472  duration=-15.4434  dur+cvx=-13.9434
 dy=-0.02  exact=+17.0604  duration=+15.4434  dur+cvx=+16.9434
 ```
 
-For a 100 bp move, duration alone misses by about 0.36 to 0.39 points, and adding convexity cuts the error to about 0.01. For 200 bp, duration misses by 1.4 to 1.6 points, and convexity still gets within about 0.10 to 0.12. For a 1 bp move the correction is negligible. That's why DV01 works fine for everyday hedging, and convexity starts to matter on big days and for long bonds.
+For a 100 bp move, duration alone misses by about 0.36 to 0.39 points, and adding convexity cuts the error to about 0.01. For 200 bp, duration misses by 1.4 to 1.6 points, and convexity still gets within about 0.10 to 0.12. For a 1 bp move the correction is negligible.
+
+![The 10-year par bond's exact price-vs-yield curve alongside two approximations: a duration-only straight line that visibly separates from the curve away from 5%, and a duration-plus-convexity curve that hugs the exact curve almost everywhere](/diagrams/stage-3/rates-credit-and-fixed-income/04-duration-vs-convexity-approximation.svg)
+
+That's why DV01 works fine for everyday hedging, and convexity starts to matter on big days and for long bonds.
 
 ### Step 6: What drives convexity
 
@@ -98,6 +102,8 @@ The other lever is *how spread out* the cash flows are. Compare two portfolios w
 
 - **Bullet:** all money in a 10-year zero. $C = 101.70$.
 - **Barbell:** 55.6% (by value) in a 2-year zero and 44.4% in a 20-year zero. $C = 175.67$.
+
+![A bar chart comparing convexity for two portfolios with the same modified duration: a bullet (10-year zero) at 101.7, and a barbell (2-year plus 20-year zeros) at 175.7 — noticeably taller](/diagrams/stage-3/rates-credit-and-fixed-income/04-bullet-vs-barbell-convexity.svg)
 
 Same first-order risk, but the barbell has far more convexity, because squaring puts extra weight on the far-out 20-year cash flow. Portfolio convexity is the value-weighted average of the components' convexities, just like duration.
 

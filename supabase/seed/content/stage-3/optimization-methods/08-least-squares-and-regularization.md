@@ -90,6 +90,8 @@ $$
 
 Instead of shrinking proportionally, the lasso subtracts a fixed amount and stops at exactly zero. Why? Move $\beta$ a tiny step away from zero. The squared-error term falls at a rate of at most $2|S_{xy}|$ (its slope at zero), while the penalty rises at rate $\lambda$ however small the step. If $2|S_{xy}| < \lambda$, every move away from zero makes the objective worse, so zero wins outright. Ridge's penalty $\lambda\beta^2$ has zero slope at zero, so it never quite gets there.
 
+![Fitted slope against penalty strength λ for the same data: the ridge curve decays smoothly and flattens just above zero, while the lasso line decays linearly and locks onto exactly zero once λ passes 14](/diagrams/stage-3/optimization-methods/08-ridge-vs-lasso-shrinkage.svg)
+
 Exact zeros mean the lasso performs **feature selection**: out of 200 candidate signals, it keeps the handful that earn their place. That is why it is popular for sparse factor models and for building portfolios with few names (a convex stand-in for the non-convex "at most 30 names" rule of Lesson 7).
 
 ### Step 7: Choosing $\lambda$

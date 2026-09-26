@@ -19,6 +19,8 @@ Two parties agree on a **reference entity** (say, a company called Northwind Cor
 
 If no default happens, the buyer paid premiums and got nothing back, just like home insurance in a year your house didn't burn down. If default happens, premiums stop and the seller pays up.
 
+![A concept diagram of a CDS: the protection buyer sends small quarterly premium arrows to the protection seller, until a default event marked on the timeline triggers one large protection payment arrow flowing back from seller to buyer](/diagrams/stage-3/rates-credit-and-fixed-income/09-cds-structure.svg)
+
 One important difference from home insurance: you **don't need to own the bonds** to buy protection. So a CDS can be used for hedging *or* as a pure bet that a company's credit will get worse.
 
 ### Step 2: Two legs, like a swap

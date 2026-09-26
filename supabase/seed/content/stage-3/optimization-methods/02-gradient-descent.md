@@ -46,7 +46,11 @@ $$
 x_{k+1} - 3 = (1 - 2\eta)(x_k - 3)
 $$
 
-So the distance to the answer gets multiplied by $(1 - 2\eta)$ every step. With $\eta = 0.1$ the factor is $0.8$: the error shrinks by 20% per step. With $\eta = 1.1$ the factor is $-1.2$: the error grows by 20% and flips sign each step. The method converges exactly when $|1 - 2\eta| < 1$, i.e. $0 < \eta < 1$.
+So the distance to the answer gets multiplied by $(1 - 2\eta)$ every step. With $\eta = 0.1$ the factor is $0.8$: the error shrinks by 20% per step. With $\eta = 1.1$ the factor is $-1.2$: the error grows by 20% and flips sign each step.
+
+![Two lines on a log-scale y-axis: the distance from the minimum for η=0.1 falling steadily, and for η=1.1 growing steadily, starting from the same point](/diagrams/stage-3/optimization-methods/02-step-size-convergence.svg)
+
+The method converges exactly when $|1 - 2\eta| < 1$, i.e. $0 < \eta < 1$.
 
 The number 2 here is the second derivative $f''(x) = 2$, the **curvature**. For any quadratic whose curvature (in the steepest direction) is $L$, the same argument gives the rule
 
@@ -60,7 +64,11 @@ Sharper curvature means a narrower valley, so you must take smaller steps to avo
 
 Now take $f(x, y) = x^2 + 5y^2$, an elongated bowl: shallow in the $x$ direction (curvature 2), steep in the $y$ direction (curvature 10). The gradient is $(2x, 10y)$. The step-size rule must respect the *steepest* direction: $\eta < 2/10 = 0.2$.
 
-Here is the catch. With $\eta = 0.15$, the $y$ coordinate is multiplied by $1 - 0.15 \times 10 = -0.5$ each step (it flips sign, bouncing across the narrow valley, but shrinks), while $x$ is multiplied by $1 - 0.15 \times 2 = 0.7$ (it shrinks slowly). A step size small enough to be safe in the steep direction is timid in the shallow direction. The path zigzags down a long narrow valley. The ratio of largest to smallest curvature, here $10/2 = 5$, is called the **condition number**; the larger it is, the slower gradient descent becomes. Lesson 9 shows how rescaling variables fixes this, and it matters constantly in practice: a model with one parameter measured in basis points and another in dollars is badly conditioned by construction.
+Here is the catch. With $\eta = 0.15$, the $y$ coordinate is multiplied by $1 - 0.15 \times 10 = -0.5$ each step (it flips sign, bouncing across the narrow valley, but shrinks), while $x$ is multiplied by $1 - 0.15 \times 2 = 0.7$ (it shrinks slowly). A step size small enough to be safe in the steep direction is timid in the shallow direction.
+
+![Contour lines of an elongated bowl, with a zigzag path bouncing back and forth across the narrow direction while slowly sliding down the shallow direction toward the center](/diagrams/stage-3/optimization-methods/02-gradient-descent-zigzag.svg)
+
+The path zigzags down a long narrow valley. The ratio of largest to smallest curvature, here $10/2 = 5$, is called the **condition number**; the larger it is, the slower gradient descent becomes. Lesson 9 shows how rescaling variables fixes this, and it matters constantly in practice: a model with one parameter measured in basis points and another in dollars is badly conditioned by construction.
 
 ### Step 6: When to stop
 

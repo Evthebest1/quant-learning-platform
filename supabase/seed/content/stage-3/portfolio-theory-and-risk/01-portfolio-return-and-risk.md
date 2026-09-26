@@ -60,7 +60,11 @@ Plug in the 60/40 portfolio with $\rho = 0.3$:
 
 $$\sigma_p^2 = 0.36(0.04) + 0.16(0.09) + 2(0.6)(0.4)(0.3)(0.20)(0.30) = 0.0144 + 0.0144 + 0.00864 = 0.03744$$
 
-so $\sigma_p = \sqrt{0.03744} \approx 0.1935$, about 19.35% — noticeably below the naive 24%. The only case where the naive weighted average is right is $\rho = 1$: then the formula becomes $(w_A\sigma_A + w_B\sigma_B)^2$, a perfect square. For any $\rho < 1$ (with positive weights), portfolio volatility is strictly less than the weighted average of the volatilities. That gap is **diversification**, the subject of the next lesson.
+so $\sigma_p = \sqrt{0.03744} \approx 0.1935$, about 19.35% — noticeably below the naive 24%.
+
+![Portfolio volatility plotted against the correlation between A and B, curving up from 0 at ρ=−1 to 0.24 at ρ=1, where it exactly touches the flat dashed naive-average line](/diagrams/stage-3/portfolio-theory-and-risk/01-volatility-vs-correlation.svg)
+
+The only case where the naive weighted average is right is $\rho = 1$: then the formula becomes $(w_A\sigma_A + w_B\sigma_B)^2$, a perfect square. For any $\rho < 1$ (with positive weights), portfolio volatility is strictly less than the weighted average of the volatilities. That gap is **diversification**, the subject of the next lesson.
 
 ### Step 6: The general case is the quadratic form you already know
 

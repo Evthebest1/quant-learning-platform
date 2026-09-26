@@ -54,6 +54,8 @@ $$\pm \frac{1.96}{\sqrt{T}}$$
 
 With one year of daily data ($T = 250$) the band is $\pm 0.124$. With four years ($T = 1000$) it's $\pm 0.062$. Any $\hat{\rho}_k$ inside the band is consistent with "no real autocorrelation." These are the dashed lines you see on every correlogram.
 
+![Two correlograms side by side: white-noise autocorrelation bars mostly inside a dashed significance band, next to a series-with-memory whose bars start high and decay geometrically, well outside the band at short lags](/diagrams/stage-3/time-series-analysis/02-correlogram-white-noise-vs-memory.svg)
+
 A crucial caveat: at the 5% level, one bar in twenty will poke outside the band *even for pure noise*. Look at 20 lags and you should expect about one "significant" spike by luck. Lesson 4 introduces the Ljung–Box test, which checks many lags jointly to avoid exactly this trap.
 
 ### Step 5: What autocorrelation means for forecasting
@@ -72,6 +74,8 @@ The ACF of real financial series has a few famous signatures:
 - **Daily returns of liquid stocks and indices:** almost all bars inside the band. Markets are roughly efficient at this horizon.
 - **Small or illiquid stocks, or very short intraday horizons:** sometimes noticeable negative $\rho_1$ — from **bid–ask bounce** (trades alternately printing at the bid and ask make measured returns flip sign) or from temporary price pressure reversing.
 - **Squared or absolute returns:** clearly positive autocorrelation that decays slowly over many lags. Big moves follow big moves, even though the *direction* is unpredictable. This is **volatility clustering**, and it's the subject of Lesson 5.
+
+![Two correlograms: daily returns with every bar inside the significance band, next to squared daily returns whose bars sit persistently well above the band for ten lags](/diagrams/stage-3/time-series-analysis/02-returns-vs-squared-returns-acf.svg)
 
 That last point teaches something important: zero autocorrelation in returns does *not* mean returns are independent. Uncorrelated means no *linear* relationship in the level; there can still be strong dependence in the size of moves.
 

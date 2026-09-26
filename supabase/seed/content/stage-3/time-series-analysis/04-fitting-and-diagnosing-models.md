@@ -39,7 +39,11 @@ A worked comparison with $n = 500$ observations. Model A has $\ln L = -700$ with
 - AIC: A scores $1400 + 6 = 1406$; B scores $1394 + 10 = 1404$. AIC prefers B.
 - BIC: $\ln 500 = 6.215$, so A scores $1400 + 18.64 = 1418.64$; B scores $1394 + 31.07 = 1425.07$. BIC prefers A.
 
-They disagree because BIC's penalty per parameter ($\ln n = 6.2$) is bigger than AIC's ($2$) whenever $n > 7$. BIC leans toward smaller models; AIC is more willing to add terms. Neither is "right" — they answer slightly different questions — but in trading, where overfitting is the main enemy, many quants lean on BIC or break ties toward the simpler model.
+They disagree because BIC's penalty per parameter ($\ln n = 6.2$) is bigger than AIC's ($2$) whenever $n > 7$.
+
+![A line chart of AIC and BIC against AR model order, both dropping sharply then flattening; AIC keeps inching down and picks the larger order while BIC turns back up sooner and picks the smaller, true order](/diagrams/stage-3/time-series-analysis/04-aic-bic-vs-order.svg)
+
+BIC leans toward smaller models; AIC is more willing to add terms — visible above as AIC still favouring one extra lag that barely moves the curve. Neither is "right" — they answer slightly different questions — but in trading, where overfitting is the main enemy, many quants lean on BIC or break ties toward the simpler model.
 
 One practical rule: only compare criteria across models fitted to *exactly the same observations*. An AR(4) loses four starting points to lags, so fit every candidate on the sample starting at $t = 5$.
 

@@ -72,7 +72,11 @@ The right side has constant coefficients, so we can simply add it up from 0 to $
 
 $\mu$ is the expected *arithmetic* return rate; $\mu - \tfrac12\sigma^2$ is the growth rate of the *typical* path (the rate at which the median compounds). The gap $\tfrac12\sigma^2$ is called **volatility drag**.
 
-With $\mu = 0.10$ and $\sigma = 0.30$: typical growth $= 0.10 - 0.045 = 0.055$ per year. An asset whose average annual return is 10% only compounds at about 5.5% per year along a typical path. Cut the volatility to 0.15 and the drag drops to about 0.011, for a typical growth rate of 8.9%. This is one reason diversification and risk control pay off for long-term compounding: reducing volatility raises the typical growth rate even if the average return is unchanged.
+With $\mu = 0.10$ and $\sigma = 0.30$: typical growth $= 0.10 - 0.045 = 0.055$ per year. An asset whose average annual return is 10% only compounds at about 5.5% per year along a typical path. Cut the volatility to 0.15 and the drag drops to about 0.011, for a typical growth rate of 8.9%.
+
+![Two funds with the same mean return μ=12% but different volatility: the typical-growth curve μ−½σ² falls away from the flat mean line as σ rises, with Fund A (σ=0.40) landing far below Fund B (σ=0.15)](/diagrams/stage-3/stochastic-processes/05-volatility-drag.svg)
+
+The mean line never moves; the curve falls further below it as volatility rises. That's why diversification and risk control pay off for long-term compounding: reducing volatility raises the typical growth rate even if the average return is unchanged.
 
 ### Step 8: Itô's lemma and the Greeks
 
