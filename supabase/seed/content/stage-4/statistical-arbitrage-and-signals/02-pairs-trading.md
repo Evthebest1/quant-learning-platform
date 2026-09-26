@@ -130,7 +130,7 @@ days in a position = 31%
 
 Three things to notice. First, the estimated hedge ratio is 1.450, not the true 1.5 — Step 3's estimation error in action, and the traded spread therefore contains a small random-walk component. Second, the strategy still made money (40 spread units, i.e. \$40 per share of Y traded, before costs) from just 7 trades in two years, and was flat 69% of the time. Pairs trading is patient. Third, the P&L line multiplies *yesterday's* position by today's spread change: using today's position would mean trading on a price before you could have seen it — a subtle look-ahead bug.
 
-![Spread z-score over a 500-day test window with shaded trades: enter beyond Â±2, exit inside Â±0.5](/diagrams/stage-4/statistical-arbitrage-and-signals/02-pairs-zscore-entries-exits.svg)
+![Spread z-score over a 500-day test window with shaded trades: enter beyond ±2, exit inside ±0.5](/diagrams/stage-4/statistical-arbitrage-and-signals/02-pairs-zscore-entries-exits.svg)
 
 ### Example 2: One trade, by hand
 

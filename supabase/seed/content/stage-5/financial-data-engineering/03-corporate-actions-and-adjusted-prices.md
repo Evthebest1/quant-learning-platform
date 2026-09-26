@@ -52,7 +52,7 @@ $$\tilde P_s = P_s \prod_{t > s} f_t$$
 
 and on and after the last event, the factor is 1.
 
-![Raw close shows a fake âˆ’49.5% drop at a 2-for-1 split; the back-adjusted series shows the true, smooth returns](/diagrams/stage-5/financial-data-engineering/03-raw-vs-adjusted.svg)
+![Raw close shows a fake −49.5% drop at a 2-for-1 split; the back-adjusted series shows the true, smooth returns](/diagrams/stage-5/financial-data-engineering/03-raw-vs-adjusted.svg)
 
 ### Step 5: What adjusted prices are and are not
 

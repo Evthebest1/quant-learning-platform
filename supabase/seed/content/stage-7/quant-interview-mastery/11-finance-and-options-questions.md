@@ -43,6 +43,8 @@ Without any model, no-arbitrage tells you:
 
 Any price violating one of these is an arbitrage, and interviewers love asking you to find it.
 
+![Call price vs strike falling and convex, between the upper bound C = S and the lower bound max(S − K, 0)](/diagrams/stage-7/quant-interview-mastery/11-call-vs-strike.svg)
+
 ### Step 5: The Greeks and their signs
 
 The **Greeks** measure how an option's price responds to inputs (see Stage 2's lessons on each Greek):

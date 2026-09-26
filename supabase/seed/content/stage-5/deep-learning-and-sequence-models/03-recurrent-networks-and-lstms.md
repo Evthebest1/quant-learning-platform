@@ -30,7 +30,7 @@ Each state blends the new return with a half-weighted echo of the past. A predic
 
 The key design choice: $W_h$, $W_x$, $b$ are the **same at every time step**. This **weight sharing** means a pattern learned on Monday's data applies on Friday's, and the network can read sequences of any length.
 
-![RNN unrolled over three steps with the same weights, hidden state 0.100, âˆ’0.149, 0.222](/diagrams/stage-5/deep-learning-and-sequence-models/03-rnn-unrolled.svg)
+![RNN unrolled over three steps with the same weights, hidden state 0.100, −0.149, 0.222](/diagrams/stage-5/deep-learning-and-sequence-models/03-rnn-unrolled.svg)
 
 ### Step 3: Unrolling and backpropagation through time
 

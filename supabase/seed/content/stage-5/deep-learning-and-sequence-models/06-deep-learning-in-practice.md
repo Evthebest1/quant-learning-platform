@@ -39,7 +39,7 @@ The cure is simple:
 - Always report the persistence forecast's score next to the model's.
 - Measure what a trader would use: correlation of the forecast with the *realised return*, and P&L after costs.
 
-![Forecast vs actual price: RÂ² of 0.993 overall, but zooming in shows the forecast is just yesterday's price shifted one day](/diagrams/stage-5/deep-learning-and-sequence-models/06-persistence-trap.svg)
+![Forecast vs actual price: R² of 0.993 overall, but zooming in shows the forecast is just yesterday's price shifted one day](/diagrams/stage-5/deep-learning-and-sequence-models/06-persistence-trap.svg)
 
 ### Step 3: Where deep learning really does beat simpler models
 

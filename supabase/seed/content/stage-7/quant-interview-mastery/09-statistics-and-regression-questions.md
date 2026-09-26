@@ -84,6 +84,8 @@ Question: "Regressing $y$ on $x$ gives slope 0.8. Regressing $x$ on $y$ gives sl
 
 **Model thought process.** "Product of slopes is $\rho^2$: $0.8 \times 0.45 = 0.36$. So $R^2 = 0.36$ for both regressions and $\rho = 0.6$, positive because both slopes are positive." Then the ratio gives $\sigma_y^2 / \sigma_x^2 = 0.8 / 0.45 \approx 1.78$, so $y$ has about 1.33 times the standard deviation of $x$. That extra step shows command of the formula.
 
+![Scatter with two fitted lines: y on x with slope 0.8, and x on y with slope 0.45; their product is the squared correlation 0.36](/diagrams/stage-7/quant-interview-mastery/09-two-regressions.svg)
+
 ### Example 2: Duplicated data
 
 Question: "Your colleague accidentally appended a copy of the dataset to itself before running a regression. What changed?"

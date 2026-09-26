@@ -78,6 +78,8 @@ Question: "What's the angle between the hands at 3:40?"
 
 **Model thought process.** "Hour hand: $3 \times 30 + 40 \times 0.5 = 90 + 20 = 110$ degrees from 12. Minute hand: $40 \times 6 = 240$ degrees. Difference: 130 degrees." Check with the formula: $|30(3) - 5.5(40)| = |90 - 220| = 130$. Less than 180, so that's the answer.
 
+![Clock at 3:40: hour hand at 110 degrees, minute hand at 240 degrees, 130 degrees apart](/diagrams/stage-7/quant-interview-mastery/07-clock-340.svg)
+
 ### Example 3: A Fermi estimate
 
 Question: "Roughly how much water is used for showers in Paris each day?"

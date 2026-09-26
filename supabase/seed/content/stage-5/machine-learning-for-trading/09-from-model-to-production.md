@@ -95,6 +95,8 @@ A volatility feature was split into training quartiles, so $e = (0.25, 0.25, 0.2
 
 PSI $= 0.1374 + 0.0112 + 0.0091 + 0.0705 \approx 0.228$. Every term is non-negative (the difference and the log always have the same sign). This is a moderate shift, near the 0.25 line: investigate whether the model has seen such a volatility regime before, and whether its predictions in the top bin are sensible.
 
+![Training quartiles at 0.25 each vs live shares 0.10, 0.20, 0.30, 0.40: volatility has shifted to the top bins, PSI about 0.228](/diagrams/stage-5/machine-learning-for-trading/09-psi-bins.svg)
+
 ### Example 2: A static model versus a retrained one, through a regime change
 
 We simulate 3,000 days. Until day 1,800, feature 0 predicts the next day's return; after it, feature 0 stops working and feature 1 starts. One model is trained once on days 0 to 999 and never touched. The other is retrained every 250 days on the most recent 1,000 days. Both go long or short one unit each day and pay 2 basis points per unit of position change.

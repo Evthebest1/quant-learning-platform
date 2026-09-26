@@ -22,7 +22,7 @@ $$\text{P\&L} \approx \underbrace{\Delta \cdot \Delta S}_{\text{delta}} + \under
 
 Here $\Delta$ is the book's delta in shares, $\Gamma$ its gamma (change in delta per one dollar move), $\mathcal{V}$ its vega per vol point, and $\Theta$ its one-day time decay. For a bond book the pieces are DV01 times the yield change, convexity, carry and roll-down (Rates, Credit & Fixed Income). The **new trades** line captures the day-one profit from trades done that day (the difference between trade price and fair value).
 
-![P&L explain waterfall: delta +100, gamma +4, vega âˆ’30, theta âˆ’15 predict 59 thousand; +5 unexplained gives the actual 64](/diagrams/stage-6/how-trading-desks-actually-work/04-pnl-explain.svg)
+![P&L explain waterfall: delta +100, gamma +4, vega −30, theta −15 predict 59 thousand; +5 unexplained gives the actual 64](/diagrams/stage-6/how-trading-desks-actually-work/04-pnl-explain.svg)
 
 ### Step 3: The unexplained residual
 

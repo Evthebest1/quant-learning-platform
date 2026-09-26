@@ -57,7 +57,7 @@ Two refinements:
 - **Causal mask.** For forecasting, step $i$ must not see steps $j > i$. Before the softmax, set those scores to $-\infty$, so their weights become exactly zero. This is the same no-peeking rule as causal convolutions in Lesson 4, and language models use it too (each word sees only the words before it).
 - **Multi-head attention.** Run several attention operations ("heads") in parallel with different $W_Q, W_K, W_V$, and concatenate their outputs. One head might track recent days, another might look for days with similar volatility, another for the same weekday.
 
-![Two 3Ã—3 attention matrices: without a mask, days attend to the future; with a causal mask, future weights are zero](/diagrams/stage-5/deep-learning-and-sequence-models/05-attention-matrix-mask.svg)
+![Two 3×3 attention matrices: without a mask, days attend to the future; with a causal mask, future weights are zero](/diagrams/stage-5/deep-learning-and-sequence-models/05-attention-matrix-mask.svg)
 
 ### Step 6: Positional encoding — attention can't see order
 

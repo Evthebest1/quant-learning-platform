@@ -49,7 +49,7 @@ $$\sum_{j=1}^{h}\left(\frac{j}{h}\right)^2 = \frac{(h + 1)(2h + 1)}{6h}$$
 
 For $h = 20$ that factor is 7.175, so VaR scales by $\sqrt{7.175} \approx 2.68$, rather than $\sqrt{20} \approx 4.47$. For large $h$ the factor is close to $h/3$: selling steadily is like holding the full position for about a third of the time.
 
-![VaR multiplier vs days to liquidate: holding everything grows as âˆšh, selling steadily grows much slower](/diagrams/stage-4/risk-management-in-practice/05-liquidation-horizon-var.svg)
+![VaR multiplier vs days to liquidate: holding everything grows as √h, selling steadily grows much slower](/diagrams/stage-4/risk-management-in-practice/05-liquidation-horizon-var.svg)
 
 ### Step 6: Liquidity-adjusted VaR
 

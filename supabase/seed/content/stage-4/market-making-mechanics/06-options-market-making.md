@@ -34,7 +34,7 @@ Our call has $\Gamma \approx 0.0398$. With $dt = 1/252$ (one trading day), the t
 
 Over the option's life this adds up to a clean statement: **a delta-hedged short option makes money if realized volatility is below the implied vol you sold, and loses if it is above.** The options market maker's inventory risk is therefore *volatility* risk.
 
-![Daily PnL of a delta-hedged short option vs the stock move: small moves earn theta, moves beyond Â±1.26 lose](/diagrams/stage-4/market-making-mechanics/06-short-gamma-daily-pnl.svg)
+![Daily PnL of a delta-hedged short option vs the stock move: small moves earn theta, moves beyond ±1.26 lose](/diagrams/stage-4/market-making-mechanics/06-short-gamma-daily-pnl.svg)
 
 ### Step 4: The edge and the vol bet, separated
 

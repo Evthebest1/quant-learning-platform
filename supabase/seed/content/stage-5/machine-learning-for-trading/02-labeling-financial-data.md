@@ -96,6 +96,8 @@ Walk forward: day 1 (50.8) in range; day 2 (49.6) in range; day 3 (48.7) above 4
 
 Compare the fixed-horizon label with a 1% threshold: $r_{0,5} = 52.3/50 - 1 = 4.6\%$, also $+1$. Now change day 3 to 48.4. The lower barrier is touched first, so the triple-barrier label becomes $-1$ with $t_1 = 3$, while the fixed-horizon label is still $+1$. The triple-barrier label reflects the stop-loss that a real position would have hit.
 
+![Price path from 50 between an upper barrier at 52 and a lower one at 48.5 with a vertical barrier at day 5: +1 at day 5, or −1 at day 3 if that close is 48.4](/diagrams/stage-5/machine-learning-for-trading/02-triple-barrier.svg)
+
 ### Example 2: Triple-barrier labels on a simulated path
 
 The function below labels every day of a simulated price path, using a trailing 20-day volatility estimate for the barrier widths.

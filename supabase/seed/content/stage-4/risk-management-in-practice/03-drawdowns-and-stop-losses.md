@@ -33,7 +33,7 @@ $$\text{required gain} = \frac{1}{1 - d} - 1 = \frac{d}{1 - d}$$
 
 Small drawdowns are easy to recover from. Large ones are almost unrecoverable in any reasonable time: at 10% a year, a 50% drawdown takes over 7 years to repair. This convexity is why risk managers care much more about avoiding big drawdowns than about squeezing out a little extra return.
 
-![Gain needed to recover vs drawdown: +11% after âˆ’10%, +100% after âˆ’50%, +300% after âˆ’75%](/diagrams/stage-4/risk-management-in-practice/03-recovery-asymmetry.svg)
+![Gain needed to recover vs drawdown: +11% after −10%, +100% after −50%, +300% after −75%](/diagrams/stage-4/risk-management-in-practice/03-recovery-asymmetry.svg)
 
 ### Step 3: Good strategies have big drawdowns too
 
@@ -68,7 +68,7 @@ So whether a stop helps depends on what the price does *after* the stop:
 
 On top of this, every stop-out costs transaction fees and spread, and "whipsaw" (stopped out, then the price rebounds and you re-enter) repeats those costs.
 
-![One-year P&L histograms: holding gives a wide symmetric spread, a âˆ’5% stop piles 72.6% of paths near âˆ’5% with the upside kept by the rest](/diagrams/stage-4/risk-management-in-practice/03-stop-loss-distribution.svg)
+![One-year P&L histograms: holding gives a wide symmetric spread, a −5% stop piles 72.6% of paths near −5% with the upside kept by the rest](/diagrams/stage-4/risk-management-in-practice/03-stop-loss-distribution.svg)
 
 ### Step 7: Gap risk — stops aren't guarantees
 

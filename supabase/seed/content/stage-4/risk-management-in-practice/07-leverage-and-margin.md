@@ -57,7 +57,7 @@ At 1x, the asset must go to zero to wipe you out. At 4x, a 25% fall is enough. A
 
 Now combine this with the recovery asymmetry from Drawdowns and Stop-Losses. A 15% drawdown in the asset, harmless on its own, becomes a 60% loss of equity at 4x and requires a 150% gain to recover. Most assets have seen 25% drawdowns; most strategies have seen worse drawdowns than their backtests suggested. A leveraged position has to survive *every* path, not just the average one, and Example 3 shows how quickly the probability of ruin rises.
 
-![Equity remaining vs asset fall at 1x, 2x, 4x and 8x leverage: wiped out at âˆ’50%, âˆ’25% and âˆ’12.5%](/diagrams/stage-4/risk-management-in-practice/07-leverage-ruin-threshold.svg)
+![Equity remaining vs asset fall at 1x, 2x, 4x and 8x leverage: wiped out at −50%, −25% and −12.5%](/diagrams/stage-4/risk-management-in-practice/07-leverage-ruin-threshold.svg)
 
 ### Step 6: The forced-selling spiral
 

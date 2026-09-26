@@ -78,7 +78,7 @@ If this is near zero, B is a repackaging of A. If it is clearly positive, B brin
 
 Order matters: orthogonalizing B against A keeps all of A and only B's residual. Desks orthogonalize new signals against the existing composite and against standard factors (Lesson 4), so that each new signal is credited only for what it adds.
 
-![Vector B split into the part along A and a perpendicular part BâŠ¥, the only new information B adds](/diagrams/stage-4/statistical-arbitrage-and-signals/06-orthogonalization-geometry.svg)
+![Vector B split into the part along A and a perpendicular part B⊥, the only new information B adds](/diagrams/stage-4/statistical-arbitrage-and-signals/06-orthogonalization-geometry.svg)
 
 ### Step 7: Staying honest
 

@@ -100,6 +100,8 @@ Compare the split between 0.4 and 0.9. Left: $\{0.4, 0.2, 0.3, -0.5\}$, mean 0.1
 
 Checking all five possible thresholds gives totals 0.652, 0.5275, 0.16, 0.625, 0.532, so the tree splits at $x < 0.05$ and predicts $+0.3\%$ on calm days and $-0.4\%$ on turbulent ones.
 
+![Six points of next-day return vs volatility z-score, split at x = 0.05 into a flat +0.3% prediction on the calm side and −0.4% on the turbulent side](/diagrams/stage-5/machine-learning-for-trading/04-tree-split.svg)
+
 ### Example 2: Linear model, tree and ensembles on a regime-dependent signal
 
 We simulate Step 1's rule on 8,000 days with 10 features: $x_0$ (momentum), $x_1$ (volatility z-score) and eight useless ones. Train on the first 5,000 days, test on the last 3,000.

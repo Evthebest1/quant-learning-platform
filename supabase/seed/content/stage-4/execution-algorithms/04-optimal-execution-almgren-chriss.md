@@ -76,7 +76,7 @@ $1/\kappa$ is the trade's natural time scale, and $\ln 2/\kappa$ is roughly the 
 
 Two more intuitions. Higher volatility raises $\kappa$ (trade faster when prices are jumpy); a more illiquid stock (larger $\eta$) lowers $\kappa$ (trade slower when impact is expensive). Both match what an experienced trader would do by instinct.
 
-![Almgren-Chriss holdings over the day: straight TWAP line at zero risk aversion, increasingly front-loaded as Î» grows](/diagrams/stage-4/execution-algorithms/04-ac-trajectories.svg)
+![Almgren-Chriss holdings over the day: straight TWAP line at zero risk aversion, increasingly front-loaded as λ grows](/diagrams/stage-4/execution-algorithms/04-ac-trajectories.svg)
 
 ### Step 7: The efficient frontier of execution
 

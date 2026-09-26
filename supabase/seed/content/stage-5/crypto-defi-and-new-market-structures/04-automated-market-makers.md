@@ -85,7 +85,7 @@ Check a number: if ETH quadruples ($r = 4$), $\text{IL} = 2 \cdot 2 / 5 - 1 = -0
 
 "Impermanent" means the loss disappears if the price returns to $p_0$. It becomes permanent when the LP withdraws at a different price.
 
-![LP value 2âˆšr vs holding 1+r: equal only at r = 1 and lagging in both directions](/diagrams/stage-5/crypto-defi-and-new-market-structures/04-lp-vs-hold.svg)
+![LP value 2√r vs holding 1+r: equal only at r = 1 and lagging in both directions](/diagrams/stage-5/crypto-defi-and-new-market-structures/04-lp-vs-hold.svg)
 
 ### Step 8: The LP as a short-volatility position
 
@@ -146,7 +146,7 @@ price ratio 4.00: IL = -20.00%
 
 The symmetry $\text{IL}(r) = \text{IL}(1/r)$ is visible: halving and doubling cost the same. Small moves cost little (0.62% for a 25% move), large moves cost a lot. Check the quadratic approximation at $r = 1.25$: $u = \ln 1.25 \approx 0.2231$, so $-u^2/8 \approx -0.0062$. It matches.
 
-![Impermanent loss vs price ratio on a log scale: âˆ’5.72% at halving or doubling, âˆ’20% at a quarter or four times](/diagrams/stage-5/crypto-defi-and-new-market-structures/04-impermanent-loss.svg)
+![Impermanent loss vs price ratio on a log scale: −5.72% at halving or doubling, −20% at a quarter or four times](/diagrams/stage-5/crypto-defi-and-new-market-structures/04-impermanent-loss.svg)
 
 ### Example 3: Does the LP beat holding?
 

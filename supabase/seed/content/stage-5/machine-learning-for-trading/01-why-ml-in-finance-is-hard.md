@@ -42,6 +42,8 @@ Standard errors depend on the effective sample size. The standard error of a sam
 
 What it means for you: overlapping labels inflate your confidence, and they also leak information between training and test sets if you split carelessly. Lessons 2 and 5 of this module deal with exactly this.
 
+![Five next-20-day labels starting on consecutive days drawn as bars, overlapping on 19 of their 20 days](/diagrams/stage-5/machine-learning-for-trading/01-overlapping-labels.svg)
+
 ### Step 4: You are competing against other models
 
 In most ML problems, the data does not fight back. In trading, every edge you find is an edge someone else is also looking for, and profits go to whoever finds it first, trades it most cheaply, or understands it best. Two consequences follow.

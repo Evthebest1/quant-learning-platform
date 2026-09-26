@@ -31,7 +31,7 @@ Two shapes matter:
 
 The horizon at which the curve flattens out tells you *how fast* the information gets into the price. A curve that drops within a second signals very fast, latency-driven traders; a curve that keeps drifting over minutes signals slower, research-driven information.
 
-![Markout curves after a fill: benign flow stays at +1 cent while toxic flow falls to âˆ’2 cents within minutes](/diagrams/stage-4/market-making-mechanics/05-markout-curves.svg)
+![Markout curves after a fill: benign flow stays at +1 cent while toxic flow falls to −2 cents within minutes](/diagrams/stage-4/market-making-mechanics/05-markout-curves.svg)
 
 ### Step 3: Flow toxicity — segment and price it
 

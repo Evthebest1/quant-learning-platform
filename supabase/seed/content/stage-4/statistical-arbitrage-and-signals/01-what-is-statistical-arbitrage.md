@@ -42,7 +42,7 @@ $$\text{SR}_{\text{book}} = \frac{s}{\sqrt{\tfrac{1}{N} + \left(1 - \tfrac{1}{N}
 
 As $N$ grows this tends to $s/\sqrt{\rho}$, not to infinity. Even $\rho = 0.01$ caps the Sharpe at $10s$. This is why so much of stat arb is about **removing common exposures**: a long-short book that is hedged against the market, sectors, and styles has bets that are much closer to independent.
 
-![Book Sharpe vs number of bets: growing as âˆšN for independent bets, but capped near 3.2 when bets share a 0.01 correlation](/diagrams/stage-4/statistical-arbitrage-and-signals/01-breadth-sharpe-vs-bets.svg)
+![Book Sharpe vs number of bets: growing as √N for independent bets, but capped near 3.2 when bets share a 0.01 correlation](/diagrams/stage-4/statistical-arbitrage-and-signals/01-breadth-sharpe-vs-bets.svg)
 
 ### Step 5: Market neutrality
 

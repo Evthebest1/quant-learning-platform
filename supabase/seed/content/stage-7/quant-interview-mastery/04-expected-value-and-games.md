@@ -97,6 +97,8 @@ Question: "I roll two dice and pay you the larger number. What would you pay?"
 
 **Model thought process.** "I need $E[\max]$. $P(\max \le k) = (k/6)^2$, so $P(\max = k) = \frac{k^2 - (k-1)^2}{36} = \frac{2k - 1}{36}$. Then $E[\max] = \frac{1(1) + 2(3) + 3(5) + 4(7) + 5(9) + 6(11)}{36} = \frac{1 + 6 + 15 + 28 + 45 + 66}{36} = \frac{161}{36} \approx 4.47$." Answer: "Fair value about 4.47; I'd pay around 4.25 to keep an edge." Check: it's above 3.5, as a maximum should be.
 
+![Bar chart of the larger of two dice: probabilities 1/36 up to 11/36, with the expected value 161/36 ≈ 4.47 marked](/diagrams/stage-7/quant-interview-mastery/04-max-of-two-dice.svg)
+
 ### Example 3: When to stop drawing
 
 Question: "A bag has one 10-dollar chip and two 0-dollar chips. You draw chips one at a time without replacement and may stop whenever you like, keeping the last chip drawn. What's the game worth?"

@@ -20,6 +20,8 @@ A classifier trained on Lesson 2's $\{-1, 0, +1\}$ labels tries to answer both a
 - A **primary model** chooses the side. It can be anything: a momentum rule, a mean-reversion z-score, an economic model, even a human portfolio manager's calls.
 - A **secondary model** (the meta-model) sees each signal from the primary and predicts the probability that acting on it would make money. That probability then sets the size, with zero meaning "skip".
 
+![Flow: features feed a primary model that picks long or short, then a secondary model estimates the win probability that sets the size](/diagrams/stage-5/machine-learning-for-trading/08-meta-labeling-flow.svg)
+
 ### Step 2: Building meta-labels
 
 The secondary model needs labels, and they come from the triple-barrier method (Lesson 2) with one change: the barriers are set **in the direction of the primary's side**.

@@ -39,7 +39,7 @@ Three activations cover almost everything you will meet:
 
 Why must the activation be nonlinear? Stack two linear layers without one: $W_2(W_1 x + b_1) + b_2 = (W_2 W_1)x + (W_2 b_1 + b_2)$. That is again a single linear function, so depth would buy you nothing. The bend in $g$ is what lets many neurons combine into curved, piecewise shapes. With ReLU, a network is literally a piecewise-linear function whose "kinks" are placed where training decides.
 
-![ReLU, sigmoid and tanh plotted against the pre-activation: ReLU unbounded above, sigmoid between 0 and 1, tanh between âˆ’1 and 1](/diagrams/stage-5/deep-learning-and-sequence-models/01-activation-functions.svg)
+![ReLU, sigmoid and tanh plotted against the pre-activation: ReLU unbounded above, sigmoid between 0 and 1, tanh between −1 and 1](/diagrams/stage-5/deep-learning-and-sequence-models/01-activation-functions.svg)
 
 ### Step 4: A layer is many neurons side by side
 

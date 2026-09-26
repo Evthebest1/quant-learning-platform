@@ -52,7 +52,7 @@ $$T = \left(\frac{2}{\text{SR}}\right)^2 \text{ years}.$$
 
 Read this table carefully. A few months of results — good or bad — tell you very little about your true edge. What they *do* tell you quickly is whether you follow your rules, whether costs are what you assumed, and whether the strategy behaves like the backtest.
 
-![Histogram of one-year measured Sharpe for a true Sharpe of 1: 5th percentile âˆ’0.63, 95th percentile 2.66](/diagrams/stage-7/building-your-track-record/04-realized-sharpe-distribution.svg)
+![Histogram of one-year measured Sharpe for a true Sharpe of 1: 5th percentile −0.63, 95th percentile 2.66](/diagrams/stage-7/building-your-track-record/04-realized-sharpe-distribution.svg)
 
 ### Step 5: Expect bad periods even with a real edge
 

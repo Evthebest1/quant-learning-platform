@@ -20,6 +20,8 @@ Number first. You flip a coin until you see two heads in a row (HH). What do you
 
 The full history of flips doesn't matter; the state does. This is the **Markov property**: the future depends on the past only through the current state.
 
+![State diagram for flipping until HH: heads moves from no progress to last-was-H and then to done; tails sends either state back to the start](/diagrams/stage-7/quant-interview-mastery/05-hh-states.svg)
+
 ### Step 2: The first-step equation
 
 Let $E_i$ be the expected number of further flips to finish, starting from state $S_i$. From any state, you spend **one** flip and then move to a new state, from which the remaining expected time is known symbolically. So
@@ -103,6 +105,8 @@ Question: "Expected die rolls until two sixes in a row?"
 Question: "You start with 2 and bet 1 each round, winning with probability 2/3. You stop at 0 or 4. Probability you reach 4?"
 
 **Model thought process.** "Gambler's ruin with $q/p = (1/3)/(2/3) = 1/2$. $P = \frac{1 - (1/2)^2}{1 - (1/2)^4} = \frac{3/4}{15/16} = \frac{4}{5}$." Check via symmetry sense: with a 2/3 edge from the middle, 80% feels right, and it beats the fair-game answer of 1/2.
+
+![Probability of reaching 4 before 0 vs starting bankroll: i/4 for a fair coin, higher with a 2/3 win probability, 4/5 from a start of 2](/diagrams/stage-7/quant-interview-mastery/05-gamblers-ruin.svg)
 
 ### Example 3: Regime switching
 

@@ -150,6 +150,8 @@ Brier: raw 0.2810, calibrated 0.2469, always 0.5 0.2500
 
 The raw model is badly overconfident: when it says 0.88, trades win 58% of the time; when it says 0.13, they win 38%. Its Brier score (0.281) is worse than always saying 0.5. The model does rank trades correctly (the win rate broadly rises across the bins, with only a small dip between the two middle bins), but its numbers are inflated. After isotonic calibration the probabilities track the actual win rates closely, and the Brier score (0.247) beats the coin-flip benchmark, modestly, as a weak signal should. Sizing off the raw probabilities would have been dangerous: even-odds Kelly at $p = 0.88$ is $2 \times 0.88 - 1 = 0.76$ of capital, on trades whose true Kelly fraction is about $2 \times 0.583 - 1 \approx 0.17$.
 
+![Reliability diagram: the raw model's points lie far off the diagonal, saying 0.88 when trades win 58%; calibrated points sit near the diagonal](/diagrams/stage-5/machine-learning-for-trading/07-reliability-diagram.svg)
+
 ### Example 3: Probability to size
 
 ```python

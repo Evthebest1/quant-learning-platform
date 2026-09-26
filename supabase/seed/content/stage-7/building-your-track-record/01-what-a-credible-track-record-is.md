@@ -52,7 +52,7 @@ $$t \approx \widehat{\text{SR}} \times \sqrt{T}$$
 
 and a t-statistic of about 2 is the usual bar for "probably not luck". A true Sharpe of 1 (good for a real fund) needs $T = (2/1)^2 = 4$ years to reach it. This is why nobody is impressed by three good months — and why Lesson 4 is about measuring yourself honestly rather than proving yourself quickly.
 
-![Band of likely measured Sharpe around a true Sharpe of 1: from âˆ’1 to 3 after one year, clearing zero only after 4 years](/diagrams/stage-7/building-your-track-record/01-sharpe-noise-vs-record-length.svg)
+![Band of likely measured Sharpe around a true Sharpe of 1: from −1 to 3 after one year, clearing zero only after 4 years](/diagrams/stage-7/building-your-track-record/01-sharpe-noise-vs-record-length.svg)
 
 ### Step 5: What a student *can* credibly show
 

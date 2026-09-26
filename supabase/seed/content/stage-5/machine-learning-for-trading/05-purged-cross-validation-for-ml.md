@@ -97,6 +97,8 @@ Purge every training row with $t_i \le 9$ and $t_{1,i} \ge 5$:
 
 Training set: rows 0, 1, 3, 11. Row 3 survives although row 2 before it was purged: with variable exit times, purging is not a single block. And a naive rule that only purged rows before the fold would have left rows 8 and 9 in, although both share days with row 5's test label (days 8 to 9 and day 9 respectively).
 
+![Twelve label bars from start to exit time: test rows 5 to 7 span days 5 to 9, rows 2, 4, 8, 9 are purged, row 10 embargoed, rows 0, 1, 3, 11 kept](/diagrams/stage-5/machine-learning-for-trading/05-purging-variable-labels.svg)
+
 ### Example 2: How much does shuffling inflate accuracy?
 
 Labels are the sign of the next 20-day return of a random walk: nothing can predict them. Features are five slow-moving noise series (daily persistence 0.99), unrelated to returns. A random forest is scored three ways.

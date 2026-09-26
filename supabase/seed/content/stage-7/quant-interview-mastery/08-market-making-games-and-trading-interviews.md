@@ -85,6 +85,8 @@ Interviewer: "Make me a market on the sum of two dice."
 
 Interviewer buys 10 at 7.5. "They could just be testing me, since nobody has information. My fair value stays 7, and I'm short 10 with expected P&L $10 \times 0.5 = +5$. I'd skew slightly up to encourage selling to me: 6.7 at 7.7."
 
+![Distribution of the sum of two dice peaking at 7, with the quote 6.5 bid and 7.5 ask straddling fair value](/diagrams/stage-7/quant-interview-mastery/08-dice-sum-market.svg)
+
 ### Example 2: A revealed card
 
 Interviewer: "I'll draw three cards without replacement from ten cards numbered 1 to 10. Make me a market on their sum." Then: "The first card is a 10."
