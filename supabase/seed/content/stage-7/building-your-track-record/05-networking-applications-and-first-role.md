@@ -35,6 +35,8 @@ With 60 applications and pass rates of 30% (CV), 50% (online test), 40% (first i
 
 Two lessons follow. First, **volume matters**: with low per-application odds you need many applications. Second, **improvements multiply**: raising your online-test pass rate from 50% to 75% raises the expected number of offers by 50%, as much as applying to 30 more firms. Practising tests and interviews (see Quant Interview Mastery and the drills in Daily Practice Bank) is usually the highest-return activity.
 
+![Application funnel: 60 applications, 18 pass CV screen, 9 pass test, 3.6 pass first interview, about 1 offer](/diagrams/stage-7/building-your-track-record/05-application-funnel.svg)
+
 ### Step 4: A one-page CV built on evidence
 
 Your CV is screened in well under a minute. Rules:

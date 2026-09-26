@@ -36,6 +36,8 @@ about 1.6 percentage points. Submit 200 different zero-skill models and the best
 
 The lesson carries straight over to research: choosing among many backtests by their in-sample Sharpe is the same mistake (see Overfitting and Multiple Testing in Backtesting & Strategy Evaluation). Trust your own **cross-validation** (scoring on held-out folds of the training data), not the public board.
 
+![Public vs private leaderboard accuracy for 200 zero-skill models: the public winner at 54.6% scores 48.0% privately](/diagrams/stage-7/building-your-track-record/03-leaderboard-shake-up.svg)
+
 ### Step 4: Winner-take-all formats reward variance
 
 In many trading competitions, only the top few finishers matter. That changes the optimal strategy. A **convex payoff** — one where you gain a lot from finishing first and lose nothing extra from finishing last instead of middle — rewards taking *more* risk than you'd ever take with real money.
@@ -46,6 +48,8 @@ Two consequences:
 
 - A winning result in a short winner-take-all competition says more about the risk the winner took than about their skill.
 - If you win this way, say so in an interview. "I recognized the payoff was convex and sized up accordingly — I wouldn't trade real capital like that" shows understanding. Pretending it was pure skill shows the opposite.
+
+![Return distributions: a narrow safe player vs a wide gamble that beats the best of 49 safe players about 41% of the time](/diagrams/stage-7/building-your-track-record/03-winner-take-all-gamble.svg)
 
 ### Step 5: Public research — replicate before you innovate
 

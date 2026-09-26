@@ -88,11 +88,17 @@ Draw two cards. What is $P(\text{first card has higher rank than the second})$? 
 
 **Solution 1.** The possible prime sums are 2, 3, 5, 7 and 11. Their counts among the 36 ordered outcomes: 1, 2, 4, 6 and 2, total 15. Probability $15/36 = 5/12 \approx 0.417$.
 
+![Six-by-six grid of dice sums with the 15 prime-sum cells highlighted, forming diagonal bands](/diagrams/stage-7/daily-practice-bank/02-dice-prime-sums.svg)
+
 **Solution 2.** The first card can be anything. Of the 51 remaining cards, 12 match its suit. Probability $12/51 = 4/17 \approx 0.235$.
 
 **Solution 3.** Complement: no 6 in four rolls has probability $(5/6)^4 = 625/1296$. So $P(\text{at least one 6}) = 1 - 625/1296 = 671/1296 \approx 0.518$.
 
-**Solution 4.** Imagine 1,000 ideas: 50 real, 950 not. Flagged real: $50 \times 0.8 = 40$. Flagged no-edge: $950 \times 0.1 = 95$. So $P(\text{real} \mid \text{flagged}) = 40 / (40 + 95) = 40/135 = 8/27 \approx 0.296$. Even after a "promising" backtest, most flagged ideas are false positives — which is why out-of-sample testing matters (see Backtesting & Strategy Evaluation).
+**Solution 4.** Imagine 1,000 ideas and follow them through the tree.
+
+![Tree splitting 1,000 ideas into 50 real and 950 no-edge, then into 40 flagged real and 95 flagged no-edge](/diagrams/stage-7/daily-practice-bank/02-bayes-flagged-ideas.svg)
+
+Flagged real: $50 \times 0.8 = 40$. Flagged no-edge: $950 \times 0.1 = 95$. So $P(\text{real} \mid \text{flagged}) = 40 / (40 + 95) = 40/135 = 8/27 \approx 0.296$. Even after a "promising" backtest, most flagged ideas are false positives — which is why out-of-sample testing matters (see Backtesting & Strategy Evaluation).
 
 **Solution 5.** Count unordered two-card hands. Total: $\binom{52}{2} = 1326$. Hands with no ace: $\binom{48}{2} = 1128$, so hands with at least one ace: $1326 - 1128 = 198$. Hands with two aces: $\binom{4}{2} = 6$. Probability $6/198 = 1/33 \approx 0.030$. Compare with the unconditional $6/1326 = 1/221$: the information raises the chance, but "at least one" still leaves many hands with exactly one ace.
 

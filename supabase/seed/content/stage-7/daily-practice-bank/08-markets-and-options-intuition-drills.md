@@ -96,6 +96,12 @@ With $r = 0$, a 100-strike call trades at 7 and the stock at 103. Parity: $P = C
 
 **Solution 4.** $F = 50 e^{(0.03 - 0.01) \times 2} = 50 e^{0.04} \approx 52.04$. At 51 the forward is cheap: buy the forward at 51, short the stock at 50 (paying its dividends to the lender) and invest the proceeds at 3%. At expiry, take delivery at 51 and return the borrowed stock. The short-and-invest leg is worth about 52.04 in expiry money, so you lock in about $52.04 - 51 = 1.04$ per share.
 
-**Solution 5.** (a) $6 / 120 = 5\%$ — the market expects an average absolute move of about 5%. (b) The buyer profits if the stock ends below $120 - 6 = 114$ or above $120 + 6 = 126$. (c) Since expected absolute move $\approx 0.8$ times the standard deviation, the implied one-standard-deviation move is about $5\% / 0.8 = 6.25\%$, i.e. about 7.5 in price.
+**Solution 5.** (a) $6 / 120 = 5\%$ — the market expects an average absolute move of about 5%. (b) The buyer profits if the stock ends below $120 - 6 = 114$ or above $120 + 6 = 126$.
 
-**Solution 6.** Yes. The spread's payoff at expiry is at most $105 - 100 = 5$, so with zero rates it can't be worth more than 5. Sell the spread at 5.30 (sell the 100 call, buy the 105 call). At expiry you pay out between 0 and 5, so you keep at least $5.30 - 5 = 0.30$ per spread, and up to 5.30 if the stock finishes below 100.
+![V-shaped straddle P&L at expiry: a loss of 6 at 120, crossing zero at breakevens 114 and 126](/diagrams/stage-7/daily-practice-bank/08-straddle-breakevens.svg)
+
+(c) Since expected absolute move $\approx 0.8$ times the standard deviation, the implied one-standard-deviation move is about $5\% / 0.8 = 6.25\%$, i.e. about 7.5 in price.
+
+**Solution 6.** Yes. The spread's payoff at expiry is at most $105 - 100 = 5$, so with zero rates it can't be worth more than 5. Sell the spread at 5.30 (sell the 100 call, buy the 105 call). At expiry you pay out between 0 and 5, so you keep at least $5.30 - 5 = 0.30$ per spread.
+
+![Short call spread P&L at expiry: 5.30 below 100, sloping down between 100 and 105, flat at +0.30 above 105, never below zero](/diagrams/stage-7/daily-practice-bank/08-call-spread-arbitrage.svg)

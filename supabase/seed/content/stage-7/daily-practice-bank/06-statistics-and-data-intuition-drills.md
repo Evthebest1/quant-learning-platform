@@ -52,7 +52,11 @@ One year (250 days) of returns with daily standard deviation 2%. The standard er
 
 ### Example 2: Diversification has a floor
 
-Twenty stocks each with 30% volatility and pairwise correlation 0.3, equally weighted. Variance: $0.09 \times (0.3 + 0.7/20) = 0.09 \times 0.335 = 0.03015$. Volatility: $\sqrt{0.03015} \approx 17.4\%$. With infinitely many such stocks: $\sqrt{0.09 \times 0.3} \approx 16.4\%$. Most of the diversification benefit arrives with the first 20 stocks.
+Twenty stocks each with 30% volatility and pairwise correlation 0.3, equally weighted. Variance: $0.09 \times (0.3 + 0.7/20) = 0.09 \times 0.335 = 0.03015$. Volatility: $\sqrt{0.03015} \approx 17.4\%$. With infinitely many such stocks: $\sqrt{0.09 \times 0.3} \approx 16.4\%$.
+
+![Portfolio volatility versus number of stocks: falls steeply from 30% and flattens toward a 16.4% floor, at 17.4% with 20 stocks](/diagrams/stage-7/daily-practice-bank/06-diversification-floor.svg)
+
+Most of the diversification benefit arrives with the first 20 stocks.
 
 ### Example 3: Regressing a hot hand
 
@@ -80,7 +84,11 @@ A trader's annual P&L z-score was +2.5 last year. If yearly z-scores have correl
 
 **Solution 3.** Forecast: $0.3 \times 2 = 0.6$ standard deviations above average. With correlation 0.3, most of last year's outperformance is not expected to persist — much of it was luck, which doesn't repeat. Chasing last year's winners overestimates their future performance.
 
-**Solution 4.** A: calm $60/100 = 60\%$, volatile $90/300 = 30\%$, overall $150/400 = 37.5\%$. B: calm $170/300 \approx 56.7\%$, volatile $25/100 = 25\%$, overall $195/400 = 48.75\%$. A is better in *both* regimes, yet B looks better overall. This is Simpson's paradox: B's days are mostly calm (where everyone wins more), while A's are mostly volatile. Compare within regimes — A is the better strategy.
+**Solution 4.** A: calm $60/100 = 60\%$, volatile $90/300 = 30\%$, overall $150/400 = 37.5\%$. B: calm $170/300 \approx 56.7\%$, volatile $25/100 = 25\%$, overall $195/400 = 48.75\%$.
+
+![Bar chart of win rates: A beats B in calm (60% vs 56.7%) and volatile (30% vs 25%) regimes, but B beats A overall (48.75% vs 37.5%)](/diagrams/stage-7/daily-practice-bank/06-simpsons-paradox.svg)
+
+A is better in *both* regimes, yet B looks better overall. This is Simpson's paradox: B's days are mostly calm (where everyone wins more), while A's are mostly volatile. Compare within regimes — A is the better strategy.
 
 **Solution 5.** Expected frequency: once every $1 / (2.87 \times 10^{-7}) \approx 3.5$ million trading days, i.e. about $3.5 \times 10^6 / 252 \approx 13{,}800$ years. If such days occur every few years, the normal model badly underestimates tail risk: returns have fat tails. Risk models that assume normality (like a simple parametric VaR) will be too optimistic about extreme losses (see Expected Shortfall and Stress Testing).
 

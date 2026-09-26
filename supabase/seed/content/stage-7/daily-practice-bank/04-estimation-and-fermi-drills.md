@@ -85,7 +85,11 @@ You want one-minute price bars (open, high, low, close, volume: 5 numbers) for 5
 
 **Solution 3.** Population about 68 million; suppose about 85% own a smartphone and replace it about every 3 years. Sales per year: $68 \times 10^6 \times 0.85 / 3 \approx 19$ million. A range of 15–25 million is reasonable. Most sensitive: the replacement cycle (2 years would give about 29 million).
 
-**Solution 4.** (a) $\sqrt{10^4 \times 10^6} = \sqrt{10^{10}} = 10^5 = 100{,}000$. (b) $\sqrt{2 \times 200} = \sqrt{400} = 20$. The ordinary averages (505,000 and 101) sit almost at the upper bound; when uncertainty is multiplicative ("within a factor of 10 either way"), the geometric mean is the middle on a log scale, and it's equally likely to be too high or too low by the same *factor*.
+**Solution 4.** (a) $\sqrt{10^4 \times 10^6} = \sqrt{10^{10}} = 10^5 = 100{,}000$. (b) $\sqrt{2 \times 200} = \sqrt{400} = 20$. The ordinary averages (505,000 and 101) sit almost at the upper bound.
+
+![Log-scale number line from 10,000 to 1,000,000: the geometric mean 100,000 sits exactly halfway, the ordinary average 505,000 sits near the upper end](/diagrams/stage-7/daily-practice-bank/04-geometric-mean-log-scale.svg)
+
+When uncertainty is multiplicative ("within a factor of 10 either way"), the geometric mean is the middle on a log scale, and it's equally likely to be too high or too low by the same *factor*.
 
 **Solution 5.** Resting heart rate about 70 beats per minute. Minutes in a year: $60 \times 24 \times 365 = 525{,}600$. Lifetime: $70 \times 525600 \times 80 \approx 2.9 \times 10^9$ — about 3 billion beats. (Exercise raises the rate for some hours, but only modestly changes the total.)
 

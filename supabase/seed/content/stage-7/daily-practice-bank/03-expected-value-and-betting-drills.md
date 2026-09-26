@@ -91,6 +91,10 @@ You think a team wins with probability 0.4 and are offered 2-to-1. EV per unit: 
 
 **Solution 3.** $f^* = 0.55 - 0.45/1 = 0.10$. Growth: $g = 0.55 \ln 1.1 + 0.45 \ln 0.9 \approx 0.55(0.09531) + 0.45(-0.10536) \approx 0.05242 - 0.04741 = 0.00501$ per bet. At $f = 0.25$: $g = 0.55 \ln 1.25 + 0.45 \ln 0.75 \approx 0.55(0.22314) + 0.45(-0.28768) \approx 0.12273 - 0.12946 = -0.00673$. Betting 2.5 times Kelly makes your bankroll shrink over time despite the positive EV of each bet.
 
+![Expected log growth versus bet size: a hump peaking at 10% (Kelly), crossing zero near 20%, and negative at 25%](/diagrams/stage-7/daily-practice-bank/03-kelly-growth-curve.svg)
+
+Notice the curve crosses zero at about twice Kelly.
+
 **Solution 4.** EV per unit: $0.3 \times 3 - 0.7 \times 1 = 0.2$. Breakeven probability: $1/(3 + 1) = 0.25$. Kelly: $f^* = 0.3 - 0.7/3 \approx 0.3 - 0.2333 = 0.0667$, about 6.7% of bankroll.
 
 **Solution 5.** For any roll, the minimum plus the maximum equals the sum, so $E[\min] = 7 - E[\max]$. $P(\max \le k) = (k/6)^2$ gives $P(\max = k) = (2k - 1)/36$ and $E[\max] = (1 + 6 + 15 + 28 + 45 + 66)/36 = 161/36$. So $E[\min] = 7 - 161/36 = 91/36 \approx 2.528$. The bid of 2.6 is above fair value, so sell at 2.6. Expected profit per contract: $2.6 - 2.528 \approx 0.072$ — a thin edge, so size modestly.
