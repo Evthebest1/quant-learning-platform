@@ -8,12 +8,18 @@ interface AdjacentRef {
 export function LessonNav({
   prev,
   next,
+  compact = false,
 }: {
   prev: AdjacentRef | null;
   next: AdjacentRef | null;
+  compact?: boolean;
 }) {
   return (
-    <div className="mt-10 flex items-center justify-between border-t border-border pt-4 text-sm">
+    <div
+      className={`flex items-center justify-between text-sm ${
+        compact ? "mt-3" : "mt-10 border-t border-border pt-4"
+      }`}
+    >
       {prev ? (
         <Link
           href={`/roadmap/${prev.moduleSlug}/${prev.lessonSlug}`}
@@ -32,7 +38,7 @@ export function LessonNav({
           Next lesson →
         </Link>
       ) : (
-        <span className="text-muted">Nothing seeded past this yet</span>
+        <span className="text-muted">End of the course</span>
       )}
     </div>
   );

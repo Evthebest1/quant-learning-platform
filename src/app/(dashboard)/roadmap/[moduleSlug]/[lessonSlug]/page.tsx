@@ -1,8 +1,13 @@
 import { notFound } from "next/navigation";
-import { getLessonBySlug, getAdjacentLessons } from "@/lib/queries/lessons";
+import {
+  getLessonBySlug,
+  getAdjacentLessons,
+  getModuleLessons,
+} from "@/lib/queries/lessons";
 import { LessonContent } from "@/components/lesson/LessonContent";
 import { MarkCompleteButton } from "@/components/lesson/MarkCompleteButton";
 import { LessonNav } from "@/components/lesson/LessonNav";
+import { ChapterLessons } from "@/components/lesson/ChapterLessons";
 
 export const dynamic = "force-dynamic";
 
@@ -16,10 +21,10 @@ export default async function LessonPage({
   if (!result) notFound();
 
   const { module: courseModule, lesson, isComplete } = result;
-  const { prev, next } = await getAdjacentLessons(
-    lesson.module_id,
-    lesson.order_in_module
-  );
+  const [{ prev, next }, chapterLessons] = await Promise.all([
+    getAdjacentLessons(lesson.module_id, lesson.order_in_module),
+    getModuleLessons(lesson.module_id),
+  ]);
 
   return (
     <article>
@@ -42,6 +47,13 @@ export default async function LessonPage({
           ~{lesson.est_minutes} min
         </p>
       )}
+
+      <ChapterLessons
+        moduleSlug={moduleSlug}
+        currentSlug={lessonSlug}
+        lessons={chapterLessons}
+      />
+      <LessonNav prev={prev} next={next} compact />
 
       <div className="mt-8">
         <LessonContent

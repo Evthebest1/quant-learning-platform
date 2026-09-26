@@ -35,6 +35,43 @@ export async function getLessonBySlug(moduleSlug: string, lessonSlug: string) {
   };
 }
 
+export interface ChapterLesson {
+  slug: string;
+  title: string;
+  order_in_module: number;
+  isComplete: boolean;
+}
+
+export async function getModuleLessons(
+  moduleId: number
+): Promise<ChapterLesson[]> {
+  const supabase = getSupabaseClient();
+
+  const { data: lessons, error } = await supabase
+    .from("lessons")
+    .select("id, slug, title, order_in_module")
+    .eq("module_id", moduleId)
+    .order("order_in_module", { ascending: true });
+  if (error) throw error;
+  const rows = lessons ?? [];
+
+  const { data: done } = await supabase
+    .from("progress_lessons")
+    .select("lesson_id")
+    .in(
+      "lesson_id",
+      rows.map((l) => l.id)
+    );
+  const doneIds = new Set((done ?? []).map((d) => d.lesson_id));
+
+  return rows.map((l) => ({
+    slug: l.slug,
+    title: l.title,
+    order_in_module: l.order_in_module,
+    isComplete: doneIds.has(l.id),
+  }));
+}
+
 interface AdjacentRef {
   moduleSlug: string;
   lessonSlug: string;
