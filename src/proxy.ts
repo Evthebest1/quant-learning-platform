@@ -2,8 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { VISITOR_COOKIE } from "@/lib/visitor-cookie";
 
 export const config = {
-  // Pages and server actions only; skip build assets and static files.
-  matcher: ["/((?!_next/|.*\.[a-z0-9]+$).*)"],
+  // Everything except build assets. (A file-extension exclusion here got its
+  // escaped dot mangled by the build and skipped every page.)
+  matcher: ["/((?!_next/|favicon.ico).*)"],
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
