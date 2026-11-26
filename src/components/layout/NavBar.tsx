@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { logout } from "@/app/login/actions";
 
 const links = [
   { href: "/roadmap", label: "Roadmap" },
@@ -29,14 +28,6 @@ export function NavBar() {
               {link.label}
             </Link>
           ))}
-          <form action={logout}>
-            <button
-              type="submit"
-              className="px-2.5 py-1.5 text-sm text-muted transition hover:text-danger sm:px-3"
-            >
-              Logout
-            </button>
-          </form>
         </nav>
       </div>
     </header>

@@ -6,8 +6,7 @@ before making changes.
 
 ## Phase 1: complete — live in production
 
-**Live URL**: https://quant-learning-platform-flax.vercel.app (password:
-see bottom of this file). Deployed via Vercel CLI, connected to the GitHub
+**Live URL**: https://quant-learning-platform-flax.vercel.app (public, no password since 2026-11-26). Deployed via Vercel CLI, connected to the GitHub
 repo (`vercel git connect` ran automatically during `vercel link`), so
 **every future `git push` to `master` auto-deploys**. Vercel CLI is
 authenticated on this machine (`vercel whoami` → `evanbudd08-4506`), project
@@ -23,9 +22,8 @@ the mark-complete action (progress bar updates live) all work correctly.
 - Full Next.js 16 app (App Router, TypeScript, Tailwind v4) scaffolded,
   building cleanly (`npm run build`, `npx tsc --noEmit`, `npm run lint` all
   pass as of the last commit).
-- Password gate via signed session cookie (`src/proxy.ts` — Next 16 renamed
-  `middleware.ts` to `proxy.ts`), no Supabase Auth, no client-side Supabase
-  session at all.
+- No auth at all (password gate removed 2026-11-26): the site is public and
+  all visitors share one progress/notes state. No client-side Supabase session.
 - DB schema (`supabase/migrations/0001_init_schema.sql`) run and seeded
   against the real Supabase project.
 - Roadmap (map/list toggle), lesson template (KaTeX + Shiki), nav, and
@@ -47,8 +45,8 @@ the mark-complete action (progress bar updates live) all work correctly.
 
 GitHub, Supabase, and Vercel are all set up and authenticated on this
 machine — a fresh session can push, query the live DB, and deploy without
-asking Evan for anything else. If Evan wants to change the site password or
-rotate a key, that's the only kind of thing that needs his input now.
+asking Evan for anything else. If Evan wants to rotate a key, that's the only
+kind of thing that needs his input now.
 
 To deploy a change manually instead of waiting on git-push auto-deploy:
 `vercel --prod --yes` from the project root.
@@ -102,8 +100,7 @@ Always after content changes: fixers -> `npm run check-math-render`,
 
 ## Key architectural decisions (don't re-litigate without a real reason)
 
-- Auth: single shared password (`SITE_PASSWORD` env var) → HMAC-signed
-  session cookie via Web Crypto. No Supabase Auth sign-in flow.
+- Auth: none, public site (password gate removed 2026-11-26 at Evan's request).
 - Roadmap graph: custom SVG layout computed by formula
   (`src/lib/roadmap-layout.ts`), not a graph library.
 - Rendering: KaTeX for math, Shiki (via `rehype-pretty-code`) for code,
@@ -114,8 +111,3 @@ Always after content changes: fixers -> `npm run check-math-render`,
   `scripts/seed.ts`.
 - RLS is enabled on every table with zero policies — defense in depth, since
   all real access goes through the service-role key (which bypasses RLS).
-
-## Site password
-
-`gamma-delta-2317` — already in `.env.local`. Evan can change it anytime;
-it's just an env var.

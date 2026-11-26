@@ -2,23 +2,13 @@
 
 Phase 1 is done: built, seeded, and deployed.
 
-**https://quant-learning-platform-flax.vercel.app** — password below.
+**https://quant-learning-platform-flax.vercel.app** — public, no password.
 
 GitHub (`Evthebest1/quant-learning-platform`), Supabase
 (`zzfmwholqtxgufncfazo`), and Vercel (`budeva/quant-learning-platform`) are
 all connected. Vercel is connected to the GitHub repo, so every future
 `git push` to `master` auto-deploys — nothing left for you to click through.
-Nothing left for you to do here unless you want to change the password or
-review content (below).
-
-## Your site password
-
-```
-gamma-delta-2317
-```
-
-Change it anytime by editing `SITE_PASSWORD` in `.env.local` (and in Vercel
-after deploying) — it's just an env var, not stored anywhere else.
+Nothing left for you to do here unless you want to review content (below).
 
 ## What to review
 
