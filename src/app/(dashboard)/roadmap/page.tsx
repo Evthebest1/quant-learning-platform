@@ -8,10 +8,8 @@ import { ProgressBar } from "@/components/roadmap/ProgressBar";
 export const dynamic = "force-dynamic";
 
 export default async function RoadmapPage() {
-  const [modules, progress] = await Promise.all([
-    getModulesWithProgress(),
-    getOverallProgress(),
-  ]);
+  const modules = await getModulesWithProgress();
+  const progress = getOverallProgress(modules);
 
   return (
     <div>

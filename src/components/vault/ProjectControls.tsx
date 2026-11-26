@@ -72,7 +72,7 @@ export function ProjectControls({
                   onChange={() =>
                     startTransition(async () => {
                       toggleShown(i);
-                      await toggleMilestone(slug, i);
+                      await toggleMilestone(slug, m.label);
                     })
                   }
                   className="mt-1 accent-[var(--accent)]"

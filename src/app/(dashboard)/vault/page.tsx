@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getSupabaseClient } from "@/lib/supabase/server";
+import { getVisitorId } from "@/lib/visitor";
+import { getProjectProgress } from "@/lib/queries/projects";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +14,13 @@ const STATUS_LABEL: Record<string, string> = {
 
 export default async function VaultPage() {
   const supabase = getSupabaseClient();
-  const { data: projects, error } = await supabase
-    .from("projects")
-    .select("id, slug, title, description_md, status, tools_tags, milestones")
-    .order("id");
+  const [{ data: projects, error }, progress] = await Promise.all([
+    supabase
+      .from("projects")
+      .select("id, slug, title, description_md, tools_tags, milestones")
+      .order("id"),
+    getProjectProgress(await getVisitorId()),
+  ]);
   if (error) throw error;
 
   return (
@@ -30,7 +35,12 @@ export default async function VaultPage() {
         </div>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {projects.map((p) => (
+          {projects.map((p) => {
+            const mine = progress.get(p.id);
+            const status = mine?.status ?? "not_started";
+            const labels = (p.milestones as { label: string }[]).map((m) => m.label);
+            const done = labels.filter((l) => mine?.done_milestones.includes(l)).length;
+            return (
             <Link
               key={p.id}
               href={`/vault/${p.slug}`}
@@ -38,11 +48,10 @@ export default async function VaultPage() {
             >
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="uppercase tracking-widest text-accent">
-                  {STATUS_LABEL[p.status] ?? p.status}
+                  {STATUS_LABEL[status] ?? status}
                 </span>
                 <span className="text-muted">
-                  {(p.milestones as { done: boolean }[]).filter((m) => m.done).length}/
-                  {p.milestones.length} milestones
+                  {done}/{labels.length} milestones
                 </span>
               </div>
               <p className="mt-1 text-sm font-medium text-foreground">
@@ -57,7 +66,8 @@ export default async function VaultPage() {
                 ))}
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

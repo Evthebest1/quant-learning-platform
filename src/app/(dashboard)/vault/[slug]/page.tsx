@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSupabaseClient } from "@/lib/supabase/server";
+import { getVisitorId } from "@/lib/visitor";
+import { getProjectProgress } from "@/lib/queries/projects";
 import { renderLessonMarkdown } from "@/lib/markdown";
 import { Notebook } from "@/components/vault/Notebook";
 import { ProjectControls } from "@/components/vault/ProjectControls";
@@ -29,10 +31,13 @@ export default async function ProjectPage({
   if (error) throw error;
   if (!data) notFound();
   const project = data as ProjectRow;
+  const visitorId = await getVisitorId();
+  const mine = (await getProjectProgress(visitorId)).get(project.id);
 
   const cellsRes = await supabase
     .from("project_notebook_cells")
     .select("id, code, last_output")
+    .eq("visitor_id", visitorId)
     .eq("project_id", project.id)
     .order("order_in_project")
     .order("id");
@@ -41,7 +46,12 @@ export default async function ProjectPage({
   if (!cells?.length) {
     const { data: created, error: insertError } = await supabase
       .from("project_notebook_cells")
-      .insert({ project_id: project.id, order_in_project: 0, code: starterCode(project.brief_md) })
+      .insert({
+        visitor_id: visitorId,
+        project_id: project.id,
+        order_in_project: 0,
+        code: starterCode(project.brief_md),
+      })
       .select("id, code, last_output");
     if (insertError) throw insertError;
     cells = created;
@@ -72,9 +82,12 @@ export default async function ProjectPage({
         <aside className="lg:sticky lg:top-6 lg:self-start">
           <ProjectControls
             slug={project.slug}
-            status={project.status}
-            milestones={project.milestones}
-            notes={project.notes_md}
+            status={mine?.status ?? "not_started"}
+            milestones={project.milestones.map((m) => ({
+              label: m.label,
+              done: !!mine?.done_milestones.includes(m.label),
+            }))}
+            notes={mine?.notes_md ?? ""}
           />
         </aside>
       </div>

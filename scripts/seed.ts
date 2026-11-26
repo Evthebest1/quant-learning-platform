@@ -156,33 +156,23 @@ async function seedPractice(supabase: Client) {
   console.log(`Seeded ${rows.length} practice problems.`);
 }
 
-// Projects carry user state (status, notes, milestone ticks): only content
-// fields are overwritten, and milestone "done" flags survive by label.
+// Upsert by slug keeps project ids stable, so per-visitor progress
+// (project_progress, notebook cells) survives a re-seed. Milestone ticks are
+// stored by label there.
 async function seedProjects(supabase: Client) {
   const dir = path.join(CONTENT_ROOT, "projects");
   const files = mdFiles(dir);
   if (!files.length) return;
-  const { data: existing, error: readError } = await supabase
-    .from("projects")
-    .select("slug, milestones");
-  if (readError) throw readError;
-  const doneBySlug = new Map(
-    (existing ?? []).map((p) => [
-      p.slug as string,
-      new Set((p.milestones as { label: string; done: boolean }[]).filter((m) => m.done).map((m) => m.label)),
-    ])
-  );
 
   const rows = files.map((file) => {
     const { data, content } = matter(readFileSync(path.join(dir, file), "utf-8"));
-    const done = doneBySlug.get(data.slug) ?? new Set<string>();
     return {
       slug: data.slug,
       title: data.title,
       description_md: data.description,
       brief_md: content.trim(),
       tools_tags: data.tools_tags ?? [],
-      milestones: (data.milestones as string[]).map((label) => ({ label, done: done.has(label) })),
+      milestones: (data.milestones as string[]).map((label) => ({ label })),
     };
   });
   const { error } = await supabase.from("projects").upsert(rows, { onConflict: "slug" });

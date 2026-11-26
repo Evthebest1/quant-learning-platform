@@ -1,5 +1,6 @@
 import "server-only";
 import { getSupabaseClient } from "@/lib/supabase/server";
+import { getVisitorId } from "@/lib/visitor";
 import type { ModuleRow } from "@/types/db";
 
 export interface ModuleWithProgress extends ModuleRow {
@@ -13,6 +14,7 @@ export async function getModulesWithProgress(): Promise<
   ModuleWithProgress[]
 > {
   const supabase = getSupabaseClient();
+  const visitorId = await getVisitorId();
 
   const { data: modules, error: modulesError } = await supabase
     .from("modules")
@@ -21,33 +23,25 @@ export async function getModulesWithProgress(): Promise<
     .order("order_in_stage", { ascending: true });
   if (modulesError) throw modulesError;
 
-  const { data: progressModules, error: progressError } = await supabase
-    .from("progress_modules")
-    .select("module_id, completed_at");
-  if (progressError) throw progressError;
-
   const { data: lessons, error: lessonsError } = await supabase
     .from("lessons")
     .select("id, module_id, order_in_module, slug");
   if (lessonsError) throw lessonsError;
 
   const { data: progressLessons, error: progressLessonsError } =
-    await supabase.from("progress_lessons").select("lesson_id");
+    await supabase
+      .from("progress_lessons")
+      .select("lesson_id")
+      .eq("visitor_id", visitorId);
   if (progressLessonsError) throw progressLessonsError;
 
-  // Table from migration 0002; if it hasn't been created yet, just resume at
-  // each module's first lesson.
+  // Modules never opened resume at their first lesson.
   const { data: lastOpened } = await supabase
     .from("progress_last_lesson")
-    .select("module_id, lesson_id");
+    .select("module_id, lesson_id")
+    .eq("visitor_id", visitorId);
   const lastLessonByModule = new Map(
     (lastOpened ?? []).map((row) => [row.module_id, row.lesson_id])
-  );
-
-  const completedModuleIds = new Set(
-    (progressModules ?? [])
-      .filter((row) => row.completed_at != null)
-      .map((row) => row.module_id)
   );
 
   const completedLessonIds = new Set(
@@ -75,7 +69,9 @@ export async function getModulesWithProgress(): Promise<
 
     return {
       ...m,
-      isComplete: completedModuleIds.has(m.id),
+      isComplete:
+        moduleLessons.length > 0 &&
+        completedLessonCount === moduleLessons.length,
       completedLessonCount,
       seededLessonCount: moduleLessons.length,
       resumeLessonSlug: resumeLesson?.slug ?? null,

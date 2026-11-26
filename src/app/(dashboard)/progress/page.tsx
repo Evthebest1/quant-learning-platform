@@ -1,6 +1,7 @@
 import { getOverallProgress } from "@/lib/queries/progress";
 import { getModulesWithProgress } from "@/lib/queries/modules";
 import { getSupabaseClient } from "@/lib/supabase/server";
+import { getVisitorId } from "@/lib/visitor";
 import { getPracticeStats, todayInParis } from "@/lib/practice";
 import { LessonsOverTime, PracticePerDay } from "@/components/progress/ProgressCharts";
 
@@ -23,13 +24,18 @@ function shiftDay(iso: string, days: number) {
 export default async function ProgressPage() {
   const today = todayInParis();
   const supabase = getSupabaseClient();
-  const [progress, modules, practice, lessonsRes, projectsRes] = await Promise.all([
-    getOverallProgress(),
+  const visitorId = await getVisitorId();
+  const [modules, practice, lessonsRes, projectsRes] = await Promise.all([
     getModulesWithProgress(),
     getPracticeStats(today),
-    supabase.from("progress_lessons").select("completed_at").order("completed_at"),
-    supabase.from("projects").select("status"),
+    supabase
+      .from("progress_lessons")
+      .select("completed_at")
+      .eq("visitor_id", visitorId)
+      .order("completed_at"),
+    supabase.from("project_progress").select("status").eq("visitor_id", visitorId),
   ]);
+  const progress = getOverallProgress(modules);
   if (lessonsRes.error) throw lessonsRes.error;
   if (projectsRes.error) throw projectsRes.error;
 

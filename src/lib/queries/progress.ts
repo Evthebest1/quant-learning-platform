@@ -1,5 +1,4 @@
-import "server-only";
-import { getSupabaseClient } from "@/lib/supabase/server";
+import type { ModuleWithProgress } from "@/lib/queries/modules";
 
 // Fixed curriculum design totals — not derived from what's currently seeded,
 // since most stages have module rows but no lessons yet. 238, not spec §5.1's
@@ -9,24 +8,11 @@ import { getSupabaseClient } from "@/lib/supabase/server";
 export const CURRICULUM_TOTAL_LESSONS = 238;
 export const CURRICULUM_TOTAL_MODULES = 29;
 
-export async function getOverallProgress() {
-  const supabase = getSupabaseClient();
-
-  const { count: completedLessons, error: lessonsError } = await supabase
-    .from("progress_lessons")
-    .select("*", { count: "exact", head: true });
-  if (lessonsError) throw lessonsError;
-
-  const { count: completedModules, error: modulesError } = await supabase
-    .from("progress_modules")
-    .select("*", { count: "exact", head: true })
-    .not("completed_at", "is", null);
-  if (modulesError) throw modulesError;
-
+export function getOverallProgress(modules: ModuleWithProgress[]) {
   return {
-    completedLessons: completedLessons ?? 0,
+    completedLessons: modules.reduce((s, m) => s + m.completedLessonCount, 0),
     totalLessons: CURRICULUM_TOTAL_LESSONS,
-    completedModules: completedModules ?? 0,
+    completedModules: modules.filter((m) => m.isComplete).length,
     totalModules: CURRICULUM_TOTAL_MODULES,
   };
 }

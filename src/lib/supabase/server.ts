@@ -4,8 +4,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 let client: SupabaseClient | null = null;
 
 // Service-role client only — this app has no client-side Supabase session.
-// All DB access happens in Server Components/Actions, gated by the password
-// middleware, so RLS bypass here is intentional (see migration 0001).
+// All DB access happens in Server Components/Actions; user state is scoped by
+// the anonymous visitor id (src/lib/visitor.ts). RLS bypass is intentional.
 export function getSupabaseClient(): SupabaseClient {
   if (client) return client;
 

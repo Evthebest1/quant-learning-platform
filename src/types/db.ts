@@ -27,12 +27,6 @@ export interface ProgressLessonRow {
   completed_at: string;
 }
 
-export interface ProgressModuleRow {
-  module_id: number;
-  started_at: string | null;
-  completed_at: string | null;
-}
-
 export interface ArticleRow {
   id: number;
   slug: string;
@@ -75,9 +69,7 @@ export interface ProjectRow {
   description_md: string;
   brief_md: string;
   tools_tags: string[];
-  status: ProjectStatus;
-  milestones: { label: string; done: boolean }[];
-  notes_md: string;
+  milestones: { label: string }[];
 }
 
 export interface ProjectNotebookCellRow {

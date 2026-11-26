@@ -1,5 +1,6 @@
 import "server-only";
 import { getSupabaseClient } from "@/lib/supabase/server";
+import { getVisitorId } from "@/lib/visitor";
 import type { LessonRow, ModuleRow } from "@/types/db";
 
 export async function getLessonBySlug(moduleSlug: string, lessonSlug: string) {
@@ -25,6 +26,7 @@ export async function getLessonBySlug(moduleSlug: string, lessonSlug: string) {
   const { data: completion } = await supabase
     .from("progress_lessons")
     .select("lesson_id")
+    .eq("visitor_id", await getVisitorId())
     .eq("lesson_id", lesson.id)
     .maybeSingle();
 
@@ -58,6 +60,7 @@ export async function getModuleLessons(
   const { data: done } = await supabase
     .from("progress_lessons")
     .select("lesson_id")
+    .eq("visitor_id", await getVisitorId())
     .in(
       "lesson_id",
       rows.map((l) => l.id)

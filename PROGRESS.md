@@ -22,8 +22,11 @@ the mark-complete action (progress bar updates live) all work correctly.
 - Full Next.js 16 app (App Router, TypeScript, Tailwind v4) scaffolded,
   building cleanly (`npm run build`, `npx tsc --noEmit`, `npm run lint` all
   pass as of the last commit).
-- No auth at all (password gate removed 2026-11-26): the site is public and
-  all visitors share one progress/notes state. No client-side Supabase session.
+- No auth (password gate removed 2026-11-26): the site is public. Each browser
+  gets an anonymous `vid` cookie (`src/proxy.ts`) and all user state
+  (lesson completion, last-opened, practice log, `project_progress`, notebook
+  cells) is keyed by `visitor_id` (migration 0003). Progress is per browser:
+  clearing cookies or switching device starts fresh.
 - DB schema (`supabase/migrations/0001_init_schema.sql`) run and seeded
   against the real Supabase project.
 - Roadmap (map/list toggle), lesson template (KaTeX + Shiki), nav, and
@@ -100,7 +103,8 @@ Always after content changes: fixers -> `npm run check-math-render`,
 
 ## Key architectural decisions (don't re-litigate without a real reason)
 
-- Auth: none, public site (password gate removed 2026-11-26 at Evan's request).
+- Auth: none, public site (password gate removed 2026-11-26 at Evan's request);
+  per-browser progress via anonymous visitor-id cookie, no accounts.
 - Roadmap graph: custom SVG layout computed by formula
   (`src/lib/roadmap-layout.ts`), not a graph library.
 - Rendering: KaTeX for math, Shiki (via `rehype-pretty-code`) for code,

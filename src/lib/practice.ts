@@ -1,5 +1,6 @@
 import "server-only";
 import { getSupabaseClient } from "@/lib/supabase/server";
+import { getVisitorId } from "@/lib/visitor";
 import type { PracticeCategory, PracticeProblemRow } from "@/types/db";
 
 export const CATEGORY_ORDER: PracticeCategory[] = [
@@ -62,6 +63,7 @@ export async function getPracticeStats(today: string) {
   const { data, error } = await supabase
     .from("practice_log")
     .select("date, problems_attempted, problems_correct")
+    .eq("visitor_id", await getVisitorId())
     .order("date", { ascending: false });
   if (error) throw error;
 
